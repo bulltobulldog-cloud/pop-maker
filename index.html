@@ -3563,8 +3563,12 @@ function fitMenus(root){ root.querySelectorAll('.pop .mlist').forEach(el=>{ let 
   const free=el.clientHeight-used; const tall=cols.reduce((a,c)=>((c.lastElementChild?(c.lastElementChild.getBoundingClientRect().bottom-top)/sc:0)>=used-1?c:a),cols[0]);
   const nc=tall?tall.children.length:1; if(free>el.clientHeight*.12) el.style.setProperty("--mfill",Math.min(free*.8/Math.max(nc,1), el.clientHeight*.08)+'px'); }); }
 /* ---------- 画面への表示 ---------- */
+function updSaveLabels(){ const two=hasBack(curF()), bp=$('#btnPdf'), bn=$('#btnPng'), tp=$('#tipTxt'); if(!bp) return;
+  bp.textContent=two?'PDFで保存（表面＋裏面の2ページ）':(inViewer()?'PDFで保存':'PDFで保存（印刷）'); if(bn) bn.textContent=two?'PNGで保存（表面・裏面の2枚）':'PNGで保存';
+  if(tp) tp.textContent='POPの文字はクリックするとその場で直せます。'+(two?'裏面ありのときは、表面と裏面をまとめて保存します（PDFは2ページ、両面印刷用）。':(inViewer()?'PDF・PNGは保存ボタンから端末に保存できます（インターネット接続が必要です）。':'PDFは印刷画面で「PDFとして保存」を選んでください（用紙サイズは自動で合わせます）。')); }
 function render(){
   const v=state.v, list=variantsAll(); renderSideTabs();
+  updSaveLabels();
   if(state.sel>=list.length) state.sel=0;
   if(hasBack(curF()) && list[state.sel] && !!list[state.sel].back!==(state.side==='B')){ const j=list.findIndex(x=>!!x.back===(state.side==='B')); if(j>=0) state.sel=j; }
   const withPrice = curMode()==='price';
