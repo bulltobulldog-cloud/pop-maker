@@ -2750,12 +2750,12 @@ const QUESTIONS = [
   {sec:'A', id:'size', label:'サイズは？', type:'radio',
    options:['A4横','A4縦','A5横','卓上（A6縦）'], def:'A4横'},
   {sec:'A', id:'base', label:'ベースにしたいPOPはありますか？', type:'radio', required:true,
-   help:'なければ学習済みの型から提案します。見本の画像（貼り付け・PDFもOK）を入れると、写真の数・位置・向きから構成を読み取って、近い型と用紙の向きを自動で選びます。色も読み取って、強調の色と近い雰囲気を提案します。違うときは「いちばん近い型」で変えられます。',
+   help:'「ある」：ベースのPOP（画像・PDF）を入れると、そのPOPの上で文字・写真・色を直して作れます。「ない」：下の質問に答えて作ります。',
    options:['ない','ある'], def:'ない',
    sub:[{id:'baseImg', label:'ベースPOPの画像（見本として横に表示します）', type:'file', showIf:v=>v.base==='ある'},
-        {id:'baseMode', label:'読み込み方（PDFのとき）', type:'select', options:()=>[['','そのまま再現する（文字は直せます）'],['型だけ','型だけ真似して、新しく作る']], showIf:v=>v.base==='ある'},
-        {id:'baseType', label:'いちばん近い型', type:'select', options:()=>[['','特に無し（おまかせ）'],...Object.entries(TYPES).filter(([k])=>k!=='replica'&&k!=='back').map(([k,t])=>[k,t.name])], showIf:v=>v.base==='ある'}]},
-  {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true,
+        {id:'baseMode', label:'読み込み方（PDFのとき）', type:'select', options:()=>[['','そのまま再現する（文字は直せます）'],['型だけ','型だけ真似して、新しく作る']], showIf:v=>false},
+        {id:'baseType', label:'いちばん近い型', type:'select', options:()=>[['','特に無し（おまかせ）'],...Object.entries(TYPES).filter(([k])=>k!=='replica'&&k!=='back').map(([k,t])=>[k,t.name])], showIf:v=>false}]},
+  {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
    help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介＝読み順型（タイトル→打ち出し→おすすめの方→特徴→金額）／商品紹介＝商品メイン型／キャンペーン＝写真メイン型／お悩み診断＝チェック診断型。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
@@ -3158,7 +3158,7 @@ function keptImgs(){ const o={}; allFields().forEach(f=>{ if(f.keep && state.img
 function loadLogos(){ try{ return JSON.parse(localStorage.getItem('popmaker.logos')||'{}')||{}; }catch(e){ return {}; } }
 function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt=""> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>`:''; }); }
 const BASE_TEXT_KEYS=['name','appeal','options','callTxt','benefits','nick','sub','baseText','_gen'];
-function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ s.user='お店で使う'; s.extra='なし'; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ s.user='お店で使う'; s.extra='なし'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
 
 /* ---------- POPの組み立て ---------- */
 function onKey(id){ return id==='color'?'colorOn':id+'On'; }
@@ -3176,8 +3176,8 @@ function themeVars(v, vs){
   return {w,h,orient:w>=h?'L':'P',
     style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame}`};
 }
-function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>!useReplica(v) && (old?old(v):true); } }); }
-function useReplica(v){ return v.base==='ある' && v.baseMode!=='型だけ' && !SPECIAL.includes(v.purpose) && !!(state.replica&&state.replica.pages&&state.replica.pages.length); }
+function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>v.base!=='ある' && (old?old(v):true); } }); }
+function useReplica(v){ return v.base==='ある' && v.baseMode!=='型だけ' && !!(state.replica&&state.replica.pages&&state.replica.pages.length); }
 /* ---------- 表面・裏面 ---------- */
 function curF(){ return state.side==='B' ? (state.vF||state.v) : state.v; }
 function curB(){ return state.side==='B' ? state.v : state.vB; }
@@ -3218,8 +3218,8 @@ function hideOnBack(ids){ QUESTIONS.forEach(q=>{ if(ids.includes(q.id)){ const o
 function variantList(v){
   const n=SPECIAL.includes(v.purpose)?1:Math.max(1,Math.min(4,parseInt(v.count||'3',10)));
   let order=[...(TYPE_ORDER[v.purpose]||TYPE_ORDER['メニュー紹介'])];
-  if(SPECIAL.includes(v.purpose)) return [{type:v.purpose==='QR案内'?'qrc':'guide', appeal:(lines(v.appeal)[0]||v.name||'ご案内'), copyType:'', idx:0}];
   if(useReplica(v)) return state.replica.pages.map((pg,i)=>({type:'replica', appeal:'ベース'+(i+1), copyType:'', idx:i}));
+  if(SPECIAL.includes(v.purpose)) return [{type:v.purpose==='QR案内'?'qrc':'guide', appeal:(lines(v.appeal)[0]||v.name||'ご案内'), copyType:'', idx:0}];
   if(v.base==='ある' && v.baseType){ order=[v.baseType,...order.filter(t=>t!==v.baseType)]; }
   const lk=v.purpose!=='メニュー表' && !(v.base==='ある'&&v.baseType) && purposeLayout(v); if(lk){ order=[lk,...order.filter(t=>t!==lk)]; }
   if(v.photo==='使わない'){ order=order.filter(t=>t!=='ba'&&t!=='photo'); ['check','compare','product'].forEach(t=>{if(!order.includes(t))order.push(t)}); }
@@ -3794,7 +3794,7 @@ function renderBasePal(){
   const el=$('#pal_baseImg'); if(!el) return; const p=state.v.basePal;
   if(!p || !state.imgs.baseImg){ el.innerHTML=''; return; }
   const sn=state.v.baseStruct; const stx=sn?`<p class="help" style="margin:0 0 8px">構成を読み取りました：<b>${esc((TYPES[sn.type]||{}).name||'')}</b>・${sn.orient==='P'?'縦':sn.orient==='L'?'横':'正方形に近い形'}（${esc(sn.why)}）。違うときは下の「いちばん近い型」で変えられます。</p>`:'';
-  el.innerHTML=stx+`<small>見本POPの色（押すと強調の色に使います）</small><div class="pal">${p.colors.map(c=>`<button type="button" class="pc" data-pc="${c}" style="background:${c}" title="${c}"></button>`).join('')}</div>${p.mood?`<p class="help" style="margin:6px 0 0">近い雰囲気：<b>${esc(p.mood)}</b>　<button type="button" class="btn ghost" data-pm="${esc(p.mood)}" style="padding:2px 10px;font-size:12px">この雰囲気にする</button></p>`:''}`;
+  el.innerHTML=`<small>見本POPの色（押すと強調の色に使います）</small><div class="pal">${p.colors.map(c=>`<button type="button" class="pc" data-pc="${c}" style="background:${c}" title="${c}"></button>`).join('')}</div>${p.mood?`<p class="help" style="margin:6px 0 0">近い雰囲気：<b>${esc(p.mood)}</b>　<button type="button" class="btn ghost" data-pm="${esc(p.mood)}" style="padding:2px 10px;font-size:12px">この雰囲気にする</button></p>`:''}`;
 }
 function readImg(input){
   const f=input.files&&input.files[0]; if(!f) return;
