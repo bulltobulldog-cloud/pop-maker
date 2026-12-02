@@ -3605,6 +3605,11 @@ function fitStage(){
 // 価格は「価格は入れますか？」の答えで決まります（入れる→価格入り、空欄にする→空欄）
 function curMode(){ return state.v.price==='入れる' ? 'price' : 'blank'; }
 function versionsToMake(){ return [curMode()]; }
+// 保存するページ：裏面も作るときは、選んでいる案の表面と裏面の2枚
+function exportPages(){ const list=variantsAll(), vt=list[state.sel]; if(!vt) return [];
+  if(!hasBack(curF())) return [vt];
+  const f=vt.back?(list.find(x=>!x.back&&x.pn===vt.pn)||list.find(x=>!x.back)):vt, b=vt.back?vt:(list.find(x=>x.back&&x.pn===vt.pn)||list.find(x=>x.back));
+  return [f,b].filter(Boolean); }
 function fileBase(vt,mode){ return `POP_${(state.v.name||'POP').replace(/[\\/:*?"<>|\s]/g,'')}_案${vt.pn||vt.idx+1}${vt.back?'_裏面':''}_${TYPES[vt.type].name}_${mode==='price'?'価格入り':'空欄'}`; }
 function popWithEdits(vt,mode){ return withCtx(vt.back,()=>popHTML(vt.vo||state.v,vt,mode==='price')); }
 /* 保存の共通処理：URL版（Claudeの公開ページ）では専用の保存機能、HTMLファイル版では通常のダウンロードを使う */
@@ -3630,32 +3635,34 @@ async function exportPDFImage(){
   if(typeof html2canvas==='undefined'){ showMsg('PDFの保存にはインターネット接続が必要です。'); return; }
   showMsg('PDFを作っています…');
   try{ if(!window.jspdf) await loadScript(LIB?LIB+'jspdf.umd.min.js':'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }catch(e){ showMsg('PDFの部品を読み込めませんでした。インターネット接続を確認してください。'); return; }
-  const list=variantsAll(), vt=list[state.sel];
+  const pages=exportPages(), vt=pages[0]; if(!vt) return;
   const modes = versionsToMake();
-  const [w,h]=SIZES[state.v.size]||SIZES['A4横'];
+  const [w,h]=SIZES[curF().size]||SIZES['A4横'];
   try{ await document.fonts.ready; }catch(e){}
   const doc=new window.jspdf.jsPDF({orientation:w>=h?'landscape':'portrait', unit:'mm', format:[w,h]});
-  for(let i=0;i<modes.length;i++){
-    const c=await renderCanvas(vt,modes[i],3);
-    if(i>0) doc.addPage([w,h], w>=h?'landscape':'portrait');
+  let n=0; for(const pv of pages) for(let i=0;i<modes.length;i++){
+    const c=await renderCanvas(pv,modes[i],3);
+    if(n++>0) doc.addPage([w,h], w>=h?'landscape':'portrait');
     doc.addImage(c.toDataURL('image/jpeg',.92),'JPEG',0,0,w,h);
   }
   $('#memo').hidden=true;
-  await saveBlob(fileBase(vt,modes[0])+'.pdf', doc.output('blob'));
+  await saveBlob(fileBase(vt,modes[0]).replace(/_裏面/,'')+(pages.length>1?'_両面':'')+'.pdf', doc.output('blob'));
+  if(pages.length>1) showMsg('表面と裏面の2ページで保存しました。両面印刷でお使いください。');
 }
 async function exportPNG(){
   if(typeof html2canvas==='undefined'){ showMsg('画像の保存にはインターネット接続が必要です。PDFでの保存は接続なしでも使えます。'); return; }
-  const list=variantsAll(), vt=list[state.sel];
+  const pages=exportPages();
   const modes = versionsToMake();
   try{ await document.fonts.ready; }catch(e){}
-  for(const mode of modes){
-    const canvas=await renderCanvas(vt,mode,2.5);
+  for(const pv of pages) for(const mode of modes){
+    const canvas=await renderCanvas(pv,mode,2.5);
     const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));
-    await saveBlob(fileBase(vt,mode)+'.png', blob);
+    await saveBlob(fileBase(pv,mode)+(pages.length>1&&!pv.back?'_表面':'')+'.png', blob);
   }
+  if(pages.length>1) showMsg('表面と裏面の画像を、2枚保存しました。');
 }
 function exportPDF(){
-  if(inViewer()) return exportPDFImage();
+  if(inViewer() || exportPages().length>1) return exportPDFImage();
   const list=variantsAll(), vt=list[state.sel];
   const modes = versionsToMake();
   const [w,h]=SIZES[state.v.size]||SIZES['A4横'];
