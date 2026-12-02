@@ -3783,10 +3783,11 @@ function analyzeBase(src){
 }
 // 画像のベースも「直せるベース」にします：画像を背景にして、文字・画像・色の四角を重ねて直します
 function imgReplica(src){ const im=new Image(); im.onload=()=>{ if(state.imgs.baseImg!==src||state.replica) return;
-    state.replica={pages:[{w:im.naturalWidth,h:im.naturalHeight,bg:src,items:[],img:true}]}; state.sel=0; render(); try{ syncVisibility(); }catch(e){} }; im.src=src; }
+    let ph=[]; try{ const c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; c.getContext('2d').drawImage(im,0,0); ph=photoBoxes(c,c.width,c.height,[]); }catch(e){}
+    state.replica={pages:[{w:im.naturalWidth,h:im.naturalHeight,bg:src,items:ph,img:true}]}; state.sel=0; render(); try{ syncVisibility(); }catch(e){} }; im.src=src; }
 function runOcr(src){ const tok=state._ocrTok=(state._ocrTok||0)+1; showMsg('画像の文字を読み取っています。初回は少し時間がかかります…');
   readText(src).then(async t=>{ if(tok!==state._ocrTok||state.imgs.baseImg!==src) return; if(t.items.length){ state.pdfText=state.pdfText||{}; state.pdfText.baseImg=t;
-      const rp=await ocrToReplica(src,t); if(rp && tok===state._ocrTok){ if(!state.replica) state.replica={pages:[{w:rp.w,h:rp.h,bg:src,items:[],img:true}]}; const pg=state.replica.pages[0]; if(pg&&pg.img){ pg.items=pg.items.filter(it=>it.kind||!it.ocr).concat(rp.items); } } const st=state.v.baseStruct; if(st) fillFromText(st); writeForm(); save(); render(); showMsg('文字を読み取りました（'+t.items.length+'行）。POPの文字をクリックすると、その場で直せます（直した文字だけ置きかわります）。'); } else showMsg('文字を読み取れませんでした。構成だけ真似します。'); })
+      const rp=await ocrToReplica(src,t); if(rp && tok===state._ocrTok){ if(!state.replica) state.replica={pages:[{w:rp.w,h:rp.h,bg:src,items:[],img:true}]}; const pg=state.replica.pages[0]; if(pg&&pg.img){ pg.items=pg.items.filter(it=>it.kind?!(it.kind==='img'&&it.ghost&&!it.img):!it.ocr).concat(rp.items); } } const st=state.v.baseStruct; if(st) fillFromText(st); writeForm(); save(); render(); showMsg('文字を読み取りました（'+t.items.length+'行）。POPの文字をクリックすると、その場で直せます（直した文字だけ置きかわります）。'); } else showMsg('文字を読み取れませんでした。構成だけ真似します。'); })
    .catch(e=>{ if(tok===state._ocrTok) showMsg('文字を読み取れませんでした（'+((e&&(e.code||e.message))||'通信エラー')+'）。構成だけ真似します。'); }); }
 function renderBasePal(){
   const el=$('#pal_baseImg'); if(!el) return; const p=state.v.basePal;
