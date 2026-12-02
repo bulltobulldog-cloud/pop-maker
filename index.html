@@ -3401,7 +3401,8 @@ function replicaPOP(v, vt, t, k){
     if(it.kind) return '';
     const key=k+'r'+i, g=state.rgeo[key]||{}; if(g.del) return '';
     const kk=g.k||1, val=state.edits[key]!==undefined?state.edits[key]:esc(it.s), mv=state.rmove?'':' contenteditable="true"';
-    const ser=g.ser!==undefined?g.ser:it.ser, on=it.ocr&&(ocrTouched(key,g)||underSwap(pg,it));
+    const us=it.ocr&&underSwap(pg,it); if(us&&pg.img&&state.edits[key]===undefined) return ''; // 画像から読んだ文字は、差し替えた写真の一部とみなして消します
+    const ser=g.ser!==undefined?g.ser:it.ser, on=it.ocr&&(ocrTouched(key,g)||us);
     const fam=ser?'"Shippori Mincho","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif';
     return `<div class="rt${it.ocr?' ocr':''}${on?' on':''}${state.rsel===key?' sel':''}" data-edit="${key}" data-rk="${key}" data-w="${(it.w*kk/pg.w).toFixed(4)}" data-fs="${(it.fs*kk/pg.w).toFixed(5)}"${mv} spellcheck="false" style="left:${((it.x/pg.w+(g.dx||0))*100).toFixed(3)}%;top:${(((it.y-it.fs*.86)/pg.h+(g.dy||0))*100).toFixed(3)}%;font-size:calc(var(--w)*${(it.fs*kk/pg.w).toFixed(5)});color:${g.c||it.c};font-family:${fam};${it.rot?`transform:rotate(${it.rot}deg);`:''}">${val}</div>`; }).join('');
   return `<div class="pop ${t.orient} replica${state.rmove?' rmove':''}" style="${t.style}" data-type="replica"><div class="rbg" style="background-image:url(${pg.bg})"></div>${patch}${shp}${ff}</div>`;
@@ -3802,7 +3803,7 @@ function readImg(input){
 // 画像・PDFのファイル（Blob）を取り込む。PDFは1ページ目を画像にします
 function takeBlob(name, blob){
   const isPdf = /pdf/i.test(blob.type) || /\.pdf$/i.test(blob.name||'');
-  if(isPdf){ blob.arrayBuffer().then(b=>pdfToImg(b)).then(r=>{ state.pdfText=state.pdfText||{}; state.pdfText[name]=r.text; if(name==='baseImg'){ state.replica=r.replica; state.rgeo={}; state.rsel=''; } setImg(name,r.src); if(name==='baseImg' && !r.replica && r.text && r.text.ocr && r.text.items.length){ ocrToReplica(r.src,r.text).then(rp=>{ if(rp && state.imgs.baseImg===r.src){ state.replica={pages:[{w:rp.w,h:rp.h,bg:r.src,items:rp.items,img:true}]}; state.sel=0; render(); try{ syncVisibility(); }catch(e){} showMsg('文字を読み取りました（'+rp.items.length+'行）。POPの文字をクリックすると、その場で直せます。'); } }); } }).catch(e=>showMsg('PDFを読み込めませんでした（原因：'+String((e&&(e.message||e.name))||e).slice(0,80)+'）。ネット接続とPDFの中身を確認してください。')); return; }
+  if(isPdf){ blob.arrayBuffer().then(b=>pdfToImg(b)).then(r=>{ state.pdfText=state.pdfText||{}; state.pdfText[name]=r.text; if(name==='baseImg'){ state.replica=r.replica; state.rgeo={}; state.rsel=''; } setImg(name,r.src); if(name==='baseImg' && !r.replica && r.text && r.text.ocr && r.text.items.length){ ocrToReplica(r.src,r.text).then(rp=>{ if(rp && state.imgs.baseImg===r.src){ const pi=(r.pimgs||[]).map(b=>({...b,x:b.x*rp.w,y:b.y*rp.h,w:b.w*rp.w,h:b.h*rp.h})); const its=pi.length?dedupeBoxes(pi).concat(rp.items.filter(i=>!(i.kind==='img'))):rp.items; state.replica={pages:[{w:rp.w,h:rp.h,bg:r.src,items:its,img:true}]}; state.sel=0; render(); try{ syncVisibility(); }catch(e){} showMsg('文字を読み取りました（'+rp.items.length+'行）。POPの文字をクリックすると、その場で直せます。'); } }); } }).catch(e=>showMsg('PDFを読み込めませんでした（原因：'+String((e&&(e.message||e.name))||e).slice(0,80)+'）。ネット接続とPDFの中身を確認してください。')); return; }
   if(blob.type && !/^image\//.test(blob.type)){ showMsg('画像（PNG・JPGなど）かPDFを選んでください。'); return; }
   const r=new FileReader(); r.onload=()=>{ if(state.pdfText) delete state.pdfText[name]; if(name==='baseImg'){ state.replica=null; state.rgeo={}; state.rsel=''; runOcr(r.result); imgReplica(r.result); } setImg(name, r.result); }; r.readAsDataURL(blob);
 }
@@ -3828,8 +3829,9 @@ async function pdfToImg(buf){
   await page.render({canvasContext:ctx, viewport:vp}).promise;
   let text=null; try{ const tc=await page.getTextContent(); text={w:vp0.width,h:vp0.height,items:tc.items.filter(i=>String(i.str||'').trim()).map(i=>({s:i.str.trim(),x:i.transform[4],y:vp0.height-i.transform[5],fs:Math.abs(i.transform[3])||i.height||0}))}; if(text.items.length<3) text=null; }catch(e){}
   let replica=null; try{ replica=await pdfReplica(pdf); }catch(e){ replica=null; }
+  let pimgs=[]; try{ pimgs=(await pdfImages(page, vp0)).map(b=>({...b,x:b.x/vp0.width,y:b.y/vp0.height,w:b.w/vp0.width,h:b.h/vp0.height})); }catch(e){}
   const src=c.toDataURL('image/png'); if(!replica && (!text||text.items.length<3)){ try{ showMsg('文字が図形のPDFです。画像として文字を読み取ります…'); text=await readText(src); if(text) text.ocr=true; }catch(e){ showMsg('文字を読み取れませんでした（インターネット接続が必要です）。構成だけ真似します。'); } }
-  return {src, text, replica};
+  return {src, text, replica, pimgs};
 }
 /* ---------- 画像・文字が図形のPDFの文字読み取り（OCR） ---------- */
 const TESS=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/', TESSCORE=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/', TESSLANG=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0';
