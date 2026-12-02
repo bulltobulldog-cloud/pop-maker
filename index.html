@@ -2748,7 +2748,7 @@ const QUESTIONS = [
   {sec:'A', id:'backSide', label:'まず、裏面も作りますか？（両面印刷）', type:'radio', options:['作らない','作る'], def:'作らない',
    help:'「作る」にすると、フォームの上に「表面／裏面」のタブが出ます。裏面タブで、表面と同じ質問に答えて、裏面だけ別の内容（例：表は商品紹介、裏はQR案内）で作れます。両面印刷用です。', showIf:v=>!v._isBack},
   {sec:'A', id:'size', label:'サイズは？', type:'radio',
-   options:['A4横','A4縦','A5横','卓上（A6縦）'], def:'A4横'},
+   options:['A4横','A4縦','A5横','A5縦','卓上（B5横）','卓上（B5縦）'], def:'A4横'},
   {sec:'A', id:'base', label:'ベースにしたいPOPはありますか？', type:'radio', required:true,
    help:'「ある」：ベースのPOP（画像・PDF）を入れると、そのPOPの上で文字・写真・色を直して作れます。「ない」：下の質問に答えて作ります。',
    options:['ない','ある'], def:'ない',
@@ -3028,7 +3028,7 @@ const ACTIONS = {
   'メニュー表':['気になるメニューは、お気軽にスタッフまで','詳しくはスタッフにおたずねください'],
 };
 // 用紙サイズ（mm）
-const SIZES = {'A4横':[297,210],'A4縦':[210,297],'A5横':[210,148],'卓上（A6縦）':[105,148]};
+const SIZES = {'A4横':[297,210],'A4縦':[210,297],'A5横':[210,148],'A5縦':[148,210],'卓上（B5横）':[257,182],'卓上（B5縦）':[182,257]};
 
 /* =====================================================================
    ここから下は動作部分
@@ -3158,7 +3158,7 @@ function keptImgs(){ const o={}; allFields().forEach(f=>{ if(f.keep && state.img
 function loadLogos(){ try{ return JSON.parse(localStorage.getItem('popmaker.logos')||'{}')||{}; }catch(e){ return {}; } }
 function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt=""> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>`:''; }); }
 const BASE_TEXT_KEYS=['name','appeal','options','callTxt','benefits','nick','sub','baseText','_gen'];
-function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
 
 /* ---------- POPの組み立て ---------- */
 function onKey(id){ return id==='color'?'colorOn':id+'On'; }
