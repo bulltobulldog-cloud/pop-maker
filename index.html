@@ -2602,42 +2602,49 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .rec .rn{font-family:var(--p-display);font-size:calc(var(--u)*3.6);letter-spacing:.06em;color:var(--p-sub)}
 .pop .rec .rn b{color:var(--p-ink);font-size:calc(var(--u)*4.6);margin-right:calc(var(--u)*.8)}
 .pop .rec .rm{margin-top:calc(var(--u)*1);display:inline-block;background:var(--p-card);border-radius:calc(var(--u)*3);padding:calc(var(--u)*1) calc(var(--u)*3.4);font-size:calc(var(--u)*3.1);letter-spacing:.04em;position:relative}
-.pop .body.need{display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*4)}
-.pop .body.need.nw{flex-direction:row;gap:calc(var(--u)*7)}
-.pop .body.nw .nl{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*4);min-width:0}
-.pop .body.nw .nrt{flex:1.15;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3);min-width:0}
+.pop .body.need{display:flex;flex-direction:column;gap:calc(var(--u)*3.4);margin-top:calc(var(--u)*2)}
+.pop .body.need .ntop{flex:1;min-height:0;display:flex;gap:calc(var(--u)*7)}
+.pop .body.nw .nl{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*3.4);min-width:0}
+.pop .body.need .nrt{flex:1.12;display:flex;flex-direction:column;gap:calc(var(--u)*2.6);min-width:0;min-height:0}
+.pop .body.np .nrt{flex:1}
 .pop .body.need .nhd{display:flex;flex-direction:column;gap:calc(var(--u)*2.4)}
-.pop .body.np .nhd{text-align:center;align-items:center}
-.pop .body.need .ncatch{line-height:1.3}
-.pop .body.need .ncatch em{font-size:1.75em;line-height:1;display:inline-block;margin:0 .04em;letter-spacing:.02em}
-.pop .body.need .nsub{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.9);line-height:1.6;color:var(--p-sub);font-weight:500}
-.pop .body.need .nmid{display:flex;flex-direction:column;gap:calc(var(--u)*3)}
-.pop .body.need .nq{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);flex-wrap:wrap;border-top:calc(var(--u)*.3) solid var(--p-accent2);border-bottom:calc(var(--u)*.3) solid var(--p-accent2);padding:calc(var(--u)*2.2) 0}
-.pop .body.need .nq-t{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.8);letter-spacing:.04em;text-align:center}
-.pop .body.need .nq-n{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.4);background:var(--p-accent);color:var(--p-onaccent);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*3);white-space:nowrap}
-.pop .body.need .nq-n b{font-size:1.35em;margin:0 .1em}
-.pop .body.need .nrs{display:flex;flex-direction:column;gap:calc(var(--u)*2.6)}
-.pop .body.need .nr{display:flex;align-items:center;gap:calc(var(--u)*4);background:var(--p-card);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*3.2) calc(var(--u)*4.4)}
-.pop .body.need .ni{position:relative;flex:none;width:calc(var(--u)*15);height:calc(var(--u)*15);border-radius:50%;background:var(--p-accent);color:var(--p-onaccent);display:flex;align-items:center;justify-content:center}
-.pop .body.need .ni svg{width:56%;height:56%}
-.pop .body.need .ni b{position:absolute;right:calc(var(--u)*-1);top:calc(var(--u)*-1);width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-ink);color:var(--p-bg);font-family:"Noto Sans JP",sans-serif;font-size:calc(var(--u)*3.4);display:flex;align-items:center;justify-content:center;line-height:1}
-.pop .body.need .nt{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*1)}
-.pop .body.need .nrh{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.5);color:var(--p-accent);letter-spacing:.03em;line-height:1.35}
-.pop .body.need .nrd{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.3);line-height:1.6;color:var(--p-ink)}
-.pop .body.need .ncl{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*4);border-top:calc(var(--u)*.3) solid var(--p-accent2);padding-top:calc(var(--u)*3)}
+.pop .body.nw .nhd{flex:1;justify-content:center}
+.pop .body.need .ncatch{line-height:1.25;text-wrap:wrap}
+.pop .body.need .ncatch em{font-size:1.9em;line-height:1.2;display:inline-block;position:relative;margin:0 .04em;letter-spacing:.01em;padding:0 .1em}
+.pop .body.need .ncatch em .bw{position:relative;z-index:1}
+.pop .body.need .ncatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.06em;height:.3em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
+.pop .body.need .nsub{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.5);line-height:1.6;color:var(--p-ink);font-weight:500}
+.pop .body.need .nck{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.pop .body.need .nck-q{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.2);letter-spacing:.03em}
+.pop .body.need .nck-q small{font-weight:500;font-size:.62em;color:var(--p-sub);margin-left:.8em}
+.pop .body.need .ncs{display:flex;gap:calc(var(--u)*2.4)}
+.pop .body.need .nc{flex:1;min-width:0;background:var(--p-card);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2.4) calc(var(--u)*3)}
+.pop .body.need .nc-h{display:inline-block;background:var(--p-accent);color:var(--p-onaccent);font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*2.8);border-radius:999px;padding:calc(var(--u)*.4) calc(var(--u)*2.6);margin-bottom:calc(var(--u)*1)}
+.pop .body.need .nc li{list-style:none;display:flex;align-items:center;gap:calc(var(--u)*1.6);font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*3.3);line-height:1.35;padding:calc(var(--u)*.9) 0}
+.pop .body.need .nc li::before{content:"";flex:none;width:calc(var(--u)*3.2);height:calc(var(--u)*3.2);border:calc(var(--u)*.3) solid var(--p-accent);border-radius:calc(var(--u)*.4)}
+.pop .body.need .nj{display:grid;grid-template-columns:auto auto 1fr;gap:calc(var(--u)*.6) calc(var(--u)*2);font-family:"Noto Sans JP",sans-serif;font-size:calc(var(--u)*3);color:var(--p-sub);align-items:baseline}
+.pop .body.need .nj>div{display:contents}
+.pop .body.need .nj i{font-style:normal;color:var(--p-accent)}
+.pop .body.need .nj b{color:var(--p-accent);font-weight:700}
+.pop .body.need .nq-t{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.6);letter-spacing:.03em;line-height:1.4}
+.pop .body.need .nrs{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*2.4);min-height:0}
+.pop .body.need .nr{flex:1;display:flex;align-items:center;gap:calc(var(--u)*4);background:var(--p-card);border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*3) calc(var(--u)*4.4)}
+.pop .body.need .ni{flex:none;width:calc(var(--u)*13);height:calc(var(--u)*13);border-radius:50%;border:calc(var(--u)*.35) solid var(--p-accent);color:var(--p-accent);display:flex;align-items:center;justify-content:center}
+.pop .body.need .ni svg{width:58%;height:58%}
+.pop .body.need .nt{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.pop .body.need .nrh{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.4);letter-spacing:.03em;line-height:1.35;color:var(--p-ink)}
+.pop .body.need .nrh .nn{color:var(--p-accent);margin-right:.35em}
+.pop .body.need .nrd{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.2);line-height:1.65;color:var(--p-ink)}
+.pop .body.need .nband{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*4);border-top:calc(var(--u)*.3) solid var(--p-accent2);padding-top:calc(var(--u)*3)}
 .pop .body.need .ncl-t{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*5);line-height:1.45;letter-spacing:.04em;min-width:0}
-.pop .body.need .ncl .shop-ph{flex:none}
-.pop .body.need .nnote{font-family:"Noto Sans JP",sans-serif;font-size:calc(var(--u)*2.5);line-height:1.5;color:var(--p-sub)}
-.pop .body.need .rec{justify-content:center}
-.pop .body.np .nsub{font-size:calc(var(--u)*4.4)}
-.pop .body.np .nq-t{font-size:calc(var(--u)*5.4)}
-.pop .body.np .nrs{gap:calc(var(--u)*3.4)}
-.pop .body.np .nr{padding:calc(var(--u)*4) calc(var(--u)*5)}
-.pop .body.np .ni{width:calc(var(--u)*18);height:calc(var(--u)*18)}
-.pop .body.np .nrh{font-size:calc(var(--u)*5.2)}
-.pop .body.np .nrd{font-size:calc(var(--u)*3.8)}
-.pop .body.np .ncl-t{font-size:calc(var(--u)*5.4)}
-.pop .body.np .nnote{text-align:center}
+.pop .body.need .nnext{flex:none;background:var(--p-accent);color:var(--p-onaccent);font-family:"Noto Sans JP",sans-serif;font-weight:800;font-size:calc(var(--u)*3.9);letter-spacing:.06em;border-radius:999px;padding:calc(var(--u)*2.2) calc(var(--u)*6)}
+.pop .body.need .nnote{font-family:"Noto Sans JP",sans-serif;font-size:calc(var(--u)*2.3);line-height:1.5;color:var(--p-sub)}
+.pop .body.need .rec{justify-content:flex-start}
+.pop .body.np .nhd{text-align:center;align-items:center}
+.pop .body.np .ncs{justify-content:center}
+.pop .body.np .nj{justify-content:center}
+.pop .body.np .nrh{font-size:calc(var(--u)*4.8)}
+.pop .body.np .nrd{font-size:calc(var(--u)*3.6)}
 .pop .body.guide{display:flex;gap:calc(var(--u)*4)}
 .pop .body.gp{flex-direction:column}
 .pop.L .body.gw{flex-direction:row;gap:calc(var(--u)*6)}
@@ -2846,7 +2853,7 @@ const QUESTIONS = [
   {sec:'D', id:'name', slot:'①', label:'タイトル（メニュー名・商品名）', type:'text', def:'髪質改善トリートメント', help:'POPのいちばん上と価格の横に入ります。'},
   {sec:'D', id:'eyeTxt', label:'上の小さな見出し（英字・空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose), help:'タイトルの上に小さく入る英字です（例：Hair Care Menu）。横向きでは右の縦書きの文字にも使います。「Hair Care Menu」に限らず、自由に書き換えられます。',
    sub:[{id:'tagTxt', label:'右上の小さな文字（空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose)}]},
-  {sec:'D', id:'callTxt', slot:'②', label:'呼びかけ（打ち出しの上に小さく入る一言）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', help:'空欄なら「〇〇が気になる方へ」などを自動で入れます。'},
+  {sec:'D', id:'callTxt', slot:'②', label:'呼びかけ（打ち出しの上に小さく入る一言）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', help:'空欄なら「〇〇が気になる方へ」などを自動で入れます。・「〜な人が選んでいる」「〜な人が通っている」のような、やわらかい言い方も効きます（根拠のない数字や「みんな」は使わない）。'},
   {sec:'D', id:'worry', slot:'③', hint:true, label:'お客様のお悩みは？', type:'text', showIf:v=>false,
    help:'「・」で区切って書けます。最初のお悩みが見出しに使われます。', def:'広がり・パサつき・うねり…'},
   {sec:'D', id:'want', slot:'③', hint:true, label:'お客様の「なりたい姿」は？', type:'text', showIf:v=>false,
@@ -2861,14 +2868,16 @@ const QUESTIONS = [
    def:'その髪、【“傷む前”】から守りませんか？'},
   {sec:'D', id:'needSub', label:'見出しの下の説明（1〜2行）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
    help:'見出しの理由や根拠を、短く書きます。数字を使うときは、出典のある数字だけにしてください。'},
-  {sec:'D', id:'needQ', label:'理由の見出し（問いかけ）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
-   help:'例：なぜ、パサつき・うねりは起きるの？'},
+  {sec:'D', id:'needChecks', label:'お客様のお悩みチェック（1行に1つ。「■タイプ名」で区切ると、タイプ診断になります）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
+   help:'「夕方」「自分の枕」など、時間・持ち物・場面が浮かぶ言葉にすると、自分ごとになります。・■で2つに分けると「〇〇が2個以上→〇〇タイプ」の判定が自動で入ります。・分けなければ、チェックだけ並びます。'},
+  {sec:'D', id:'needQ', label:'理由の見出し', type:'text', showIf:v=>v.purpose==='必要性を伝える',
+   help:'例：そうなる理由は、3つあります'},
   {sec:'D', id:'needReasons', label:'理由（3つまで・1行ずつ「見出し｜説明」）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
-   help:'アイコン付きで並びます。説明は1〜2文が読みやすいです。'},
+   help:'アイコン付きで並びます。見出しは「〜だから」、説明は「〜すると、〜になります」とつながる文で2行くらいが読みやすいです。・専門用語は使わず、症状のくり返しではなく「しくみ」を書きます。・数字・たとえ話・意外性（「実は、〜も逆効果」）を1つずつ入れると記憶に残ります。'},
   {sec:'D', id:'needClose', label:'締めのひとこと', type:'text', showIf:v=>v.purpose==='必要性を伝える',
-   help:'例：まずはご相談ください。裏面のメニューにつなげる一言にします。'},
+   help:'下の帯の左に入ります。右には「答えは裏面へ」のボタンが入ります（ボタンの文字はPOP上で直せます）。例：夕方のニオイ、今日もがまんしますか？'},
   {sec:'D', id:'needNote', label:'いちばん下の小さな注記（出典など）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
-   help:'研究や数字を使ったときは、出典を書きます。「個人差があります」も入れておくと安心です。'},
+   help:'研究や数字を使ったときは、出典と、その数字が何についての結果か（範囲）を書きます。見出しが出典より広い言い方になるときは、特に必要です。「個人差があります」も入れておくと安心です。'},
   {sec:'D', id:'guideDate', label:'日時・場所', type:'text', showIf:v=>v.purpose==='案内書',
    help:'タイトルの下に大きく入ります。例：○月○日（○） ○時〜○時　サロン内'},
   {sec:'D', id:'guideBody', label:'案内の文章（3〜4行・改行できます）', type:'textarea', showIf:v=>v.purpose==='案内書',
@@ -2913,7 +2922,7 @@ const QUESTIONS = [
 const SPECIAL=['案内書','QR案内'];
 // 「必要性を伝える」の表面は、価格・おすすめ・特徴などは裏面で出すので隠します
 const NEED='必要性を伝える';
-['name','callTxt','badge','checks','benefits','price','action','photo','info'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; const old=q.showIf; q.showIf=v=>v.purpose!==NEED && (old?old(v):true); });
+['name','eyeTxt','callTxt','badge','checks','benefits','price','action','photo','info'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; const old=q.showIf; q.showIf=v=>v.purpose!==NEED && (old?old(v):true); });
 ['layout','callTxt','worry','want','nick','copyTypes','checks','benefits','price','action','badge'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; const old=q.showIf; q.showIf=v=>!SPECIAL.includes(v.purpose) && (old?old(v):true); });
 { const q=QUESTIONS.find(x=>x.id==='photo'); const old=q.showIf; q.showIf=v=>v.purpose!=='QR案内' && (old?old(v):true); }
 QUESTIONS.forEach(q=>(q.sub||[]).forEach(f=>{ if(['sub','options','count','look'].includes(f.id)){ const old=f.showIf; f.showIf=v=>!SPECIAL.includes(v.purpose) && (old?old(v):true); } }));
@@ -2921,7 +2930,7 @@ QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'目的・場面', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
-<div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、次の順に並びます。上から順に答えてください。価格・おすすめの人・特徴は、裏面（メニュー紹介）に入れます。</p><ol class="gorder"><li>いちばん大きな見出し（【】の部分＝数字などが特に大きくなります）</li><li>見出しの下の説明</li><li>理由の見出しと、理由3つ（アイコン付き）</li><li>締めのひとこと＋サロンロゴの枠</li><li>小さな注記（出典など）</li></ol></div>
+<div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書き、答え（メニュー・商品・価格）は裏面に入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
 <div class="slotmap" aria-label="POPの場所と番号">
   <div class="sm-l"><span class="s1">① タイトル</span><div class="sm-row"><span class="s8">⑧ シール</span><span class="s2">② 呼びかけ</span></div><span class="s3">③ 打ち出し（いちばん大きく）</span>
@@ -3053,12 +3062,13 @@ PRESETS['案内書'] = {
     guideFoot:'サロン名・住所・電話番号をここに入れます',
     sub:'', benefits:'', checks:'', options:'', mcap:'', ans:'', action:'スタッフに声をかける', calls:['<b>ご案内</b>'] };
 PRESETS['必要性を伝える'] = {
-    badges:[], appeal:'髪が整うと、見た目の印象が【約5歳】変わる', name:'髪を整える理由', worry:'', want:'', nick:'', num:'', nicks:[], copy:{},
-    needSub:'研究では、うねりのない髪の人は、うねりのある髪の人より約5歳若く見られました。',
-    needQ:'なぜ、パサつき・うねり・ツヤ不足は起きるの？',
-    needReasons:'髪の表面が傷んでいる｜髪を守るうろこ（キューティクル）と表面の油の膜がはがれると、光がきれいに反射せず、ツヤが減ってパサついて見えます。\n髪の内部の結びつきが乱れている｜カラー・パーマ・熱や年齢の影響で、髪の中のつながりが乱れると、うねりや広がりが出やすくなります。\n髪の油分が減っている｜髪の表面を守る油分が減ると、まとまりがなくなり、手ざわりもごわつきます。',
-    needClose:'髪が整うと、印象はぐっと変わります。まずはご相談ください。',
-    needNote:'出典：Fink et al. 2016（髪のうねり・毛量と見た目の年齢）。個人差があります。',
+    badges:[], appeal:'美髪で、【−5歳】', name:'髪を整える理由', worry:'', want:'', nick:'', num:'', nicks:[], copy:{},
+    needSub:'研究では、うねりのない髪の人は、約5歳若く見られました。',
+    needChecks:'■ダメージ毛\nパサつく\nツヤがない\n枝毛・切れ毛がある\n■エイジング毛\nうねる・広がる\nハリ・コシがない\nまとまりにくい',
+    needQ:'ダメージ毛・エイジング毛になる理由は、3つあります',
+    needReasons:'髪の表面が傷んでいるから｜髪の表面がはがれてデコボコになると、光をはね返せず、ツヤのないパサついた髪に見えます。\n髪の内側が乱れているから｜カラーや熱、年齢の影響で髪の内側が乱れると、うねりや広がりが出やすくなります。\n髪のうるおいが減っているから｜髪を守る油分や水分が減ると、まとまりにくくなり、手ざわりもごわつきます。',
+    needClose:'髪が整うと、印象はぐっと変わります。',
+    needNote:'※「約5歳」は、髪のうねりと見た目の年齢についての研究結果です（Fink et al. 2016）。ツヤやパサつきについての数字ではありません。個人差があります。',
     sub:'', benefits:'', checks:'', options:'', mcap:'', ans:'', action:'スタッフに声をかける', calls:['<b>髪のこと、知っていますか？</b>'] };
 PRESETS['その他'] = {
     badges:['スタッフのおすすめ','お気軽にどうぞ','この季節のおすすめ'],
@@ -3068,7 +3078,7 @@ PRESETS['その他'] = {
     checks:'はじめての方\nもっと詳しく知りたい方\nスタッフに相談したい方', options:'コースA｜おすすめの内容をひとこと｜\nコースB｜おすすめの内容をひとこと｜',
     mcap:'', ans:'「{name}」はスタッフまで', action:'スタッフに声をかける',
     calls:['<b>スタッフのおすすめです</b>','<b>お気軽にどうぞ</b>','<b>はじめての方にもおすすめです</b>','<b>ご案内</b>'] };
-const PRESET_FIELDS = ['needSub','needQ','needReasons','needClose','needNote','qrEye','qrGuide','qrTicket','qrBonus','guideDate','guideBody','guideInfoHd','guideInfo','guideCta','guideFoot','appeal','name','worry','want','nick','num','sub','benefits','checks','options','action','menuItems'];
+const PRESET_FIELDS = ['needSub','needChecks','needQ','needReasons','needClose','needNote','qrEye','qrGuide','qrTicket','qrBonus','guideDate','guideBody','guideInfoHd','guideInfo','guideCta','guideFoot','appeal','name','worry','want','nick','num','sub','benefits','checks','options','action','menuItems'];
 function preset(v){ return PRESETS[v.purpose] || PRESETS['メニュー紹介']; }
 // 案ごとの呼びかけ（{worry}=お悩み、{name}=メニュー名）
 const CALLS = [
@@ -3539,19 +3549,18 @@ function wrap(v, vt, t, vs, cs, body, eyeTxt, orb){
   const brand = `<div class="lg">${makerLogo(v)}${v.brand?`<b>${esc(v.brand)}</b>`:''}</div>`;
   const shop = v.shopLogo==='入れる' && state.imgs.shopLogoImg ? `<img class="shop-logo" src="${state.imgs.shopLogoImg}" alt="">` : (v.shopLogo==='入れる'?`<span class="shop-ph">お店のロゴ</span>`:'');
   const vcls=[vs.mirror?'mirror':'', vs.band?'band':'', vs.invert?'invert':''].join(' ');
-  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED?'HAIR CARE':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':'※効果・仕上がりには個人差があります'}</span></div><span></span></div></div>`;
+  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':'※効果・仕上がりには個人差があります'}</span></div><span></span></div></div>`;
 }
 
 const GEN_SRC=['purpose','purposeOther','worry','want','nick','num','copyTypes','name'];
 function applyPreset(from, to){
   const pf=PRESETS[from]||{}, pt=PRESETS[to]; if(!pt) return;
   PRESET_FIELDS.forEach(f=>{ const cur=String(state.v[f]??''); if(cur==='' || cur===String(pf[f]??'') || (f==='appeal' && cur===state.v._gen)) state.v[f]=pt[f]??''; });
-  if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && to!==NEED && state.v.size==='A4縦'){ state.v.size='A4横'; }
+  if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && state.v.size==='A4縦'){ state.v.size='A4横'; }
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
-  if(to===NEED && !state.v._isBack){ state.v.size='A4縦'; unset('size',false); state.v.backSide='作る'; unset('backSide',false);
-    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介';
-    setTimeout(()=>showMsg('表面＝必要性、裏面＝メニュー紹介で作ります。裏面の内容は「裏面」タブで書き換えられます。'),60); }
-  else if(from===NEED && to!==NEED && state.v.size==='A4縦'){ state.v.size='A4横'; }
+  if(to===NEED && !state.v._isBack){ state.v.backSide='作る'; unset('backSide',false);
+    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.callTxt||'').trim()) state.vB.callTxt='髪を大切にしたい人が選んでいる'; if(!String(state.vB.badge||'').trim()) state.vB.badge='まとまる美髪へ'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='髪の悩みに合わせて、【まとまる髪】へ。';
+    setTimeout(()=>showMsg('表面＝必要性、裏面＝メニュー紹介で作ります。裏面は「裏面」タブで書き換えられます（色・書体・サイズは表とそろえます）。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
 function parseMenu(txt){
@@ -3581,30 +3590,37 @@ function qrcPOP(v, vt, t, vs, k, P){
 // 必要性型（表裏POPの表面）：見出し（【】の数字を大きく）→説明→理由3つ（アイコン付き）→締め＋サロンロゴ枠→出典
 const NEED_ICONS={
   layer:'<path d="M3 8l9-5 9 5-9 5z"/><path d="M3 13l9 5 9-5"/><path d="M3 18l9 5 9-5" opacity=".5"/>',
+  wave:'<path d="M3 8c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 12.5c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M3 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/>',
+  eye:'<path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.2-1.2"/>',
   drop:'<path d="M12 3c3.5 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 2.5-6.5 6-11z"/><path d="M9.5 15a2.6 2.6 0 0 0 2.5 2.5"/>',
   sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
   heat:'<path d="M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-1-.5-2-1-2.5 3 1 5 4 5 7a6 6 0 0 1-12 0c0-5 4-7 6-11.5z"/>',
   spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>',
 };
-function needIcon(txt,i,sub){ const pick=t=>{ t=String(t||''); return /表面|キューティクル|うろこ|ダメージ|傷/.test(t)?'layer':/内部|結び|結合|つなが|芯/.test(t)?'link':/油|水分|うるおい|乾燥|保湿/.test(t)?'drop':/紫外線|日差し|UV/.test(t)?'sun':/熱|アイロン|ドライヤー/.test(t)?'heat':''; }; const k=pick(txt)||pick(sub)||['layer','link','drop'][i%3];
+function needIcon(txt,i,sub){ const pick=t=>{ t=String(t||''); return /表面|キューティクル|うろこ|ダメージ|傷/.test(t)?'layer':/内部|内側|結び|結合|つなが|芯|乱れ|うねり/.test(t)?'wave':/記憶|香り|におい|ニオイ|見た目|印象/.test(t)?'eye':/油|水分|うるおい|乾燥|保湿/.test(t)?'drop':/紫外線|日差し|UV/.test(t)?'sun':/熱|アイロン|ドライヤー/.test(t)?'heat':''; }; const k=pick(txt)||pick(sub)||['layer','wave','drop'][i%3];
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${NEED_ICONS[k]||NEED_ICONS.spark}</svg>`; }
 function needPOP(v, vt, t, vs, k, P){
   const has=x=>String(x||'').trim()!=='', nl=x=>esc(x).replace(/\n/g,'<br>');
-  const eyeTxt=String(v.eyeTxt||'').trim()||EYEBROW[NEED];
-  const eye=ed(k+'eye', esc(eyeTxt), 'p', 'eye');
-  const cl=vt.appeal.replace(/【|】/g,'').length, cs=P?(cl>24?7.6:cl>18?8.6:9.6):(cl>24?6.8:cl>18?7.6:8.4);
-  const head=`<div class="nhd">${eye}${ed(k+'catch', emph(vt.appeal), 'h2', 'catch ncatch')}${has(v.needSub)?ed(k+'nsub', nl(v.needSub.trim()), 'p', 'nsub'):''}</div>`;
+  const cl=vt.appeal.replace(/【|】/g,'').length, cs=P?(cl>24?7.6:cl>16?8.8:10.4):(cl>24?7:cl>16?8.2:10.4);
+  const BR='<span class="brush" aria-hidden="true"></span>';
+  const head=`<div class="nhd">${ed(k+'catch', emph(vt.appeal).replace(/<em>([\s\S]*?)<\/em>/g,(m,x)=>`<em>${BR}<span class="bw">${x}</span></em>`), 'h2', 'catch ncatch')}${has(v.needSub)?ed(k+'nsub', nl(v.needSub.trim()), 'p', 'nsub'):''}</div>`;
+  // お悩みチェック：「■タイプ名」で区切ると、タイプ診断（2個以上で判定）
+  const grp=[]; lines(v.needChecks).forEach(l=>{ const m=l.match(/^[■□●◆]\s*(.+)$/); if(m){ grp.push({n:m[1].trim(),it:[]}); return; } if(!grp.length) grp.push({n:'',it:[]}); grp[grp.length-1].it.push(l); });
+  const gs=grp.filter(g=>g.it.length).slice(0,3), typed=gs.length>=2 && gs.every(g=>g.n);
+  const tname=n=>/タイプ$/.test(n)?n:n+'タイプ';
+  const boxes=gs.map((g,j)=>`<div class="nc">${g.n?ed(k+'cg'+j, esc(g.n), 'span', 'nc-h'):''}<ul>${g.it.slice(0,4).map((c,i)=>ed(k+'cc'+j+'_'+i, esc(c), 'li', '')).join('')}</ul></div>`).join('');
+  const judge=typed?`<div class="nj">${gs.map((g,j)=>`<div><span>${esc(g.n)}が2個以上</span><i>→</i>${ed(k+'nj'+j, esc(tname(g.n)), 'b', '')}</div>`).join('')}<div><span>${gs.length>2?'どれも':'どちらも'}1個以下</span><i>→</i>${ed(k+'njok', '今の髪を守りましょう', 'b', '')}</div></div>`:'';
+  const chk=gs.length?`<div class="nck">${ed(k+'ckq', typed?'あなたはどのタイプ？<small>当てはまるものにチェック</small>':'こんなこと、ありませんか？', 'div', 'nck-q')}<div class="ncs n${gs.length}">${boxes}</div>${judge}</div>`:'';
   const rs=lines(v.needReasons).slice(0,3).map(l=>{ const a=l.split(/[|｜]/); return [a[0].trim(), a.slice(1).join('｜').trim()]; });
-  const q=has(v.needQ)?`<div class="nq">${ed(k+'nq', esc(v.needQ.trim()), 'div', 'nq-t')}${rs.length?`<span class="nq-n">理由は<b>${rs.length}</b>つ</span>`:''}</div>`:'';
-  const cards=rs.length?`<div class="nrs n${rs.length}">${rs.map((r,i)=>`<div class="nr"><div class="ni">${needIcon(r[0],i,r[1])}<b>${i+1}</b></div><div class="nt">${ed(k+'nrh'+i, esc(r[0]), 'div', 'nrh')}${r[1]?ed(k+'nrd'+i, esc(r[1]), 'p', 'nrd'):''}</div></div>`).join('')}</div>`:'';
-  const logo = v.shopLogo==='入れる' ? '' : `<span class="shop-ph">サロンロゴ</span>`;
-  const close=(has(v.needClose)||logo)?`<div class="ncl">${has(v.needClose)?ed(k+'ncl', esc(v.needClose.trim()), 'div', 'ncl-t'):'<span></span>'}${logo}</div>`:'';
+  const q=has(v.needQ)?ed(k+'nq', esc(v.needQ.trim()), 'div', 'nq-t'):'';
+  const cards=rs.length?`<div class="nrs n${rs.length}">${rs.map((r,i)=>`<div class="nr"><div class="ni">${needIcon(r[0],i,r[1])}</div><div class="nt"><div class="nrh"><span class="nn">${i+1}</span>${ed(k+'nrh'+i, esc(r[0]), 'span', '')}</div>${r[1]?ed(k+'nrd'+i, esc(r[1]), 'p', 'nrd'):''}</div></div>`).join('')}</div>`:'';
+  const band=`<div class="nband">${has(v.needClose)?ed(k+'ncl', esc(v.needClose.trim()), 'div', 'ncl-t'):'<span></span>'}${ed(k+'nnext', 'どうすればいい？　答えは裏面へ →', 'div', 'nnext')}</div>`;
   const note=has(v.needNote)?ed(k+'nnote', esc(v.needNote.trim()), 'p', 'nnote'):'';
   const rec=recBlock(v,k+'n');
-  const inner = P ? `${head}<div class="nmid">${q}${cards}</div>${rec}${close}${note}`
-                  : `<div class="nl">${head}${rec}${close}</div><div class="nrt">${q}${cards}${note}</div>`;
-  return wrap(v, vt, t, vs, cs, `<div class="body need ${P?'np':'nw'}">${inner}</div>`, eyeTxt.toUpperCase(), '');
+  const inner = P ? `${head}${chk}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
+                  : `<div class="ntop"><div class="nl">${head}${chk}${rec}</div><div class="nrt">${q}${cards}</div></div>${band}${note}`;
+  return wrap(v, vt, t, vs, cs, `<div class="body need ${P?'np':'nw'}">${inner}</div>`, '', '');
 }
 function guidePOP(v, vt, t, vs, k, P){
   const img=state.imgs.imgMain, nl=x=>esc(x).replace(/\n/g,'<br>');
