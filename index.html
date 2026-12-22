@@ -2889,6 +2889,7 @@ const QUESTIONS = [
         {id:'makerName', label:'ロゴ画像がないときは、メーカー名を文字で入れます', type:'text', showIf:v=>v.maker==='入れる'}]},
   {sec:'C', id:'shopLogo', label:'お店のロゴを入れますか？', type:'radio', required:true,
    options:['入れない','入れる'], def:'入れない',
+   help:'「入れる」で画像がないときは「サロンロゴ」と書いた枠が入り、あとで貼れます。「入れない」なら枠も出しません（ロゴなしで配るとき）。',
    sub:[{id:'shopLogoImg', label:'お店のロゴ画像（POPの右上に入ります）', type:'file', keep:true, showIf:v=>v.shopLogo==='入れる'}]},
   {sec:'C', id:'qr', label:'QRコードを入れますか？', type:'radio',
    help:'Googleマップ・Instagram・TikTokなどへ案内したいときに。最大3つまで入ります。',
@@ -3640,7 +3641,7 @@ function qrBlock(v){
 }
 function wrap(v, vt, t, vs, cs, body, eyeTxt, orb){
   const brand = `<div class="lg">${makerLogo(v)}${v.brand?`<b>${esc(v.brand)}</b>`:''}</div>`;
-  const shop = v.shopLogo==='入れる' && state.imgs.shopLogoImg ? `<img class="shop-logo" src="${state.imgs.shopLogoImg}" alt="">` : (v.shopLogo==='入れる'?`<span class="shop-ph">お店のロゴ</span>`:'');
+  const shop = v.shopLogo==='入れる' && state.imgs.shopLogoImg ? `<img class="shop-logo" src="${state.imgs.shopLogoImg}" alt="">` : (v.shopLogo==='入れる'?`<span class="shop-ph">${vt.type==='sol'?'サロンロゴ':'お店のロゴ'}</span>`:'');
   const vcls=[vs.mirror?'mirror':'', vs.band?'band':'', vs.invert?'invert':''].join(' ');
   return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'&&vt.type!=='sol'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${vt.type==='sol'?'':esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED||vt.type==='sol'?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':vt.type==='sol'?'※使用感・仕上がりには個人差があります':'※効果・仕上がりには個人差があります'}</span></div><span></span></div></div>`;
 }
@@ -3652,7 +3653,7 @@ function applyPreset(from, to){
   if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && state.v.size==='A4縦'){ state.v.size='A4横'; }
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
   if(to===NEED && !state.v._isBack){ state.v.backSide='作る'; unset('backSide',false);
-    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.callTxt||'').trim()) state.vB.callTxt='髪を大切にしたい人が／選んでいる'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
+    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.callTxt||'').trim()) state.vB.callTxt='髪を大切にしたい人が／選んでいる'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
     setTimeout(()=>showMsg('表面＝必要性、裏面＝解決策（メニュー・商品）で作ります。裏面は「裏面」タブで書き換えられます（色・書体・サイズは表とそろえます）。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
