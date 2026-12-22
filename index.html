@@ -2669,9 +2669,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol .stg li::before{content:"✓";color:var(--p-accent);font-weight:800;margin-right:.45em}
 .pop .body.sol .sph-w{flex:1;min-height:0;position:relative;display:flex}
 .pop .body.sol .sph-w .fr{flex:1;display:flex;min-height:0}
-.pop .body.sol .sph-w .fr::before{display:none}
-.pop .body.sol .sph-w .ph.contain{background:transparent}
-.pop .body.sol .sph-w .ph.contain img{padding:0;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*2.4) rgba(0,0,0,.18))}
+.pop .body.sol .sph-w:not(.pl-frame) .fr::before{display:none}
+.pop .body.sol .sph-w.pl-cut .ph.contain{background:transparent}
+.pop .body.sol .sph-w.pl-cut .ph.contain img{padding:0;filter:drop-shadow(0 calc(var(--u)*1.6) calc(var(--u)*2.4) rgba(0,0,0,.18))}
+.pop .body.sol .sph-w.pl-box .ph{border-radius:calc(var(--u)*1.6)}
 .pop[data-type="sol"] .head .shop-logo{background:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*2);border-radius:calc(var(--u)*1)}
 .pop .body.sol .sph-w .ph{flex:1;min-height:calc(var(--u)*40)}
 .pop .body.sol .sph-w.nophoto{flex:0 0 auto;min-height:calc(var(--u)*22)}
@@ -2858,6 +2859,9 @@ const QUESTIONS = [
    sub:[{id:'baseImg', label:'ベースPOPの画像（見本として横に表示します）', type:'file', showIf:v=>v.base==='ある'},
         {id:'baseMode', label:'読み込み方（PDFのとき）', type:'select', options:()=>[['','そのまま再現する（文字は直せます）'],['型だけ','型だけ真似して、新しく作る']], showIf:v=>false},
         {id:'baseType', label:'いちばん近い型', type:'select', options:()=>[['','特に無し（おまかせ）'],...Object.entries(TYPES).filter(([k])=>k!=='replica'&&k!=='back').map(([k,t])=>[k,t.name])], showIf:v=>false}]},
+  {sec:'A', id:'backForm', label:'裏面の形は？', type:'radio', options:['解決策型（表の悩みの答えとして紹介）','ほかの型（下の「何のPOPですか？」に合わせる）'], def:'解決策型（表の悩みの答えとして紹介）',
+   showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
+   help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
    help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介＝読み順型（タイトル→打ち出し→おすすめの方→特徴→金額）／商品紹介＝商品メイン型／キャンペーン＝写真メイン型／お悩み診断＝チェック診断型／必要性を伝える＝表面で「なぜ必要か」を伝え、裏面でメニュー・商品を紹介する表裏セット（裏面は自動で作ります）。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
@@ -2879,6 +2883,7 @@ const QUESTIONS = [
   {sec:'C', id:'photo', label:'写真は使いますか？', type:'radio',
    options:['使う','使わない'], def:'使う',
    sub:[{id:'imgMain', label:'メイン写真（モデル・商品・案内書は大きな写真）', type:'file', showIf:v=>v.photo==='使う'},
+        {id:'photoLook', label:'写真の見せ方', type:'select', options:()=>[['','おまかせ（商品＝切り抜き＋影／メニュー＝四角い写真）'],['cut','切り抜き＋影（白い背景の商品写真に）'],['box','四角い写真を大きく（モデル・施術写真に）'],['frame','線の枠つき']], showIf:v=>v.photo==='使う'&&isSol(v)},
         {id:'imgBefore', label:'ビフォー写真', type:'file', showIf:v=>v.photo==='使う'&&!['案内書','QR案内'].includes(v.purpose)},
         {id:'imgAfter', label:'アフター写真', type:'file', showIf:v=>v.photo==='使う'&&!['案内書','QR案内'].includes(v.purpose)}]},
 
@@ -2995,13 +3000,13 @@ const NEED='必要性を伝える';
 ['layout','callTxt','worry','want','nick','copyTypes','checks','benefits','price','action','badge'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; const old=q.showIf; q.showIf=v=>!SPECIAL.includes(v.purpose) && (old?old(v):true); });
 { const q=QUESTIONS.find(x=>x.id==='photo'); const old=q.showIf; q.showIf=v=>v.purpose!=='QR案内' && (old?old(v):true); }
 QUESTIONS.forEach(q=>(q.sub||[]).forEach(f=>{ if(['sub','options','count','look'].includes(f.id)){ const old=f.showIf; f.showIf=v=>!SPECIAL.includes(v.purpose) && (old?old(v):true); } }));
-['eyeTxt','badge','action','count','look','layout','copyTypes'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id)||allSub(id); if(!q) return; const old=q.showIf; q.showIf=v=>!isSol(v) && (old?old(v):true); });
+['eyeTxt','badge','action'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id)||allSub(id); if(!q) return; const old=q.showIf; q.showIf=v=>!isSol(v) && (old?old(v):true); });
 function allSub(id){ for(const q of QUESTIONS){ const f=(q.sub||[]).find(x=>x.id===id); if(f) return f; } return null; }
 // 解決策型のときだけ、質問の名前と説明を言い換えます
 const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で）','強みの言葉を【】で囲むと、ピンクの筆の線が入ります（表面と同じ印）。例：【頭皮の香水】、知っていますか？　24文字以内が目安です。'],
   name:['商品名・メニュー名（大きく入ります）',''],
-  callTxt:['吹き出しのひとこと（写真の左上・2行まで）','「周りも選んでいる」をやわらかく伝えます。例：いい香りの人が／選んでいる（「／」で改行）。根拠のない数字や「みんな」は使いません。'],
-  benefits:['特徴3つ（1行ずつ「見出し｜説明｜主な成分」）','番号つきで並びます。主な成分は、確認できた資料にあるものだけ書きます（なければ省略）。例：ニオイのもとからケア｜気になるニオイのもとに｜カキタンニン・腐植土抽出物'],
+  callTxt:['吹き出しのひとこと（任意・写真の左上）','空欄なら吹き出しは出ません。「周りも選んでいる」をやわらかく伝えたいときに使います。例：髪を大切にする人が／選んでいる（「／」で改行）。根拠のない数字や「みんな」は使いません。'],
+  benefits:['特徴3つ（1行ずつ「見出し｜説明｜小さな補足」）','番号つきで並びます。補足は省略できます（例：主な成分：〇〇／所要時間：約30分）。成分は確認できた資料にあるものだけ書きます。例：ツヤを与える｜手ざわりのいい、まとまる髪へ｜所要時間：約30分'],
   checks:['こんな方におすすめ（3つまで・1行ずつ）',''],
   photo:['商品・メニューの写真は使いますか？','写真は右の列に大きく入ります。白い背景の写真がきれいです。']};
 QUESTIONS.forEach((q,i)=>q.no=i+1);
@@ -3036,7 +3041,7 @@ const TYPES = {
 const LAYOUT_KEYS=['order','ba','photo','product','check','compare'];
 TYPES.sol={name:'解決策型（裏面）', note:'問いかけ（筆の線）→名前→説明→特徴3つ→こんな方に／写真・締め・金額・サロンロゴ'};
 // 表面が「必要性を伝える」のときの裏面（メニュー紹介・商品紹介）は、解決策型で作ります
-function isSol(v){ return !!(v&&v._isBack) && (curF()||{}).purpose===NEED && ['メニュー紹介','商品紹介'].includes(v.purpose); }
+function isSol(v){ return !!(v&&v._isBack) && (curF()||{}).purpose===NEED && !String(v.backForm||'').startsWith('ほかの型') && ['メニュー紹介','商品紹介'].includes(v.purpose); }
 hideForReplica(); hideOnBack(['size','format']);
 function purposeLayout(v){ return ({'メニュー紹介':'order','商品紹介':'product','キャンペーン':'photo','お悩み診断':'check'})[v.purpose]||'order'; }
 function layoutKey(v){ return LAYOUT_KEYS.find(k=>TYPES[k].name===v.layout)||''; }
@@ -3462,7 +3467,7 @@ function popHTML(v, vt, withPrice){
   if(isBaseMood(v)){ const bm=baseMoodObj(v); if(bm){ state._bm=bm; v={...v, mood:'__base'}; } else v={...v, mood:'上品'}; }
   const vs=styleOf(v, si);
   const t=themeVars(v, vs), k='v'+vt.idx+'_', P=t.orient==='P';
-  const ben=lines(v.benefits).slice(0,3);
+  const ben=lines(v.benefits).slice(0,3).map(l=>l.split(/[|｜]/)[0].trim()); // 「見出し｜説明｜補足」で書いた場合は見出しだけ使う
   const usePh = v.photo!=='使わない';
   const catchLen=vt.appeal.replace(/【|】/g,'').length;
   let cs = P ? (catchLen>22?8.4:catchLen>16?9.6:11) : (catchLen>22?8.4:catchLen>16?9.4:10.6);
@@ -3653,7 +3658,7 @@ function applyPreset(from, to){
   if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && state.v.size==='A4縦'){ state.v.size='A4横'; }
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
   if(to===NEED && !state.v._isBack){ state.v.backSide='作る'; unset('backSide',false);
-    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.callTxt||'').trim()) state.vB.callTxt='髪を大切にしたい人が／選んでいる'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
+    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
     setTimeout(()=>showMsg('表面＝必要性、裏面＝解決策（メニュー・商品）で作ります。裏面は「裏面」タブで書き換えられます（色・書体・サイズは表とそろえます）。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
@@ -3726,12 +3731,13 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const lead=has(v.solLead)?ed(k+'slead', nl(v.solLead.trim()), 'p', 'slead'):'';
   const pts=lines(v.benefits).slice(0,3).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
   const ptt=has(v.solPtTitle)?ed(k+'sptt', esc(v.solPtTitle.trim()), 'div', 'sptt'):'';
-  const plist=pts.length?`<div class="spts n${pts.length}">${pts.map((p,i)=>`<div class="spt"><span class="sn">0${i+1}</span><div class="sb">${ed(k+'sph'+i, esc(p[0]), 'div', 'sph')}${p[1]?ed(k+'spd'+i, esc(p[1]), 'div', 'spd'):''}${p[2]?ed(k+'spi'+i, '主な成分：'+esc(p[2]), 'div', 'spi'):''}</div></div>`).join('')}</div>`:'';
+  const plist=pts.length?`<div class="spts n${pts.length}">${pts.map((p,i)=>`<div class="spt"><span class="sn">0${i+1}</span><div class="sb">${ed(k+'sph'+i, esc(p[0]), 'div', 'sph')}${p[1]?ed(k+'spd'+i, esc(p[1]), 'div', 'spd'):''}${p[2]?ed(k+'spi'+i, esc(p[2]), 'div', 'spi'):''}</div></div>`).join('')}</div>`:'';
   const chk=lines(v.checks).slice(0,3);
   const target=chk.length?`<div class="stg">${ed(k+'stgh','こんな方におすすめ','div','stg-h')}<ul>${chk.map((c,i)=>ed(k+'c'+i, esc(c), 'li', '')).join('')}</ul></div>`:'';
   const bub=has(v.callTxt)?`<div class="sbub">${ed(k+'sbub', esc(v.callTxt.trim()).replace(/[／\/]/g,'<br>'), 'div', '')}</div>`:'';
   const usePh=v.photo!=='使わない';
-  const ph=usePh?`<div class="sph-w">${photoBox('imgMain', v.purpose==='商品紹介'?'商品写真（白い背景がおすすめ）':'メニューの写真', v.purpose==='商品紹介')}${bub}</div>`:(bub?`<div class="sph-w nophoto">${bub}</div>`:'');
+  const look=v.photoLook||(v.purpose==='商品紹介'?'cut':'box');
+  const ph=usePh?`<div class="sph-w pl-${look}">${photoBox('imgMain', v.purpose==='商品紹介'?'商品写真':'メニュー・施術の写真', look==='cut')}${bub}</div>`:(bub?`<div class="sph-w nophoto">${bub}</div>`:'');
   const close=has(v.solClose)?ed(k+'sclose', esc(v.solClose.trim()), 'div', 'sclose'):'';
   const lbl=v.purpose==='商品紹介'?'定価':'料金', pv=String(v.priceVal||'').trim();
   const prv=withPrice && v.price==='入れる' && pv ? `${esc(pv)}${/円|〜$|~$/.test(pv)?'':'円'}（${esc(v.tax||'税込')}）` : `<span class="blank"></span>円（${esc(v.tax||'税込')}）`;
