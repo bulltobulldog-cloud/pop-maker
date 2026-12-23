@@ -2711,6 +2711,8 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .sfig{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
 .pop .body.story .sfig svg{height:100%;max-height:calc(var(--u)*40);width:auto;max-width:80%}
 .pop .body.story .sfig.af svg{stroke:var(--p-accent);max-height:calc(var(--u)*46)}
+.pop .ph img.studio{filter:none!important;padding:0!important}
+.pop .body.story .sph.studio img{filter:none;max-height:calc(var(--u)*78)}
 .pop .body.story .sph.real img{border-radius:calc(var(--u)*1.6);filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
 .pop .body.story .sph.empty{border:1px dashed color-mix(in srgb,var(--p-ink) 30%,transparent);border-radius:calc(var(--u)*2);background:color-mix(in srgb,var(--p-ink) 4%,#fff);color:var(--p-sub);font-size:calc(var(--u)*2.8)}
 .pop .body.story .sgoal{margin-top:auto;background:color-mix(in srgb,var(--p-accent) 10%,#fff);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*3.2);font-size:calc(var(--u)*3.2);color:var(--p-ink)}
@@ -3808,7 +3810,7 @@ function makerLogo(v){
 }
 function photoBox(id, label, contain, tag){
   const src=state.imgs[id];
-  return `<div class="fr"><div class="ph ${contain?'contain':''}">${tag?`<span class="tag ${tag==='After'?'after':''}">${tag}</span>`:''}${src?`<img src="${src}" alt=""${state.pos&&state.pos[id]&&!contain?` style="object-position:${state.pos[id]}"`:''}>`:`<div class="ph-empty">${label}</div>`}</div></div>`;
+  return `<div class="fr"><div class="ph ${contain?'contain':''}">${tag?`<span class="tag ${tag==='After'?'after':''}">${tag}</span>`:''}${src?`<img src="${src}" alt=""${state.cutSt&&state.cutSt[id]==='studio'?' class="studio"':''}${state.pos&&state.pos[id]&&!contain?` style="object-position:${state.pos[id]}"`:''}>`:`<div class="ph-empty">${label}</div>`}</div></div>`;
 }
 function priceBlock(v,k,withPrice){
   const pr = withPrice && v.priceVal ? `¥${esc(v.priceVal)}<small>${esc(v.tax||'税込')}</small>` : `¥<span class="blank"></span>`;
@@ -4195,7 +4197,7 @@ function storyPOP(v, vt, t, vs, k, P, withPrice, pc, price, cta){
   const si=vt.sidx!=null?vt.sidx:vt.idx; const fig=(w)=>`<div class="sfig"><svg viewBox="0 0 120 120" class="ink">${figOf(v,si,w)}</svg></div>`;
   if(chk.length) steps.push(`<div class="sst s-worry">${lab(++n,'こんなお悩み、ありませんか？')}<ul>${chk.map((c,i)=>ed(k+'sc'+i,esc(c),'li','')).join('')}</ul>${fig('before')}</div>`);
   if(cz.length) steps.push(`<div class="sst s-cause">${lab(++n,'その原因は…')}${ed(k+'szh',emph(cz[0]),'b','szh')}${cz[1]?ed(k+'szd',esc(cz[1]),'p','szd'):''}<div class="sico">${needIcon(cz[0].replace(/【|】/g,''),0,cz[1]||'')}</div></div>`);
-  const img=state.imgs.imgMain&&v.photo!=='使わない'?`<div class="sph${state.cutSt&&state.cutSt.imgMain==='done'?'':' real'}"><img src="${state.imgs.imgMain}" alt=""></div>`:(v.purpose==='商品紹介'&&v.photo!=='使わない'?`<div class="sph empty"><span>商品写真</span></div>`:`<div class="sph">${fig('after').replace('sfig','sfig af')}</div>`);
+  const img=state.imgs.imgMain&&v.photo!=='使わない'?`<div class="sph${state.cutSt&&['done','studio'].includes(state.cutSt.imgMain)?(state.cutSt.imgMain==='studio'?' studio':''):' real'}"><img src="${state.imgs.imgMain}" alt=""></div>`:(v.purpose==='商品紹介'&&v.photo!=='使わない'?`<div class="sph empty"><span>商品写真</span></div>`:`<div class="sph">${fig('after').replace('sfig','sfig af')}</div>`);
   const want=String(v.want||preset(v).want||'').trim();
   const goal=want&&!after&&!vt.appeal.replace(/【|】/g,'').includes(want)?`<div class="sgoal">${ed(k+'sgoal',`目指すのは、<b>${esc(want.replace(/[。]+$/,''))}</b>`,'div','')}</div>`:'';
   steps.push(`<div class="sst s-sol">${lab(++n, steps.length?'だから、これ。':'おすすめは、これ。')}<div class="ssolin">${img}<div class="ssolt">${has(v.name)?ed(k+'snm',esc(v.name),'div','snm'+(v.name.length>14?' l2':v.name.length>9?' l1':'')):''}${has(v.sub)?ed(k+'ssub',esc(v.sub),'p','ssub'):''}${ben.length?`<ol class="sben">${ben.map((b,i)=>`<li><span>${i+1}</span><div>${ed(k+'sb'+i,esc(b[0]),'b','')}${b[1]?ed(k+'sbd'+i,esc(b[1]),'p',''):''}</div></li>`).join('')}</ol>`:''}${after&&lines(v.checks).length?`<div class="sfor"><b>こんな方におすすめ</b><ul>${lines(v.checks).slice(0,3).map((c,i)=>ed(k+'sf'+i,esc(c),'li','')).join('')}</ul></div>`:''}${goal}</div></div></div>`);
@@ -4509,7 +4511,7 @@ async function cutProduct(src){
   x.putImageData(id,0,0);
   const pd=Math.round(Math.max(x1-x0,y1-y0)*.03); x0=Math.max(0,x0-pd); y0=Math.max(0,y0-pd); x1=Math.min(W-1,x1+pd); y1=Math.min(H-1,y1+pd);
   const o=cnvOf(x1-x0+1,y1-y0+1); o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
-  return o.toDataURL('image/png');
+  return deskewTrim(o,.03).toDataURL('image/png');
 }
 // 商品として見せる設定（商品紹介、または「切り抜き＋影」）のときは自動で切り抜く
 function wantCut(){ return [state.v, curB()].filter(Boolean).some(v=>v.photo!=='使わない' && (v.photoLook==='cut' || (!v.photoLook && v.purpose==='商品紹介'))); }
@@ -4553,24 +4555,49 @@ async function doFrame(name){
   if(out){ state.imgs[name]=out.src; state.pos=state.pos||{}; state.pos[name]=out.pos; state.cutSt[name]='frame'; } else { state.imgs[name]=src; state.cutSt[name]='raw'; }
   showThumbs(); render();
 }
-// 切り抜いた商品を「白いスタジオで撮ったような写真」にする（床の影＋うっすら映り込み）
+// 少し傾いて写った商品をまっすぐに直し、商品ぎりぎりで切り直す（pad＝まわりに残す割合）
+function deskewTrim(cv, pad){
+  const W=cv.width, H=cv.height, d=cv.getContext('2d').getImageData(0,0,W,H).data;
+  let n=0,sx=0,sy=0; for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2) if(d[(y*W+x)*4+3]>128){ n++; sx+=x; sy+=y; }
+  let src=cv;
+  if(n>50){ const mx=sx/n, my=sy/n; let a=0,b=0,c=0;
+    for(let y=0;y<H;y+=2) for(let x=0;x<W;x+=2) if(d[(y*W+x)*4+3]>128){ const dx=x-mx, dy=y-my; a+=dx*dx; b+=dx*dy; c+=dy*dy; }
+    const tilt=0.5*Math.atan2(2*b, c-a), l1=(a+c)/2+Math.sqrt(((c-a)/2)**2+b*b), l2=(a+c)/2-Math.sqrt(((c-a)/2)**2+b*b);
+    // 細長い商品（ボトル・チューブ）が 1〜15度 傾いているときだけ直す
+    if(l1>l2*2.2 && Math.abs(tilt)>Math.PI/180 && Math.abs(tilt)<Math.PI/12){
+      const r=cnvOf(W,H), rx=r.getContext('2d'); rx.translate(W/2,H/2); rx.rotate(tilt); rx.drawImage(cv,-W/2,-H/2); src=r; }
+  }
+  const W2=src.width, H2=src.height, e=src.getContext('2d').getImageData(0,0,W2,H2).data; let x0=W2,y0=H2,x1=-1,y1=-1;
+  for(let y=0;y<H2;y++) for(let x=0;x<W2;x++) if(e[(y*W2+x)*4+3]>40){ if(x<x0)x0=x; if(x>x1)x1=x; if(y<y0)y0=y; if(y>y1)y1=y; }
+  if(x1<0) return cv;
+  const p=Math.round(Math.max(x1-x0,y1-y0)*pad); x0=Math.max(0,x0-p); y0=Math.max(0,y0-p); x1=Math.min(W2-1,x1+p); y1=Math.min(H2-1,y1+p);
+  const o=cnvOf(x1-x0+1,y1-y0+1); o.getContext('2d').drawImage(src,x0,y0,o.width,o.height,0,0,o.width,o.height); return o;
+}
+// 切り抜いた商品を「白いスタジオで撮ったような写真」にする（床の影＋うっすら映り込み）。
+// まわりはふんわり透明にして、POPの背景の色になじませる
 async function studioize(cutSrc){
-  const im=await imgOf(cutSrc), iw=im.naturalWidth, ih=im.naturalHeight;
-  const H=1500, ph=Math.round(H*.74), pw=Math.round(iw*ph/ih), Wd=Math.max(Math.round(H*.72), Math.round(pw*1.4));
-  const c=cnvOf(Wd,H), x=c.getContext('2d'), floorY=Math.round(H*.86), left=Math.round((Wd-pw)/2), top=floorY-ph;
-  // 背景：奥の壁は明るい白、床はほんの少しグレー（境目はぼかす）
-  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FFFFFF'); g.addColorStop(.70,'#F6F5F3'); g.addColorStop(.86,'#ECEAE6'); g.addColorStop(1,'#E4E1DC');
+  const im0=await imgOf(cutSrc), c0=cnvOf(im0.naturalWidth,im0.naturalHeight); c0.getContext('2d').drawImage(im0,0,0);
+  const im=deskewTrim(c0,0), iw=im.width, ih=im.height;
+  const H=1300, ph=Math.round(H*.78), pw=Math.round(iw*ph/ih), Wd=Math.max(Math.round(H*.6), Math.round(pw*1.5));
+  // 底のふち（半透明の部分）を除いた「しっかりした底」を探し、そこを床にぴったりつける
+  const ad=im.getContext('2d').getImageData(0,0,iw,ih).data; let sb=ih-1, mw=0; const rowW=y=>{ let k=0; for(let xx=0;xx<iw;xx++) if(ad[(y*iw+xx)*4+3]>200) k++; return k; };
+  for(let y=0;y<ih;y+=3) mw=Math.max(mw,rowW(y)); for(let y=ih-1;y>ih*.6;y--){ if(rowW(y)>mw*.3){ sb=y; break; } }
+  const sh=Math.round((ih-1-sb)*ph/ih);
+  const c=cnvOf(Wd,H), x=c.getContext('2d'), floorY=Math.round(H*.86), left=Math.round((Wd-pw)/2), top=floorY-ph+sh;
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FFFFFF'); g.addColorStop(.68,'#F7F6F4'); g.addColorStop(.84,'#EDEBE7'); g.addColorStop(1,'#E6E3DE');
   x.fillStyle=g; x.fillRect(0,0,Wd,H);
-  const rg=x.createRadialGradient(Wd/2,H*.42,0,Wd/2,H*.42,Wd*.7); rg.addColorStop(0,'rgba(255,255,255,.9)'); rg.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=rg; x.fillRect(0,0,Wd,H);
-  // 映り込み（上下反転、下へ行くほど消える）
-  const rf=cnvOf(pw,Math.round(ph*.35)), rx=rf.getContext('2d'); rx.translate(0,ph); rx.scale(1,-1); rx.drawImage(im,0,0,pw,ph); rx.setTransform(1,0,0,1,0,0);
-  rx.globalCompositeOperation='destination-in'; const fg=rx.createLinearGradient(0,0,0,rf.height); fg.addColorStop(0,'rgba(0,0,0,.22)'); fg.addColorStop(1,'rgba(0,0,0,0)'); rx.fillStyle=fg; rx.fillRect(0,0,pw,rf.height);
-  x.drawImage(rf,left,floorY);
+  // 映り込み（上下反転、下へ行くほど消える）。底にぴったりつける
+  const rh=Math.round(ph*.3), rf=cnvOf(pw,rh), rx=rf.getContext('2d'); rx.translate(0,ph); rx.scale(1,-1); rx.drawImage(im,0,0,pw,ph); rx.setTransform(1,0,0,1,0,0);
+  rx.globalCompositeOperation='destination-in'; const fg=rx.createLinearGradient(0,0,0,rh); fg.addColorStop(0,'rgba(0,0,0,.24)'); fg.addColorStop(1,'rgba(0,0,0,0)'); rx.fillStyle=fg; rx.fillRect(0,0,pw,rh);
+  x.drawImage(rf,left,floorY-sh-Math.round(ph*.025));
   // 接地の影（広くうすい影＋足元の濃い影）
-  x.save(); x.filter=`blur(${Math.round(H*.018)}px)`; x.fillStyle='rgba(40,32,24,.22)'; x.beginPath(); x.ellipse(Wd/2,floorY,pw*.62,H*.016,0,0,Math.PI*2); x.fill();
-  x.filter=`blur(${Math.round(H*.005)}px)`; x.fillStyle='rgba(30,24,18,.45)'; x.beginPath(); x.ellipse(Wd/2,floorY-1,pw*.47,H*.005,0,0,Math.PI*2); x.fill(); x.restore();
+  x.save(); x.filter=`blur(${Math.round(H*.016)}px)`; x.fillStyle='rgba(40,32,24,.24)'; x.beginPath(); x.ellipse(Wd/2,floorY-2,pw*.6,H*.014,0,0,Math.PI*2); x.fill();
+  x.filter=`blur(${Math.round(H*.004)}px)`; x.fillStyle='rgba(30,24,18,.65)'; x.beginPath(); x.ellipse(Wd/2,floorY-3,pw*.46,H*.0045,0,0,Math.PI*2); x.fill(); x.restore();
   x.drawImage(im,left,top,pw,ph);
-  return c.toDataURL('image/jpeg',.92);
+  // ふちをふんわり透明に（だ円のグラデーション）
+  x.save(); x.globalCompositeOperation='destination-in'; x.translate(Wd/2,H*.54); x.scale(Wd/H,1);
+  const vg=x.createRadialGradient(0,0,H*.34,0,0,H*.56); vg.addColorStop(0,'rgba(0,0,0,1)'); vg.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=vg; x.fillRect(-H,-H,2*H,2*H); x.restore();
+  return c.toDataURL('image/png');
 }
 async function doStudio(name){
   const cut=state.cutImg&&state.cutImg[name]; if(!cut) return;
