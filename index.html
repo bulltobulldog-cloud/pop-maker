@@ -2544,6 +2544,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .call{font-size:calc(var(--u)*4.1);color:var(--p-sub);letter-spacing:.08em;line-height:1.7}
 .pop .call b{color:var(--p-ink);font-weight:700}
 .pop .catch{word-break:keep-all;overflow-wrap:normal;font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*var(--cs,10.5));line-height:1.36;letter-spacing:.06em;text-wrap:balance}
+.pop{line-break:strict}
 .pop .catch{text-wrap:balance}.pop .bn .t,.pop .body.bold .bn div,.pop .chk li{text-wrap:pretty}
 .pop .catch em,.pop .em{font-style:normal;color:var(--p-accent)}
 /* ピンクの筆の線（売れる土台。どの型・どのテイストでも共通） */
@@ -4459,6 +4460,27 @@ function fitFill(root){
   else if(room>20){ while(f>.72){ const nf=+(f-.03).toFixed(2); setF(nf); f=nf; if(need()<=room) break; } }
   if(f===1) el.style.removeProperty('--u'); else setF(f);
   el.classList.remove('fmeas'); })); }
+/* 最後の行が数文字（例：「へ。」）だけになるのを防ぎます。前の行の終わりの言葉と一緒に改行させ、だめなら見出しを少しだけ小さくします */
+const SEG_JA=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('ja',{granularity:'word'}):null;
+function noOrphan(root){
+  const lineInfo=el=>{ const tops=[]; const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n, chars=[];
+    while((n=w.nextNode())){ for(let i=0;i<n.data.length;i++){ if(/\s/.test(n.data[i])) continue; const r=document.createRange(); r.setStart(n,i); r.setEnd(n,i+1); const b=r.getClientRects()[0]; if(!b||!b.height) continue; chars.push({n,i,top:b.top,h:b.height}); } }
+    if(!chars.length) return null; const lines=[]; chars.forEach(c=>{ const L=lines[lines.length-1]; if(L && Math.abs(c.top-L.top)<c.h*.5) L.c.push(c); else lines.push({top:c.top,c:[c]}); }); return lines; };
+  root.querySelectorAll('.pop [data-edit], .pop li, .pop p, .pop .catch').forEach(el0=>{ if(el0.querySelector('[data-edit],li,p,div')) return; let el=el0;
+    el.querySelectorAll('span.nwr').forEach(s=>s.replaceWith(...s.childNodes)); el.normalize();
+    if(/flex|grid/.test(getComputedStyle(el).display)){ /* 並べ替えの箱の中の文字は、1つの包みにまとめてから扱います（そのまま包むと形が崩れるため） */
+      if(el.children.length) return; const w=document.createElement('span'); w.className='nwin'; while(el.firstChild) w.appendChild(el.firstChild); el.appendChild(w); el=w; }
+    for(let tries=0;tries<5;tries++){
+      const lines=lineInfo(el); if(!lines||lines.length<2) return; const j=lines.findIndex((L,k)=>k>0&&L.c.length<=3&&lines[k-1].c.length>3); if(j<0) return; const last=lines[j].c;
+      const prev=lines[j-1].c; const pl=prev[prev.length-1], end=last[last.length-1]; let first=prev[Math.max(0,prev.length-2)];
+      if(pl.n===end.n && SEG_JA){ /* 前の行の最後の「ことば」ごと次の行へ送ります（言葉の途中で切らない） */
+        const t=pl.n.data, segs=[...SEG_JA.segment(t)].map(g=>g.index); let st=pl.i;
+        /* 送る言葉と元の短い行を合わせて4文字以上になるまで、言葉の切れ目で前へ広げます */
+        for(let q=segs.length-1;q>=0;q--){ if(segs[q]>pl.i) continue; st=segs[q]; const k=prev.findIndex(c=>c.n===pl.n&&c.i===st); const moved=k<0?0:prev.length-k; if(k>=0 && moved+last.length>=4) break; }
+        const k=prev.findIndex(c=>c.n===pl.n&&c.i===st); if(k>=3) first=prev[k]; }
+      if(first.n===end.n && el.querySelectorAll('span.nwr').length<3){ const n=first.n; const tail=n.splitText(first.i); const after=tail.splitText(end.i-first.i+1); const sp=document.createElement('span'); sp.className='nwr'; sp.style.whiteSpace='nowrap'; tail.replaceWith(sp); sp.appendChild(tail); continue; }
+      if(el.classList.contains('catch')){ const cs=parseFloat(getComputedStyle(el).getPropertyValue('--cs'))||10; el.style.setProperty('--cs',(cs*.96).toFixed(2)); continue; }
+      return; } }); }
 function fitCatch(root){ root.querySelectorAll('.pop .catch').forEach(el=>{ el.style.removeProperty('--cs'); el.style.overflowWrap=''; el.classList.remove('wrapok');
   el.querySelectorAll('em').forEach(m=>{ const t=m.nextSibling; if(t&&t.nodeType===3&&/^[。、！？!?」』]/.test(t.data)&&!(m.parentElement&&m.parentElement.classList.contains('nw'))){ const k=t.data.match(/^[。、！？!?」』]+/)[0]; if(/[」』]$/.test(m.textContent)&&k==='。'){ t.data=t.data.slice(1); return; } /* 」のあとの。は見出しでは付けません（。だけが次の行に落ちるため） */ const w=document.createElement('span'); w.className='nw'; w.style.whiteSpace='nowrap'; m.replaceWith(w); w.append(m, k); t.data=t.data.slice(k.length); } });
   const base=parseFloat(getComputedStyle(el).getPropertyValue('--cs'))||10; let cs=base, n=0;
@@ -4493,7 +4515,7 @@ function render(){
   // 大きいプレビュー
   const stage=$('#stage'); stage.innerHTML=withCtx(list[state.sel]&&list[state.sel].back,()=>popHTML((list[state.sel]&&list[state.sel].vo)||v,list[state.sel],withPrice));
   fitStage();
-  fitMenus(document); fitCatch(document); fitFill(document); fitReplica(document); replicaTools();
+  fitMenus(document); fitCatch(document); fitFill(document); noOrphan(document); fitReplica(document); replicaTools();
   stage.querySelectorAll('.rt.ocr').forEach(el=>{ const p=()=>stage.querySelector(`.rp[data-rp="${el.dataset.rk}"]`);
     el.addEventListener('focus',()=>{ el.classList.add('on'); const q=p(); if(q) q.classList.add('on'); fitReplica(stage); });
     el.addEventListener('blur',()=>{ if(!ocrTouched(el.dataset.rk,(state.rgeo||{})[el.dataset.rk])){ el.classList.remove('on'); const q=p(); if(q) q.classList.remove('on'); } }); });
@@ -4582,7 +4604,7 @@ function bakeColors(root){ if(!root) return;
     P.forEach(p=>{ const v=cs.getPropertyValue(p); if(!v) return; if(v.includes('color(')) el.style.setProperty(p,cv(v)); else if(svg&&(p==='fill'||p==='stroke'||p==='stop-color')) el.style.setProperty(p,v); }); }); }
 async function renderCanvas(vt,mode,scale){
   const box=$('#exportStage'); box.innerHTML=popWithEdits(vt,mode);
-  fitMenus(box); fitCatch(box); fitFill(box); fitReplica(box);
+  fitMenus(box); fitCatch(box); fitFill(box); noOrphan(box); fitReplica(box);
   box.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   bakeColors(box.firstElementChild);
   box.querySelectorAll('.ph-empty,.sph.empty span,.gh-ph:not(.none)').forEach(e=>{ e.textContent=''; }); /* 保存する絵には「ここに写真が入ります」を入れません */
