@@ -2851,6 +2851,13 @@ input[type=file]{font-size:12px;max-width:100%}
 /* 解決策型（裏面） */
 .pop .body.sol{display:flex;gap:calc(var(--u)*7);margin-top:calc(var(--u)*1);min-height:0}
 .pop .body.sol.nop .sl{flex:1}
+.pop .fmeas{justify-content:flex-start !important}.pop .fmeas>*{flex-grow:0 !important;margin-top:0 !important}.pop .fmeas .spts,.pop .fmeas .spt,.pop .fmeas .sben{flex-grow:0 !important}
+.pop{--u0:calc(var(--short) / 180)}
+.pop .body.sol.nop.sw .suse{grid-template-columns:1fr !important;gap:calc(var(--u)*1.4)}
+.pop .body.sol.nop.sw .su{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*2.4);row-gap:calc(var(--u)*.4);align-items:center;padding:calc(var(--u)*1.8) calc(var(--u)*2.6)}
+.pop .body.sol.nop.sw .su .sut{grid-row:span 2;align-self:center}
+.pop .body.sol.nop.sw .su b:empty{display:none}
+.pop .body.sol.nop .skick{font-size:calc(var(--u0)*4.4)}
 .pop .body.sol.nop .sr{flex:1.15}
 .pop .body.sol.nop.sp{flex-direction:column;gap:calc(var(--u)*3);justify-content:space-between}
 .pop .body.sol.nop.sp{flex:1 1 auto;min-height:0}
@@ -4377,8 +4384,8 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const right=`<div class="sr">${ph}${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`;
   // 写真がないとき：絵で埋めず、文字だけで成り立つ並びにします（左＝何の商品か・誰向けか／右＝選ぶ理由をカードで大きく）
   if(!usePh){
-    const nfs=Math.min(12, (P?168:100)/Math.max(nlen,1)).toFixed(2);
-    const head=`<div class="shd">${kick}${name.replace('<h2 ',`<h2 style="font-size:calc(var(--u)*${nfs})" `)}${lead}</div>`;
+    const nfs=Math.min(12, (P?160:92)/Math.max(nlen,1)).toFixed(2);
+    const head=`<div class="shd">${kick}${name.replace('<h2 ',`<h2 style="font-size:calc(var(--u0)*${nfs})" `)}${lead}</div>`;
     const bottom=`${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}`;
     const inner=P ? `${head}${tagEl}<div class="nreason">${ptt}${plist}</div>${useEl}${target}<div class="sr">${bottom}</div>`
                   : `<div class="sl">${head}<div class="nbot">${tagEl}${useEl}${target}</div></div><div class="sr"><div class="nreason">${ptt}${plist}</div>${bottom}</div>`;
@@ -4425,6 +4432,14 @@ function menuPOP(v, vt, withPrice, t, vs, k, P, eyeTxt){
 }
 /* 見出し：言葉の途中で折り返さないよう、収まるまで少しずつ文字を小さくする */
 // 色の付いた言葉（商品名など）は途中で改行せず、入りきらないときは文字を小さくします
+// 空白を減らす：文字だけの並びのとき、入りきる範囲で文字と余白をいっしょに大きくして、紙面を埋めます（見出しと商品名は大きさを変えません）
+function fitFill(root){ root.querySelectorAll('.pop .body.sol.nop.sw .sl, .pop .body.sol.nop.sw .nreason, .pop .body.story.noimg .ssolt').forEach(el=>{
+  el.style.removeProperty('--u'); el.classList.add('fmeas');
+  const need=()=>{ const cs=getComputedStyle(el), g=parseFloat(cs.rowGap)||0, kids=[...el.children].filter(c=>c.offsetParent!==null||c.offsetHeight); return kids.reduce((a,c)=>a+c.offsetHeight,0)+g*Math.max(0,kids.length-1); };
+  const room=el.clientHeight-1; let f=1;
+  if(need()<=room){ const mx=el.classList.contains('ssolt')?1.3:el.classList.contains('nreason')?1.2:1.45; while(f+.03<=mx){ const nf=+(f+.03).toFixed(2); el.style.setProperty('--u',`calc(var(--short) / 180 * ${nf})`); if(need()>room){ break; } f=nf; } }
+  if(f===1) el.style.removeProperty('--u'); else el.style.setProperty('--u',`calc(var(--short) / 180 * ${f})`);
+  el.classList.remove('fmeas'); }); }
 function fitCatch(root){ root.querySelectorAll('.pop .catch').forEach(el=>{ el.style.removeProperty('--cs'); el.style.overflowWrap=''; el.classList.remove('wrapok');
   el.querySelectorAll('em').forEach(m=>{ const t=m.nextSibling; if(t&&t.nodeType===3&&/^[。、！？!?」』]/.test(t.data)&&!(m.parentElement&&m.parentElement.classList.contains('nw'))){ const k=t.data.match(/^[。、！？!?」』]+/)[0]; if(/[」』]$/.test(m.textContent)&&k==='。'){ t.data=t.data.slice(1); return; } /* 」のあとの。は見出しでは付けません（。だけが次の行に落ちるため） */ const w=document.createElement('span'); w.className='nw'; w.style.whiteSpace='nowrap'; m.replaceWith(w); w.append(m, k); t.data=t.data.slice(k.length); } });
   const base=parseFloat(getComputedStyle(el).getPropertyValue('--cs'))||10; let cs=base, n=0;
@@ -4459,7 +4474,7 @@ function render(){
   // 大きいプレビュー
   const stage=$('#stage'); stage.innerHTML=withCtx(list[state.sel]&&list[state.sel].back,()=>popHTML((list[state.sel]&&list[state.sel].vo)||v,list[state.sel],withPrice));
   fitStage();
-  fitMenus(document); fitCatch(document); fitReplica(document); replicaTools();
+  fitMenus(document); fitCatch(document); fitFill(document); fitReplica(document); replicaTools();
   stage.querySelectorAll('.rt.ocr').forEach(el=>{ const p=()=>stage.querySelector(`.rp[data-rp="${el.dataset.rk}"]`);
     el.addEventListener('focus',()=>{ el.classList.add('on'); const q=p(); if(q) q.classList.add('on'); fitReplica(stage); });
     el.addEventListener('blur',()=>{ if(!ocrTouched(el.dataset.rk,(state.rgeo||{})[el.dataset.rk])){ el.classList.remove('on'); const q=p(); if(q) q.classList.remove('on'); } }); });
@@ -4541,7 +4556,7 @@ async function saveBlob(name, blob){
 function loadScript(src){ return new Promise((ok,ng)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=ng; document.head.appendChild(s); }); }
 async function renderCanvas(vt,mode,scale){
   const box=$('#exportStage'); box.innerHTML=popWithEdits(vt,mode);
-  fitMenus(box); fitCatch(box); fitReplica(box);
+  fitMenus(box); fitCatch(box); fitFill(box); fitReplica(box);
   box.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   const canvas=await html2canvas(box.firstElementChild,{scale,backgroundColor:null,useCORS:true});
   box.innerHTML=''; return canvas;
