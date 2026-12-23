@@ -4362,7 +4362,9 @@ function render(){
   // 案のサムネイル
   const vbox=$('#variants'); const [w,h]=SIZES[v.size]||SIZES['A4横']; vbox.hidden=list.length<2;
   const mw=170, sc=mw/(w*3.7795);
-  vbox.innerHTML=list.map((vt,i)=>`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}・裏面`:(hasBack(curF())?`案${vt.pn||i+1}・表面`:`案${vt.pn||i+1}`)}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}・${styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
+  // 表面を作っているときは表面の案だけ、裏面のときは裏面の案だけを並べます
+  const onSide=vt=>!hasBack(curF()) || !!vt.back===(state.side==='B'); vbox.hidden=list.filter(onSide).length<2;
+  vbox.innerHTML=list.map((vt,i)=>!onSide(vt)?'':`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}・裏面`:(hasBack(curF())?`案${vt.pn||i+1}・表面`:`案${vt.pn||i+1}`)}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}・${styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
   vbox.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   vbox.querySelectorAll('.vcard').forEach(b=>{ const pick=()=>{ const i=+b.dataset.i, vt=list[i]; if(vt&&hasBack(curF())&&!!vt.back!==(state.side==='B')){ switchSide(vt.back?'B':'F',i); return; } if(state.sel!==i){ state.sel=i; render(); } }; b.addEventListener('pointerdown',pick); b.onclick=pick; });
   // 大きいプレビュー
