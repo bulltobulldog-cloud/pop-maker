@@ -2853,6 +2853,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol.nop .sl{flex:1}
 .pop .fmeas{justify-content:flex-start !important}.pop .fmeas>*{flex-grow:0 !important;margin-top:0 !important}.pop .fmeas .spts,.pop .fmeas .spt,.pop .fmeas .sben{flex-grow:0 !important}
 .pop{--u0:calc(var(--short) / 180)}
+.pop .body.sol .sbadge{display:flex}.pop .body.sol .sbadge .badge{position:static;transform:none}
 .pop .body.sol.nop.sw .suse{grid-template-columns:1fr !important;gap:calc(var(--u)*1.4)}
 .pop .body.sol.nop.sw .su{display:grid;grid-template-columns:auto 1fr;column-gap:calc(var(--u)*2.4);row-gap:calc(var(--u)*.4);align-items:center;padding:calc(var(--u)*1.8) calc(var(--u)*2.6)}
 .pop .body.sol.nop.sw .su .sut{grid-row:span 2;align-self:center}
@@ -3039,7 +3040,7 @@ input[type=file]{font-size:12px;max-width:100%}
       <p class="hero-eye">Salon POP Maker</p>
       <h1><span class="hero-en">POP MAKER</span><span class="hero-ja">お客様の心が動くPOPを、質問に答えるだけで。</span></h1>
       <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PNG・PDFで保存</li></ol>
-      <p class="hero-note">メニュー名・商品名を入れるだけで、例文入りのPOPができます。あとは直すだけ。</p>
+      <p class="hero-note">質問に上から答えるだけで、例文入りのPOPができます。あとは直すだけ。</p>
     </div>
     <div class="hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -3164,7 +3165,7 @@ const QUESTIONS = [
   {sec:'D', id:'name', slot:'①', label:'メニュー名・商品名', type:'text', def:'髪質改善トリートメント', help:'入れると、そのジャンル（白髪・カラー・シャンプーなど）に合った例文が、下の質問とPOPに自動で入ります。あとは直すだけです。'},
   {sec:'D', id:'eyeTxt', label:'上の小さな見出し（英字・空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose), help:'タイトルの上に小さく入る英字です（例：Hair Care Menu）。横向きでは右の縦書きの文字にも使います。「Hair Care Menu」に限らず、自由に書き換えられます。',
    sub:[{id:'tagTxt', label:'右上の小さな文字（空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose)}]},
-  {sec:'D', id:'callTxt', slot:'②', label:'呼びかけ（打ち出しの上に小さく入る一言）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', help:'空欄なら「〇〇が気になる方へ」などを自動で入れます。・「〜な人が選んでいる」「〜な人が通っている」のような、やわらかい言い方も効きます（根拠のない数字や「みんな」は使わない）。'},
+  {sec:'D', id:'callTxt', slot:'②', label:'呼びかけ（短い一言）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', help:'打ち出しの上に小さく入ります（紹介型で写真があるときは、写真の吹き出しに入ります）。空欄なら「〇〇が気になる方へ」などを自動で入れます。・「〜な人が選んでいる」「〜な人が通っている」のような、やわらかい言い方も効きます（根拠のない数字や「みんな」は使わない）。'},
   {sec:'D', id:'worry', slot:'③', hint:true, label:'お客様のお悩みは？', type:'text', showIf:v=>false,
    help:'「・」で区切って書けます。最初のお悩みが見出しに使われます。', def:'広がり・パサつき・うねり…'},
   {sec:'D', id:'want', slot:'③', hint:true, label:'お客様の「なりたい姿」は？', type:'text', showIf:v=>false,
@@ -3187,7 +3188,7 @@ const QUESTIONS = [
   {sec:'D', id:'needReasons', label:'理由（3つまで・1行ずつ「見出し｜説明」）', type:'textarea', ph:'例：皮脂がたまりやすいから｜頭皮は皮脂が多く、時間がたつとにおいのもとになりやすくなります', showIf:v=>v.purpose==='必要性を伝える',
    help:'アイコン付きで並びます。出典のある数字があるときは「見出し｜説明｜60%」のように3つ目に書くと、アイコンの丸に数字が大きく入ります（出典は説明の最後か注記に）。見出しは「〜だから」、説明は「〜すると、〜になります」とつながる文で2行くらいが読みやすいです。・専門用語は使わず、症状のくり返しではなく「しくみ」を書きます。・数字・たとえ話・意外性（「実は、〜も逆効果」）を1つずつ入れると記憶に残ります。'},
   {sec:'D', id:'needClose', label:'締めのひとこと', type:'text', ph:'例：夕方のにおい、今日もがまんしますか？', showIf:v=>v.purpose==='必要性を伝える',
-   help:'下の帯の左に入ります。右にはボタンが入ります（裏面を作るときは「答えは裏面へ」、作らないときは「くわしくは、スタッフへ」。文字はPOP上で直せます）。例：夕方のニオイ、今日もがまんしますか？'},
+   help:'POPのいちばん下の帯の左に入ります。帯の右には、裏面を作るときは「答えは裏面へ」、作らないときは「くわしくは、スタッフへ」のボタンが入ります。どちらの文字もPOPの上で直せます。例：夕方のニオイ、今日もがまんしますか？'},
   {sec:'D', id:'needNote', label:'いちばん下の小さな注記（出典など）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
    help:'研究や数字を使ったときは、出典と、その数字が何についての結果か（範囲）を書きます。見出しが出典より広い言い方になるときは、特に必要です。「個人差があります」も入れておくと安心です。'},
   {sec:'D', id:'solLead', label:'商品・メニューの説明（名前の下・1〜2行）', type:'textarea', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
@@ -3220,19 +3221,19 @@ const QUESTIONS = [
    options:['空欄にする','入れる'], def:'空欄にする',
    sub:[{id:'priceVal', label:'価格（例：5,000〜）', type:'text', showIf:v=>v.price==='入れる'},
         {id:'tax', label:'税の表示', type:'select', options:()=>[['税込','税込'],['税抜','税抜']], showIf:v=>v.price==='入れる'}]},
-  {sec:'D', id:'solClose', label:'写真の下の締めのひとこと', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
+  {sec:'D', id:'solClose', label:'価格の上の締めのひとこと', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'言い切りの一文にします。例：いい香りは、頭皮ケアから。／毎日のひと手間で、うるおいに満ちた髪へ。'},
   {sec:'D', id:'solUse', label:'使い方カード（任意・2つまで・「いつ｜見出し｜説明」を1行ずつ。例：毎日｜乾かす前に｜タオルドライ後、毛先を中心になじませる）', type:'textarea', showIf:v=>isSol(v)||SOL_P.includes(v.purpose)},
   {sec:'D', id:'solTags', label:'特徴の小さなタグ（任意・3つまで・「・」区切り。例：重くならない・芯からやわらかく・やさしい香り）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose)},
   {sec:'D', id:'solDays', label:'1つで何日くらい使えますか？（任意・数字。例：90）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose), help:'価格と日数が入っていると、金額の上に「1日あたり 約◯円」が入ります（価格を入れたときだけ）。'},
-  {sec:'D', id:'solVoice', label:'お客様の声（任意・2つまで・1行ずつ。実際にいただいた声だけを入れてください）', type:'textarea', showIf:v=>isSol(v)||STORY_P.includes(v.purpose), help:'「周りの人も使っている」と伝わると、手に取ってもらいやすくなります。写真の下に「ご愛用者の声」として入ります。'},
+  {sec:'D', id:'solVoice', label:'お客様の声（任意・2つまで・1行ずつ。実際にいただいた声だけを入れてください）', type:'textarea', showIf:v=>isSol(v)||STORY_P.includes(v.purpose), help:'「周りの人も使っている」と伝わると、手に取ってもらいやすくなります。「ご愛用者の声」「お客様の声」として、価格の近くに入ります。'},
   {sec:'D', id:'solNote', label:'金額の下の小さな案内（任意）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'例：香りのお試しは、スタッフにお声がけください。'},
   {sec:'D', id:'action', slot:'⑦', label:'ボタン（見た人にしてほしいこと）', type:'radio',
    options:['スタッフに声をかける','今日のメニューに追加','商品を買う','次回の予約','自分で入力'], def:'スタッフに声をかける',
    sub:[{id:'actionText', label:'ボタンの文言', type:'text', showIf:v=>v.action==='自分で入力'}]},
 
-  {sec:'D', id:'badge', slot:'⑧', label:'目立たせる一言シール（任意）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', suggest:true, help:'呼びかけ（②）の左に、色付きのシールで入ります。季節・期間・タイミングなど「今だから」の理由に使います。事実と違う「限定」「No.1」は使わないでください。'},
+  {sec:'D', id:'badge', slot:'⑧', label:'目立たせる一言シール（任意）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', suggest:true, help:'POPのいちばん上（問いかけの文の上）に、色付きのシールで入ります。季節・期間・タイミングなど「今だから」の理由に使います。事実と違う「限定」「No.1」は使わないでください。'},
 
   {sec:'D', id:'info', label:'メニュー表の中身', type:'group', showIf:v=>v.purpose==='メニュー表',
    sub:[
@@ -3240,8 +3241,8 @@ const QUESTIONS = [
         {id:'menuItems', label:'メニューの中身（「■カテゴリ名」の下に「メニュー名｜説明｜価格」を1行ずつ。説明は省略できます）', type:'textarea', def:'', showIf:v=>v.purpose==='メニュー表'},
         {id:'sub', label:'なぜそうなれるのか（根拠の一言・小さく入ります）', type:'text', def:'傷んでから直すのではなく、これからも髪を楽しむためのトリートメント。'},
         {id:'options', label:'選べるコース（比較型で使います・「名前｜説明｜価格」）', type:'textarea', def:'クイック｜手軽にツヤをプラス｜\nフルコース｜しっかり集中ケアで手ざわりまで変える｜', showIf:v=>v.purpose!=='メニュー表'}]},
-  {sec:'D', id:'illust', label:'イラスト型の文（イラスト型の案で使います）', type:'group', showIf:v=>!SPECIAL.includes(v.purpose)&&v.purpose!==NEED&&v.purpose!=='メニュー表',
-   help:'イラスト型は、絵で「使う前→使ったあと」や「使い方」を見せる型です。上の小さな案から選べます。空欄ならおまかせの文が入ります。',
+  {sec:'D', id:'illust', label:'イラスト型の文（イラスト型の案で使います）', type:'group', showIf:v=>{ if(SPECIAL.includes(v.purpose)||v.purpose===NEED||v.purpose==='メニュー表') return false; try{ return variantList(v).some(x=>/^il/.test(x.type)); }catch(e){ return false; } }, // 案にイラスト型が出ないときは、この質問も出しません
+   help:'イラスト型は、絵で「使う前→使ったあと」や「使い方」を見せる型です。右の小さな案にイラスト型があるときに使います。空欄ならおまかせの文が入ります。',
    sub:[{id:'ilBefore', label:'ビフォー→アフター：左の見出し（例：いつものケアだと…）', type:'text', def:''},
         {id:'ilWorry', label:'左の悩み（3つ・「・」区切り。例：パサパサ・うねり・ごわつき）', type:'text', def:''},
         {id:'ilMid', label:'まん中の一言（例：乾かす前に、なじませるだけ）', type:'text', def:''},
@@ -3675,7 +3676,7 @@ function buildForm(){
       (q.sub||[]).forEach(s=>{ html+=`<div class="sub-field" data-sub="${s.id}"><small>${esc(s.label)}</small>${fieldHTML(s)}</div>`; });
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
-  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはここだけ<span class="hint">メニュー名を入れると例文が入ります</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
+  html+=`<details class="sec start" open><summary><span class="letter">★</span>基本の質問<span class="hint">上から順に答えてください</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
   BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return;  if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='backSide') html+='<hr class="bsep">'+NEED_THEMEBOX; }); // 形を決める質問（〜裏面）と中身の質問のあいだに区切り線
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
@@ -4347,6 +4348,7 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const BR='<span class="brush" aria-hidden="true"></span>';
   const kick=has(vt.appeal)?ed(k+'catch', emph(vt.appeal).replace(/<em>([\s\S]*?)<\/em>([、。！？!?]?)/g,(m,x,q)=>`<span class="nw"><em>${BR}<span class="bw">${x}</span></em>${q}</span>`), 'p', 'skick'):'';
   const nm=String(v.name||'').trim(), nlen=nm.length;
+  const badgeS=has(v.badge)?`<div class="sbadge">${ed(k+'badge', esc(v.badge.trim()), 'span', 'badge')}</div>`:''; // 一言シール（基本の質問で聞いているので、紹介型にも出します）
   const name=ed(k+'sname', esc(nm||'商品名'), 'h2', 'sname'+(nlen>16?' xl':nlen>10?' lg':''));
   // 空欄のところは、ジャンルに合った文で埋めます（名前だけでも完成品の密度にするため）
   const X=solx(v), pr=preset(v)||{}, prb=lines(pr.benefits||'');
@@ -4380,19 +4382,19 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const tg=String(has(v.solTags)?v.solTags:(pr.good||cat.good||'')).split(/[・、,，\/／]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
   const usePh0=v.photo!=='使わない' && !!state.imgs.imgMain; // 写真ありの横向きは左がいっぱいなので、使い方カードがあるときはタグを省きます
   const tagEl=tg.length&&!((uses.length>2||(usePh0&&uses.length))&&!P)?`<div class="stags">${tg.map((x,i)=>ed(k+'stg'+i, esc(x), 'span', '')).join('')}</div>`:'';
-  const left=`<div class="sl"><div class="shd">${kick}${name}${lead}</div>${useEl}${tagEl}${ptt}${plist}${target}</div>`;
+  const left=`<div class="sl"><div class="shd">${badgeS}${kick}${name}${lead}</div>${useEl}${tagEl}${ptt}${plist}${target}</div>`;
   const vo=lines(v.solVoice).slice(0,2); const voice=vo.length?`<div class="svoice"><span class="svh">ご愛用者の声</span><div class="svq">${vo.map((q,i)=>ed(k+'svq'+i, '「'+esc(q.replace(/^[「『]|[」』]$/g,''))+'」', 'div', '')).join('')}</div></div>`:'';
   const right=`<div class="sr">${ph}${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`;
   // 写真がないとき：絵で埋めず、文字だけで成り立つ並びにします（左＝何の商品か・誰向けか／右＝選ぶ理由をカードで大きく）
   if(!usePh){
     const nfs=Math.min(12, (P?160:92)/Math.max(nlen,1)).toFixed(2);
-    const head=`<div class="shd">${kick}${name.replace('<h2 ',`<h2 style="font-size:calc(var(--u0)*${nfs})" `)}${lead}</div>`;
+    const head=`<div class="shd">${badgeS}${kick}${name.replace('<h2 ',`<h2 style="font-size:calc(var(--u0)*${nfs})" `)}${lead}</div>`;
     const bottom=`${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}`;
     const inner=P ? `${head}${tagEl}<div class="nreason">${ptt}${plist}</div>${useEl}${target}<div class="sr">${bottom}</div>`
                   : `<div class="sl">${head}<div class="nbot">${tagEl}${useEl}${target}</div></div><div class="sr"><div class="nreason">${ptt}${plist}</div>${bottom}</div>`;
     return wrap(v, vt, t, vs, P?8:7, `<div class="body sol nop ${P?'sp':'sw'}">${inner}</div>`, '', '');
   }
-  return wrap(v, vt, t, vs, P?8:7, `<div class="body sol ${P?'sp':'sw'}">${P?`<div class="sl">${`<div class="shd">${kick}${name}${lead}</div>`}${useEl}${tagEl}</div><div class="smid">${ph}<div class="sl">${ptt}${plist}</div></div>${target}<div class="sr">${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`:left+right}</div>`, '', '');
+  return wrap(v, vt, t, vs, P?8:7, `<div class="body sol ${P?'sp':'sw'}">${P?`<div class="sl">${`<div class="shd">${badgeS}${kick}${name}${lead}</div>`}${useEl}${tagEl}</div><div class="smid">${ph}<div class="sl">${ptt}${plist}</div></div>${target}<div class="sr">${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`:left+right}</div>`, '', '');
 }
 function guidePOP(v, vt, t, vs, k, P){
   const img=state.imgs.imgMain, nl=x=>esc(x).replace(/\n/g,'<br>');
