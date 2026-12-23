@@ -4523,6 +4523,7 @@ function lintPop(){ const el=$('#lint'), pop=document.querySelector('#stage .pop
   const hd=pop.querySelector('.skick,.ncatch,.catch'); if(hd){ const n=(hd.innerText||'').replace(/\s/g,'').length; if(n>24) out.push(`<b>見出しが${n}文字です。</b>24文字以内にすると、2秒で伝わりやすくなります。`); }
   NG_RULES.forEach(([re,msg])=>{ const hit=[...new Set(txt.match(re)||[])]; if(hit.length) out.push(`<b>「${hit.map(esc).join('」「')}」</b>：${msg}。`); });
   out.push(...lintPro(pop, hd));
+  if(pop.querySelector('.ph-empty,.sph.empty,.gh-ph:not(.none)')) out.push('<b>写真の枠が空です。</b>Q3の欄から写真を入れてください。写真を使わないときは、Q3を「使わない」にすると写真なしの形になります（保存すると枠の中の案内文は消え、空の枠だけが残ります）。');
   el.hidden=!out.length; el.innerHTML=out.length?'⚠ プロの目でチェック（POPには入りません）<br>'+out.join('<br>'):''; }
 // これまでのPOPづくりで、直す前に必ず見ていたところ（はみ出し・同じ言葉のくり返し・何のケアか・数字の出典）
 const GENRE_W=/髪|頭皮|頭|地肌|白髪|カラー|色|うねり|クセ|くせ|パサ|ツヤ|艶|香り|ニオイ|におい|ダメージ|傷|まとま|広が|ごわ|きしみ|ぺたんこ|こり|ボリューム|ストレート|パーマ|トリートメント|スパ|カット|シャンプー|手ざわり|手触り/;
@@ -4572,10 +4573,18 @@ async function saveBlob(name, blob){
   const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.download=name; a.href=url; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 function loadScript(src){ return new Promise((ok,ng)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=ng; document.head.appendChild(s); }); }
+/* 保存用：html2canvas は color-mix() の色（color(srgb …)）を読めず保存が止まるので、色を rgba にして要素に直接書き込みます。SVG の塗りも直接書き込みます（画像にしたときに色の変数が消えるため） */
+function bakeColors(root){ if(!root) return;
+  const cv=s=>s.replace(/color\(srgb ([-\d.e]+) ([-\d.e]+) ([-\d.e]+)(?: \/ ([-\d.e]+))?\)/g,(m,r,g,b,a)=>`rgba(${Math.round(r*255)},${Math.round(g*255)},${Math.round(b*255)},${a===undefined?1:a})`);
+  const P=['color','background-color','background-image','border-top-color','border-right-color','border-bottom-color','border-left-color','outline-color','text-decoration-color','box-shadow','text-shadow','fill','stroke','stop-color','-webkit-text-stroke-color','caret-color'];
+  [root,...root.querySelectorAll('*')].forEach(el=>{ const cs=getComputedStyle(el), svg=el instanceof SVGElement;
+    P.forEach(p=>{ const v=cs.getPropertyValue(p); if(!v) return; if(v.includes('color(')) el.style.setProperty(p,cv(v)); else if(svg&&(p==='fill'||p==='stroke'||p==='stop-color')) el.style.setProperty(p,v); }); }); }
 async function renderCanvas(vt,mode,scale){
   const box=$('#exportStage'); box.innerHTML=popWithEdits(vt,mode);
   fitMenus(box); fitCatch(box); fitFill(box); fitReplica(box);
   box.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  bakeColors(box.firstElementChild);
+  box.querySelectorAll('.ph-empty,.sph.empty span,.gh-ph:not(.none)').forEach(e=>{ e.textContent=''; }); /* 保存する絵には「ここに写真が入ります」を入れません */
   const canvas=await html2canvas(box.firstElementChild,{scale,backgroundColor:null,useCORS:true});
   box.innerHTML=''; return canvas;
 }
@@ -4619,6 +4628,7 @@ function exportPDF(){
   ps.textContent=`@media print{@page{size:${w}mm ${h}mm;margin:0}}`;
   const pa=$('#printArea'); pa.innerHTML=modes.map(m=>popWithEdits(vt,m)).join('');
   pa.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  pa.querySelectorAll('.ph-empty,.sph.empty span,.gh-ph:not(.none)').forEach(e=>{ e.textContent=''; });
   const sc=[...document.querySelectorAll('#stage .catch')]; pa.querySelectorAll('.pop').forEach(pp=>pp.querySelectorAll('.catch').forEach((c,i)=>{ if(sc[i]){ c.style.cssText=sc[i].style.cssText; } }));
   const sm=document.querySelector('#stage .mlist'); if(sm) pa.querySelectorAll('.mlist').forEach(e=>e.style.setProperty('--ms',sm.style.getPropertyValue('--ms')));
   const old=document.title; document.title=fileBase(vt,modes[0]);
