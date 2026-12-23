@@ -2460,7 +2460,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .preview{position:sticky;top:12px;display:flex;flex-direction:column;gap:12px;min-width:0}
 @media (min-width:901px){.preview{max-height:calc(100vh - 24px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px}}
-.variants{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.variants{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;flex:none;min-height:fit-content}
 .vcard{flex:none;border:2px solid var(--line);border-radius:8px;background:var(--panel);padding:6px;cursor:pointer;text-align:left;font:inherit;color:var(--fg)}
 .vcard[aria-pressed="true"]{border-color:var(--accent)}
 .vcard .mini{overflow:hidden;border-radius:4px;background:#fff}
@@ -2999,7 +2999,7 @@ input[type=file]{font-size:12px;max-width:100%}
       <p class="hero-eye">Salon POP Maker</p>
       <h1><span class="hero-en">POP MAKER</span><span class="hero-ja">お客様の心が動くPOPを、質問に答えるだけで。</span></h1>
       <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PNG・PDFで保存</li></ol>
-      <p class="hero-note">名前を入れるだけで、悩み→原因→解決のストーリーの下書きが入ります。直すだけでOK。</p>
+      <p class="hero-note">メニュー名・商品名を入れるだけで、例文入りのPOPができます。あとは直すだけ。</p>
     </div>
     <div class="hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -3066,7 +3066,7 @@ const QUESTIONS = [
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
-   help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介・商品紹介・キャンペーン・お悩み診断は、1案目が「お悩み→原因→解決」のストーリー型で、ほかの型の案も一緒に出ます／必要性を伝える＝「なぜ必要か」を伝えるPOP（1枚だけでも、裏面にメニュー・商品を入れた表裏セットでも作れます）／メニュー表・案内書・QR案内は、それ専用の形で作ります。',
+   help:'メニュー紹介・商品紹介・キャンペーン・お悩み診断は、「お悩み→原因→解決」の流れのPOPを中心に、3つの案を作ります。／必要性を伝える＝「なぜ必要か」を伝えるPOPです。／メニュー表・案内書・QR案内は、それ専用の形で作ります。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
   {sec:'A', id:'user', label:'お店として使いますか？個人で使いますか？', type:'radio', showIf:v=>false,
@@ -3121,7 +3121,7 @@ const QUESTIONS = [
         {id:'ex1Label', label:'画像1の下に入れる文字（空欄でもOK）', type:'text', showIf:v=>v.extra==='あり'},
         {id:'ex2Img', label:'画像2', type:'file', keep:true, showIf:v=>v.extra==='あり'},
         {id:'ex2Label', label:'画像2の下に入れる文字（空欄でもOK）', type:'text', showIf:v=>v.extra==='あり'}]},
-  {sec:'D', id:'name', slot:'①', label:'タイトル（メニュー名・商品名）', type:'text', def:'髪質改善トリートメント', help:'POPのいちばん上と価格の横に入ります。'},
+  {sec:'D', id:'name', slot:'①', label:'メニュー名・商品名', type:'text', def:'髪質改善トリートメント', help:'入れると、そのジャンル（白髪・カラー・シャンプーなど）に合った例文が、下の質問とPOPに自動で入ります。あとは直すだけです。'},
   {sec:'D', id:'eyeTxt', label:'上の小さな見出し（英字・空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose), help:'タイトルの上に小さく入る英字です（例：Hair Care Menu）。横向きでは右の縦書きの文字にも使います。「Hair Care Menu」に限らず、自由に書き換えられます。',
    sub:[{id:'tagTxt', label:'右上の小さな文字（空欄なら自動）', type:'text', showIf:v=>v.purpose!=='メニュー表'&&!SPECIAL.includes(v.purpose)}]},
   {sec:'D', id:'callTxt', slot:'②', label:'呼びかけ（打ち出しの上に小さく入る一言）', type:'text', def:'', showIf:v=>v.purpose!=='メニュー表', help:'空欄なら「〇〇が気になる方へ」などを自動で入れます。・「〜な人が選んでいる」「〜な人が通っている」のような、やわらかい言い方も効きます（根拠のない数字や「みんな」は使わない）。'},
@@ -3593,7 +3593,7 @@ function fieldHTML(f){
     <small>または、色を書く（例：ネイビー、#B4576A）／右の四角から自由に選ぶ</small><div class="urlrow"><input type="text" id="${id}_txt" placeholder="色の名前か色コード"><input type="color" id="${id}" name="${f.id}" value="#A4505A" style="height:36px;width:56px;border:0;background:none;padding:0"></div><p class="help" id="${id}_now"></p></div>`;
   return '';
 }
-const STORY_BOX=`<div class="storybox" data-story><b>ストーリーの順番で作ります</b><ol><li><span>お悩み</span>どんな悩みの方に？</li><li><span>原因</span>なぜ起きる？</li><li><span>解決</span>いちばん大きな文と、良くなる理由</li><li><span>安心・行動</span>お客様の声・価格・スタッフへ</li></ol><small>POPは上からこの順で読まれます。名前を入れると、ジャンルに合った下書きが入ります。</small></div>`;
+const STORY_BOX=`<div class="storybox" data-story><b>ストーリーの順番で作ります</b><ol><li><span>お悩み</span>どんな悩みの方に？</li><li><span>原因</span>なぜ起きる？</li><li><span>解決</span>いちばん大きな文と、良くなる理由</li><li><span>安心・行動</span>お客様の声・価格・スタッフへ</li></ol><small>POPは上からこの順で読まれます。下の質問には例文が入っているので、そのまま使っても、書き換えてもOKです。</small></div>`;
 function buildForm(){
   const form=$('#form'); let html='';
   const qHTML=q=>{ let html='';
@@ -3605,7 +3605,7 @@ function buildForm(){
       (q.sub||[]).forEach(s=>{ html+=`<div class="sub-field" data-sub="${s.id}"><small>${esc(s.label)}</small>${fieldHTML(s)}</div>`; });
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
-  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはここだけ<span class="hint">名前を入れると下書きが入ります</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
+  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはここだけ<span class="hint">メニュー名を入れると例文が入ります</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
   BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; if(id==='backSide') html+='<hr class="bsep">'; if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='purpose') html+=NEED_THEMEBOX; });
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
