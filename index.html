@@ -2876,8 +2876,9 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop[data-type="sol"] .head .shop-logo{background:#fff;padding:calc(var(--u)*1.2) calc(var(--u)*2);border-radius:calc(var(--u)*1)}
 .pop .body.sol .sph-w .ph{flex:1;min-height:calc(var(--u)*40)}
 .pop .body.sol .sph-w.nophoto{flex:0 0 auto;min-height:calc(var(--u)*22)}
-.pop .body.sol .sph-w.sill{min-height:calc(var(--u)*40);align-items:center;justify-content:center;border-radius:calc(var(--u)*2);background:rgba(0,0,0,.035)}
-.pop .body.sol .sph-w.sill svg{width:78%;height:auto;max-height:calc(var(--u)*60)}
+.pop .body.sol .sph-w.sill{min-height:calc(var(--u)*40);align-items:center;justify-content:center;border-radius:calc(var(--u)*2.4);overflow:hidden;
+ background:radial-gradient(circle at 16% 20%,rgba(255,255,255,.85) 0 calc(var(--u)*3),transparent calc(var(--u)*3.3)),radial-gradient(circle at 86% 30%,rgba(255,255,255,.6) 0 calc(var(--u)*5),transparent calc(var(--u)*5.3)),radial-gradient(circle at 78% 84%,rgba(255,255,255,.7) 0 calc(var(--u)*2.2),transparent calc(var(--u)*2.5)),linear-gradient(165deg,color-mix(in srgb,var(--p-accent) 8%,#fff),color-mix(in srgb,var(--p-accent) 24%,#fff))}
+.pop .body.sol .sph-w.sill svg{width:96%;height:auto;max-height:calc(var(--u)*74)}
 .pop .body.sol .sbub{position:absolute;left:calc(var(--u)*-2);top:calc(var(--u)*2);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*2.7);line-height:1.5;padding:calc(var(--u)*1.6);word-break:keep-all;z-index:2}
 .pop .body.sol .sbub::after{content:"";position:absolute;right:calc(var(--u)*1.6);bottom:calc(var(--u)*.6);border:calc(var(--u)*2.4) solid transparent;border-top-color:var(--p-ink);transform:rotate(-38deg)}
 .pop .body.sol .sclose{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.6);letter-spacing:.05em;text-align:center;color:var(--p-ink);line-height:1.4}
@@ -3535,6 +3536,22 @@ const CAUSE={
  treat:'広がり・パサつきの元は、【内側のうるおい不足】｜カラーや熱、紫外線で、髪の中の水分や栄養は少しずつ失われます',
  generic:'その悩み、【毎日の積み重ね】が原因かもしれません｜熱・乾燥・紫外線など、毎日のことで髪は少しずつ変わっていきます'};
 { const pk={...PRESET_CAT,'お悩み診断':'treat','その他':'treat'}; Object.entries(pk).forEach(([p,k])=>{ if(PRESETS[p]&&PRESETS[p].cause==null) PRESETS[p].cause=CAUSE[k]; }); }
+// 紹介型の中身（ジャンル別）。名前だけ入れても、完成品と同じ密度になるように：特徴の説明・小見出し・使い方
+const SOLX={
+ gray:{ptt:'白髪と、上手につき合う3つのこと。', desc:['白髪だけを隠すのではなく、まわりの髪色となじむ色をつくります','暗くするだけでなく、明るい色も選べます','根元が伸びてきても、境目が目立ちにくくします']},
+ color:{ptt:'きれいな色が続く、3つの理由。', desc:['ツヤを感じやすい色味と仕上げで、髪がきれいに見えます','肌の色や服の好みから、似合う色をいっしょに考えます','色持ちをよくするケアも、おうちでのやり方もお伝えします']},
+ straight:{ptt:'うねりの悩みに、3つの答え。', desc:['乾かすだけでまとまるから、朝の時間が短くなります','毛先まで自然な丸みを残して、やわらかく仕上げます','雨の日や湿気の多い日も、広がりにくくなります']},
+ perm:{ptt:'朝がラクになる、3つの理由。', desc:['ドライヤーで乾かすだけで、形が決まりやすくなります','トップや毛先に、やわらかなボリュームを足します','巻く時間が減って、朝のしたくがラクになります']},
+ spa:{ptt:'頭皮も、気持ちもすっきり。', desc:['毛穴のまわりの皮脂や汚れを、すっきり落とします','頭のこりをほぐして、目元まで軽く感じられます','カットやカラーと一緒に受けられます']},
+ cut:{ptt:'まとまる髪の、3つの理由。', desc:['乾かすだけで形が決まるよう、重さの位置を調整します','クセや骨格を見て、似合う形を提案します','伸びてきても、きれいな形が続きやすくなります']},
+ shampoo:{ptt:'毎日のシャンプーで、髪が変わる。', desc:['洗ったあとのきしみをおさえ、指通りのよい髪へ','頭皮の皮脂や汚れを、やさしく落とします','プロが選んだものを、ご自宅でも使えます'], use:'毎日|お風呂で|よく泡立ててから、頭皮をもむように洗います\nポイント|すすぎは長めに|泡が残らないよう、しっかり流します'},
+ oil:{ptt:'乾かす前の、ひと手間で。', desc:['乾かす前になじませると、仕上がりにツヤが出ます','毛先の広がりをおさえて、まとまりやすくします','サロンと同じ仕上がりを、ご自宅でも'], use:'毎日|乾かす前に|タオルドライ後、毛先を中心になじませます\n仕上げに|乾いた髪にも|少量を毛先につけると、ツヤとまとまりが出ます'},
+ scalpitem:{ptt:'頭皮のための、3つのポイント。', desc:['頭皮に直接つけるから、気になるところに届きます','頭皮にうるおいを与えて、すこやかな状態に保ちます','サロンで使っているから、使い方もスタッフに聞けます'], use:'毎日|乾かす前に|頭皮に直接なじませ、指の腹でやさしく広げます\nポイント|分け目を変えながら|根元の近くへ、まんべんなくつけます'},
+ outbath:{ptt:'乾かす時間を、ケアの時間に。', desc:['お風呂上がりにつけて乾かすだけで、ケアができます','うるおいを与えて、広がりやパサつきをおさえます','サロンと同じケアを、ご自宅でも続けられます'], use:'毎日|乾かす前に|タオルドライ後、毛先を中心になじませます\nポイント|目の粗いくしで|全体にとかすと、ムラなく広がります'},
+ style:{ptt:'朝のスタイリングを、もっと簡単に。', desc:['指でつまむだけで、自然な束感と動きが出ます','重くなりにくく、夕方まで軽い仕上がりが続きます','髪型に合った量やつけ方を、スタッフがお伝えします'], use:'つけ方|乾いた髪に|手のひらによくのばしてから、内側からつけます\nポイント|少しずつ足す|少量からつけると、べたつきにくくなります'},
+ treat:{ptt:'手ざわりが変わる、3つの理由。', desc:['広がりやうねりがおさまり、毎朝のスタイリングがラクに','髪の内側からうるおいを与え、やわらかな手ざわりへ','カラーやストレートと同じ日に受けられます']},
+ generic:{ptt:'選ばれる、3つの理由。', desc:['いまの髪の状態を見てから、合うものをご提案します','いつものメニューと一緒に受けられます','はじめての方も、気になることを気軽にご相談ください']}};
+function solx(v){ const c=catOf(v); const k=c?c.key:(PRESET_CAT[v.purpose]||'generic'); return SOLX[k]||SOLX.generic; }
 const CAT_FIELDS=['worry','want','num','sub','benefits','checks','cause'];
 function preset(v){ const b=PRESETS[v.purpose] || PRESETS['メニュー紹介']; const c=catOf(v);
   if(!c || PRESET_CAT[v.purpose]===c.key || SPECIAL.includes(v.purpose) || v.purpose===NEED || v.purpose==='メニュー表') return b;
@@ -3731,7 +3748,7 @@ function themeVars(v, vs){
   if(v.bgColorOn && v.bgColor){ const x=rgbOf(v.bgColor); if(x){ const dk=(.299*x[0]+.587*x[1]+.114*x[2])/255<.5; m.bg=v.bgColor; m.ink=dk?'#F6F1EA':'#2A2520'; m.sub=dk?'rgba(255,255,255,.75)':'#5A5148'; m.card=dk?'rgba(255,255,255,.08)':'rgba(255,255,255,.72)'; } }
   const [w,h]=SIZES[v.size]||SIZES['A4横'];
   return {w,h,orient:w>=h?'L':'P',
-    style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame}`};
+    style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame}`.replace(/"/g,"'")}; // 書体名の " が style="…" を途中で閉じて、書体・太さ・枠が全部効かなくなっていたため ' にそろえます
 }
 function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>!baseOn(v) && (old?old(v):true); } }); }
 // ベースのPOPは、画像を入れたときだけ効かせます（前に保存した答えで質問が消えないように）
@@ -4272,9 +4289,13 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const kick=has(vt.appeal)?ed(k+'catch', emph(vt.appeal).replace(/<em>([\s\S]*?)<\/em>([、。！？!?]?)/g,(m,x,q)=>`<span class="nw"><em>${BR}<span class="bw">${x}</span></em>${q}</span>`), 'p', 'skick'):'';
   const nm=String(v.name||'').trim(), nlen=nm.length;
   const name=ed(k+'sname', esc(nm||'商品名'), 'h2', 'sname'+(nlen>16?' xl':nlen>10?' lg':''));
-  const lead=has(v.solLead)?ed(k+'slead', nl(v.solLead.trim()), 'p', 'slead'):'';
-  const pts=lines(v.benefits).slice(0,3).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
-  const ptt=has(v.solPtTitle)?ed(k+'sptt', esc(v.solPtTitle.trim()), 'div', 'sptt'):'';
+  // 空欄のところは、ジャンルに合った文で埋めます（名前だけでも完成品の密度にするため）
+  const X=solx(v), pr=preset(v)||{}, prb=lines(pr.benefits||'');
+  const leadT=has(v.solLead)?v.solLead.trim():String(pr.sub||'').trim();
+  const lead=leadT?ed(k+'slead', nl(leadT), 'p', 'slead'):'';
+  const pts=lines(v.benefits).slice(0,3).map(l=>{ const a=l.split(/[|｜]/).map(x=>x.trim()); if(a.length===1){ const j=prb.indexOf(a[0]); if(j>=0&&X.desc&&X.desc[j]) a.push(X.desc[j]); } return a; });
+  const pttT=has(v.solPtTitle)?v.solPtTitle.trim():(pts.length?X.ptt:'');
+  const ptt=pttT?ed(k+'sptt', esc(pttT), 'div', 'sptt'):'';
   const plist=pts.length?`<div class="spts n${pts.length}">${pts.map((p,i)=>`<div class="spt"><span class="sn">0${i+1}</span><div class="sb">${ed(k+'sph'+i, esc(p[0]), 'div', 'sph')}${p[1]?ed(k+'spd'+i, esc(p[1]), 'div', 'spd'):''}${p[2]?ed(k+'spi'+i, esc(p[2]), 'div', 'spi'):''}</div></div>`).join('')}</div>`:'';
   const chk=lines(v.checks).slice(0,3);
   const target=chk.length?`<div class="stg">${ed(k+'stgh','こんな方におすすめ','div','stg-h')}<ul>${chk.map((c,i)=>ed(k+'c'+i, esc(c), 'li', '')).join('')}</ul></div>`:'';
@@ -4282,7 +4303,9 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const usePh=v.photo!=='使わない' && !!state.imgs.imgMain;
   const look=v.photoLook||(v.purpose==='商品紹介'?'cut':'box');
   const ph=usePh?`<div class="sph-w pl-${look}">${photoBox('imgMain', v.purpose==='商品紹介'?'商品写真':'メニュー・施術の写真', look==='cut')}${bub}</div>`:(v.photo!=='使わない'?`<div class="sph-w sill"><svg viewBox="0 0 120 120" class="ink">${figOf(v,0,'after')}</svg>${bub}</div>`:(bub?`<div class="sph-w nophoto">${bub}</div>`:''));
-  const close=has(v.solClose)?ed(k+'sclose', esc(v.solClose.trim()), 'div', 'sclose'):'';
+  const want=String(v.want||pr.want||'').trim().replace(/[。！!]+$/,'');
+  const closeT=has(v.solClose)?v.solClose.trim():(want?want+'へ。':'');
+  const close=closeT?ed(k+'sclose', esc(closeT), 'div', 'sclose'):'';
   const lbl=v.purpose==='商品紹介'?'定価':'料金', pv=String(v.priceVal||'').trim();
   const prv=withPrice && v.price==='入れる' && pv ? `${esc(pv)}${/円|〜$|~$/.test(pv)?'':'円'}（${esc(v.tax||'税込')}）` : `<span class="blank"></span>円（${esc(v.tax||'税込')}）`;
   const price=`<div class="spr">${ed(k+'sprl', lbl, 'span', 'sprl')}${ed(k+'sprv', prv, 'span', 'sprv')}</div>`;
@@ -4290,9 +4313,9 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const perDay=(withPrice && v.price==='入れる' && pn>0 && dn>0) ? `<div class="sperday">${ed(k+'spd0', `${dn>=60?'1つで約'+Math.round(dn/30)+'か月分':'1つで約'+dn+'日分'}　<b><span class="bw">1日あたり 約${Math.max(1,Math.round(pn/dn)).toLocaleString()}円</span></b>`, 'div', '')}</div>` : '';
   const logo='';
   const note=has(v.solNote)?ed(k+'snote', esc(v.solNote.trim()), 'p', 'snote'):'';
-  const uses=lines(v.solUse).slice(0,2).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
+  const uses=lines(has(v.solUse)?v.solUse:(v.purpose==='商品紹介'&&X.use?X.use:'')).slice(0,2).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
   const useEl=uses.length?`<div class="suse n${uses.length}">${uses.map((u,i)=>`<div class="su">${u[0]?ed(k+'sut'+i, esc(u[0]), 'span', 'sut'):''}${ed(k+'suh'+i, esc(u[1]||''), 'b', '')}${u[2]?ed(k+'sud'+i, esc(u[2]), 'p', ''):''}</div>`).join('')}</div>`:'';
-  const tg=String(v.solTags||'').split(/[・、,，\/／]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const tg=String(has(v.solTags)?v.solTags:(pr.good||'')).split(/[・、,，\/／]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
   const tagEl=tg.length?`<div class="stags">${tg.map((x,i)=>ed(k+'stg'+i, esc(x), 'span', '')).join('')}</div>`:'';
   const left=`<div class="sl"><div class="shd">${kick}${name}${lead}</div>${useEl}${tagEl}${ptt}${plist}${target}</div>`;
   const vo=lines(v.solVoice).slice(0,2); const voice=vo.length?`<div class="svoice"><span class="svh">ご愛用者の声</span><div class="svq">${vo.map((q,i)=>ed(k+'svq'+i, '「'+esc(q.replace(/^[「『]|[」』]$/g,''))+'」', 'div', '')).join('')}</div></div>`:'';
