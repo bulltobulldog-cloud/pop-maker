@@ -2678,6 +2678,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .s-worry li{position:relative;padding-left:1.4em;font-size:calc(var(--u)*3.7);font-weight:600;line-height:1.45}
 .pop .body.story .s-worry li::before{content:'✓';position:absolute;left:0;color:var(--p-accent);font-weight:900}
 .pop .body.story .szh{font-size:calc(var(--u)*4.3);line-height:1.45;color:var(--p-accent)}
+.pop .body.story .szh em{font-style:normal;background:linear-gradient(transparent 60%,color-mix(in srgb,var(--p-accent) 18%,transparent) 60%)}
 .pop .body.story .szd{font-size:calc(var(--u)*3.3);line-height:1.65;color:var(--p-ink)}
 .pop .body.story .ssolin{flex:1;min-height:0;display:flex;gap:calc(var(--u)*3);align-items:stretch}
 .pop .body.story .sph{flex:0 0 38%;min-height:0;display:flex;align-items:center;justify-content:center}
@@ -3162,7 +3163,7 @@ const QUESTIONS = [
   {sec:'D', id:'qrBonus', label:'特典などの文（いちばん下・2行まで）', type:'textarea', showIf:v=>(v.purpose==='QR案内'||(v.backSide==='作る'&&String(v.backType||'').startsWith('QR'))),
    help:'実際にご用意できる特典だけを書いてください。'},
   {sec:'D', id:'checks', slot:'④', label:'お悩み：どんな悩みの方に？（3つまで・1行ずつ）', type:'textarea', def:'髪がパサついて、まとまらない\n湿気や乾燥で広がる・うねる\nツヤがなくなってきた\nカラーを楽しみたいけど傷みが心配', showIf:v=>v.purpose!=='メニュー表', help:'ストーリーの始まりです。お客様が「私のことだ」と思う具体的な場面で書くのがコツです。'},
-  {sec:'D', id:'cause', label:'原因：その悩みは、なぜ起きる？（「見出し｜説明」を1行）', type:'text', def:'広がり・パサつきの元は、髪の内側のうるおい不足｜カラーや熱、紫外線で、髪の内側のうるおいは少しずつ失われます', showIf:v=>STORY_P.includes(v.purpose)&&!isSol(v)&&!isAfterNeed(v), help:'悩みの理由が分かると「だからこれが必要なんだ」と納得できます。言い切らず「〜しやすくなります」で書きます。空欄なら入りません。'},
+  {sec:'D', id:'cause', label:'原因：その悩みは、なぜ起きる？（「見出し｜説明」を1行）', type:'text', def:'広がり・パサつきの元は、【内側のうるおい不足】｜カラーや熱、紫外線で、髪の中の水分や栄養は少しずつ失われます', showIf:v=>STORY_P.includes(v.purpose)&&!isSol(v)&&!isAfterNeed(v), help:'悩みの理由が分かると「だからこれが必要なんだ」と納得できます。言い切らず「〜しやすくなります」で書きます。空欄なら入りません。'},
   {sec:'D', id:'benefits', slot:'⑤', label:'解決：なぜそれで良くなる？（特徴・3つまで・1行ずつ）', type:'textarea', def:'ツヤのある、まとまる髪へ\nさわってわかる、やわらかさ\nカラー・ストレートと同時にOK', showIf:v=>v.purpose!=='メニュー表', help:'機能ではなく「だから何がうれしいか」で書きます。'},
   {sec:'D', id:'price', slot:'⑥', label:'価格は入れますか？', type:'radio',
    help:'サロンごとに価格が違うため、空欄が基本です。「入れる」を選ぶと価格入りで作ります。',
@@ -3318,7 +3319,7 @@ const PRESETS = {
     copy:{'悩み共感型':'朝の【{w1}】、まだガマンしていますか？','なりたい姿型':'【{want}】を、明日も。','ビフォーアフター型':'乾かす前にひとつ。【翌朝の手ざわり】を大切に。','問いかけ型':'なぜ、【サロンで毎回これを使う】のか？','数字型':'毎朝のスタイリングを、【{num}】で整えたい方へ。','ネーミング型':'迷ったら、【「{nick}」】。','五感型':'手のひらで、【{feel}】とのびる。','正直型':'迷ったら、まず【手ざわり】で選んでください。','危機感型':'サロンで整えた髪を、【お家のケア】でも大切に。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
     sub:'サロンで使っているアイテムだから、仕上がりをお家でも続けられます。',
     benefits:'スタイリングがしやすい髪を目指します\nツヤとまとまりのある仕上がりを目指します\nやさしい香りで毎日気分よく',
-    checks:'朝、髪がまとまらない\n乾かすと広がる・パサつく\nサロン帰りの手ざわりを続けたい\n自分に合うケアがわからない',
+    checks:'朝、髪がまとまらない\n乾かすと広がる・パサつく\nいい手ざわりが長続きしない\n自分に合うケアがわからない',
     options:'しっとりタイプ｜乾燥・広がりが気になる方に｜\nさらさらタイプ｜軽い仕上がりが好きな方に｜',
     mcap:'毎日のケアで、【手ざわり】を大切に', ans:'「{nick}」がおすすめです', action:'商品を買う',
     calls:['<b>{w1}が気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>はじめての方にもおすすめです</b>','<b>サロンで使っているアイテムです</b>'] },
@@ -3373,7 +3374,7 @@ PRESETS['必要性を伝える'] = {
     needSub:'研究では、うねりのない髪の人は、約5歳若く見られました。',
     needChecks:'■ダメージ毛\nパサつく\nツヤがない\n枝毛・切れ毛がある\n■エイジング毛\nうねる・広がる\nハリ・コシがない\nまとまりにくい',
     needQ:'ダメージ毛・エイジング毛になる理由は、3つあります',
-    needReasons:'髪の表面が傷んでいるから｜髪の表面がはがれてデコボコになると、光をはね返せず、ツヤのないパサついた髪に見えます。\n髪の内側が乱れているから｜カラーや熱、年齢の影響で髪の内側が乱れると、うねりや広がりが出やすくなります。\n髪のうるおいが減っているから｜髪を守る油分や水分が減ると、まとまりにくくなり、手ざわりもごわつきます。',
+    needReasons:'髪の表面が傷んでいるから｜髪の表面がはがれてデコボコになると、光をはね返せず、ツヤのないパサついた髪に見えます。\n髪の内側が乱れているから｜カラーや熱、年齢の影響を受けると、うねりや広がりが出やすくなります。\n髪のうるおいが減っているから｜髪を守る油分や水分が減ると、まとまりにくくなり、手ざわりもごわつきます。',
     needClose:'髪が整うと、印象はぐっと変わります。',
     needNote:'※「約5歳」は、髪のうねりと見た目の年齢についての研究結果です（Fink et al. 2016）。ツヤやパサつきについての数字ではありません。個人差があります。',
     sub:'', benefits:'', checks:'', options:'', mcap:'', ans:'', action:'スタッフに声をかける', calls:['<b>髪のこと、知っていますか？</b>'] };
@@ -3400,8 +3401,8 @@ const PRESET_FIELDS = ['cause','needSub','needChecks','needQ','needReasons','nee
 // メニュー名・商品名から、ジャンルに合った言葉を自動で入れます（名前を入れるだけで、打ち出し・特徴・おすすめの人が入る）
 // 断定・効能に見える言い方は避け、「目指します」「〜しやすく」で書いています
 const CATS=[
- {key:'gray', re:/白髪|グレイ|グレー/, worry:'白髪・根元・色ムラ…', want:'白髪をなじませた、やわらかな色', num:'1か月', feel:'やわらか', good:'なじむ・明るい・やわらか',
-  sub:'白髪を「隠す」から「なじませる」へ。明るさも楽しめるカラーです。',
+ {key:'gray', re:/白髪|グレイ|グレー/, worry:'白髪・根元・色ムラ…', want:'明るく、やわらかな印象の髪色', num:'1か月', feel:'やわらか', good:'なじむ・明るい・やわらか',
+  sub:'「隠す」より「なじませる」。いまの髪色をいかすカラーです。',
   benefits:'白髪をなじませる、やわらかな色に\n明るさも楽しめる色えらび\n根元の伸びが目立ちにくいデザインに',
   checks:'根元の白髪が気になってきた\n暗い色ばかりで、印象が重く見える\n染めてもすぐ根元が目立つ\n白髪を活かしたカラーにも興味がある',
   steps:'カウンセリングで、なりたい色をお聞きします\n白髪の量や場所に合わせて色をつくります\n伸びてきたときのことまで考えて仕上げます',
@@ -3424,19 +3425,19 @@ const CATS=[
  {key:'perm', re:/パーマ|ウェーブ|カール/, worry:'ぺたんこ・ボリューム不足・スタイリングが大変…', want:'ふんわり動きのある髪', num:'5分', feel:'ふんわり', good:'ふんわり・動き・ラクちん',
   sub:'乾かすだけで、動きが出やすい髪を目指します。',
   benefits:'乾かすだけで、形がつくりやすく\nふんわりとした動きをプラス\n朝のスタイリングを短く',
-  checks:'トップがぺたんこになる\n巻いても夕方には取れてしまう\n朝のスタイリングを短くしたい\n雰囲気を変えてみたい',
+  checks:'トップがぺたんこになる\n巻いても夕方には取れてしまう\n毎朝、髪を巻くのが大変\n雰囲気を変えてみたい',
   steps:'カウンセリングで、なりたい動きをお聞きします\n髪の状態に合わせて、やさしくかけます\nおうちでのスタイリングもお伝えします',
   copy:{'悩み共感型':'夕方の【ぺたんこ髪】、気になりませんか？','なりたい姿型':'乾かすだけで、【ふんわり】。','ビフォーアフター型':'毎朝のコテを、【乾かすだけ】に。','問いかけ型':'毎朝、【巻く時間】がありますか？','数字型':'朝のスタイリングを【{num}】に。','ネーミング型':'動きがほしい方へ。【「{name}」】','五感型':'ゆれるたびに、【{feel}】。','正直型':'髪の状態によって、【かかり方はご相談】です。','危機感型':'ぺたんこ髪は、【疲れて見える】ことも。','タイミング型':'季節の変わり目に、【雰囲気チェンジ】を。','必要性型':'ボリュームは、【若々しい印象】の近道。'},
   calls:['<b>ボリュームが気になる方へ</b>','<b>朝のスタイリングを短くしたい方へ</b>','<b>雰囲気を変えたい方へ</b>','<b>はじめての方にもおすすめです</b>'], mcap:'乾かすだけで【ふんわり】'},
  {key:'spa', re:/スパ|頭皮|スカルプ|地肌|頭ほぐし/, worry:'こり・疲れ・ベタつき…', want:'頭も気持ちも軽くなる', num:'10分', feel:'すっきり', good:'すっきり・軽やか・リラックス',
-  sub:'頭皮をすっきり整えて、心もほっとひと息。',
+  sub:'一日の終わりに、心もほっとひと息つける時間を。',
   benefits:'頭皮をすっきり整えます\nこり固まった頭をほぐして、リラックス\nいつものメニューにプラスできます',
   checks:'頭が重い・疲れやすい\n夕方、頭皮のベタつきが気になる\nスマホやパソコンを長時間使う\nゆっくりリラックスしたい',
   steps:'頭皮の状態を、いっしょに見てみます\nやさしくほぐしながら、頭皮を洗います\n仕上げに、おうちでのケアもお伝えします',
   copy:{'悩み共感型':'頭の【こりと疲れ】、ここで置いていきませんか？','なりたい姿型':'帰り道、【頭も気持ちも軽く】。','ビフォーアフター型':'帰りは、【すっきり軽い】頭で。','問いかけ型':'最近、【頭がガチガチ】になっていませんか？','数字型':'いつものメニューに【+{num}】。','ネーミング型':'がんばる頭に。【「{name}」】','五感型':'頭の芯まで、【{feel}】。','正直型':'寝てしまっても、【大丈夫】です。','危機感型':'こりと疲れ、【ためこむ前に】リセット。','タイミング型':'がんばった【今週の終わり】に。','必要性型':'顔とつながる頭皮。【だからケア】を。'},
   calls:['<b>頭の疲れが気になる方へ</b>','<b>いつものメニューに、ひとつ足すだけ</b>','<b>はじめての方にもおすすめです</b>','<b>リラックスしたい方へ</b>'], mcap:'頭も気持ちも【すっきり】'},
  {key:'cut', re:/カット/, worry:'まとまらない・伸びかけ・似合う形がわからない…', want:'乾かすだけで決まる髪', num:'5分', feel:'すとん', good:'まとまる・似合う・ラクちん',
-  sub:'骨格や髪のクセに合わせて、乾かすだけでまとまる形をつくります。',
+  sub:'いまの悩みと、なりたい雰囲気をお聞きしてからカットします。',
   benefits:'乾かすだけで、まとまりやすい形に\n骨格や髪のクセに合わせてカット\n伸びてきても、形がくずれにくく',
   checks:'朝、髪がまとまらない\n伸びてくると形がくずれる\n自分に似合う髪型がわからない\nスタイリングが苦手',
   steps:'カウンセリングで、なりたい髪型をお聞きします\n骨格とクセを見ながら、ていねいにカットします\nおうちでの乾かし方もお伝えします',
@@ -3450,21 +3451,21 @@ const CATS=[
   copy:{'悩み共感型':'洗ったあとの【きしみ】、気になりませんか？','なりたい姿型':'洗うたびに、【手ざわりのいい髪】へ。','ビフォーアフター型':'いつものシャンプーを、【変えるだけ】。','問いかけ型':'そのシャンプー、【髪に合って】いますか？','数字型':'【{num}】使うものだから、選びたい。','ネーミング型':'サロンで使っています。【「{name}」】','五感型':'泡の中で、髪が【{feel}】に。','正直型':'迷ったら、まず【サロンで手ざわり】を試してください。','危機感型':'合わないシャンプーは、【パサつき】のもとになることも。','タイミング型':'乾燥の季節こそ、【シャンプーの見直し】を。','必要性型':'毎日洗う髪だから、【シャンプーがいちばん大事】。'},
   calls:['<b>きしみ・パサつきが気になる方へ</b>','<b>サロンで使っているシャンプーです</b>','<b>シャンプー選びに迷ったら</b>','<b>ご自宅用にどうぞ</b>'], mcap:'洗うたびに【手ざわり】を'},
  {key:'oil', re:/オイル/, worry:'パサつき・広がり・まとまらない…', want:'サロン帰りの手ざわり', num:'1プッシュ', feel:'さらさら', good:'ツヤ・まとまる・さらさら',
-  sub:'乾かす前にひとつ。サロン帰りの手ざわりをおうちでも。',
-  benefits:'ドライヤーの前に、ツヤを仕込む\n毛先のパサつきをおさえて、まとまりやすく\nサロンで使っているオイルです',
-  checks:'毛先がパサついて広がる\n乾かすと髪がかたくなる\nツヤがほしい\nサロン帰りの手ざわりを続けたい',
+  sub:'乾かす前にひとつ。毎日の手ざわりが変わります。',
+  benefits:'ドライヤーの前に、ツヤを仕込む\n広がりをおさえて、まとまりやすく\nサロンで使っているオイルです',
+  checks:'毛先がパサついて広がる\n乾かすと髪がかたくなる\nツヤがほしい\nいい手ざわりが長続きしない',
   steps:'タオルで、髪の水分をとります\n手のひらにのばし、毛先を中心になじませます\nいつもどおり乾かすだけ',
   copy:{'悩み共感型':'毛先の【パサつき】、まだガマンしていますか？','なりたい姿型':'【サロン帰りの手ざわり】を、明日も。','ビフォーアフター型':'乾かす前にひとつ。【翌朝の手ざわり】を。','問いかけ型':'なぜ、【サロンで毎回これを使う】のか？','数字型':'乾かす前に【{num}】だけ。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手のひらで、【{feel}】とのびる。','正直型':'迷ったら、まず【手ざわり】で選んでください。','危機感型':'サロンで整えた髪を、【お家のケア】でも大切に。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
   calls:['<b>パサつきが気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'乾かすだけで【ツヤ】を仕込む'},
  {key:'outbath', re:/ミルク|ミスト|バーム|クリーム|エッセンス|セラム|美容液|ヘアウォーター|洗い流さない/, worry:'パサつき・広がり・ごわつき…', want:'やわらかく、まとまる髪', num:'1プッシュ', feel:'しっとり', good:'しっとり・まとまる・やわらか',
   sub:'洗い流さないケアで、毎日の乾かす時間を、うるおいの時間に。',
   benefits:'乾かす前になじませるだけ\nうるおいを与えて、まとまりやすい髪へ\nサロンで使っているアイテムです',
-  checks:'乾かすと髪がかたくなる\n毛先がパサついて広がる\nアイロンやコテを毎日使う\nサロン帰りの手ざわりを続けたい',
+  checks:'乾かすと髪がかたくなる\n毛先がパサついて広がる\nアイロンやコテを毎日使う\nいい手ざわりが長続きしない',
   steps:'タオルで、髪の水分をとります\n手のひらに取り、毛先を中心になじませます\nいつもどおり乾かすだけ',
   copy:{'悩み共感型':'乾かすたびの【ごわつき】、気になりませんか？','なりたい姿型':'毎日の手ざわりを、【やわらかく】。','ビフォーアフター型':'乾かす前に、【なじませるだけ】。','問いかけ型':'乾かす前、【何か】つけていますか？','数字型':'乾かす前に【{num}】だけ。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手ざわりが、【{feel}】。','正直型':'迷ったら、まず【サロンで手ざわり】を試してください。','危機感型':'毎日の熱から、【髪を守る】ひと手間を。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
   calls:['<b>パサつき・広がりが気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'乾かす前に【なじませるだけ】'},
  {key:'style', re:/ワックス|スプレー|ジェル|スタイリング|ポマード/, worry:'すぐくずれる・ベタつく・決まらない…', want:'自然にキープできる髪', num:'1分', feel:'さらっと', good:'キープ・自然・ラクちん',
-  sub:'サロンの仕上がりを、おうちでも再現しやすく。',
+  sub:'毎日のスタイリングを、もっと手軽に。',
   benefits:'自然な束感と動きをつくります\nベタつきにくい、軽い仕上がり\nスタッフが使い方をお伝えします',
   checks:'スタイリングがすぐくずれる\nベタつく仕上がりが苦手\nサロンの仕上がりを再現したい\nつけ方がわからない',
   steps:'手のひらに少量をとり、よくのばします\n髪の内側から、もみこむようになじませます\n毛先をつまんで、形を整えます',
@@ -3478,7 +3479,7 @@ const CATS=[
   copy:null, calls:null, mcap:null},
 ];
 const CAT_GENERIC={key:'generic', worry:'パサつき・広がり・まとまらない…', want:'まとまりやすい髪', num:'10分', feel:'さらさら', good:'しっとり・まとまる・やわらか',
-  sub:'髪の状態に合わせて、スタッフがご提案します。',
+  sub:'どれにしようか迷ったら、スタッフにご相談ください。',
   benefits:'髪の状態に合わせてご提案します\nいつものメニューにプラスできます\nはじめての方もお気軽にどうぞ',
   checks:'髪がまとまりにくい\n今の髪に合うケアを知りたい\nいつもと少し変えてみたい',
   steps:'カウンセリングで、ご希望をお聞きします\n髪の状態に合わせて、ていねいに仕上げます\nおうちでのケアもお伝えします', copy:null, calls:null, mcap:null};
@@ -3488,18 +3489,18 @@ function catOf(v){ const n=String(v&&v.name||'').trim(); if(!n) return null; con
 const PRESET_CAT={'メニュー紹介':'treat','商品紹介':'oil','キャンペーン':'spa'};
 // 悩みの原因（ストーリーの2番目）。言い切らず「〜しやすくなります」で書いています
 const CAUSE={
- gray:'年齢とともに、髪の色をつくる働きがゆるやかに｜根元から少しずつ白髪が増え、全体の印象が重く見えやすくなります',
- color:'色落ちの大きな原因は、毎日の熱と洗い方｜ドライヤーの熱やシャンプーで、色は少しずつ抜けていきます',
- straight:'うねりは、髪の内側のかたよりから｜湿気を吸うと内側の水分にかたよりができ、うねりや広がりが出やすくなります',
- perm:'カールがだれるのは、乾燥とダメージから｜パサついた髪は形を保ちにくく、カールがゆるみやすくなります',
- spa:'頭皮にも、毎日汚れがたまっていきます｜シャンプーだけでは落としきれない皮脂や汚れが、ニオイやベタつきの元になりやすいです',
- cut:'まとまらないのは、重さの位置がずれてくるから｜髪が伸びると量と流れのバランスが変わり、広がりやすくなります',
- shampoo:'きしみの元は、毎日の洗い方とシャンプー選び｜髪や頭皮に合わないシャンプーは、うるおいまで落としやすくなります',
- oil:'パサつきの元は、熱と乾燥でうるおいが逃げること｜ドライヤーやアイロンの熱で、髪の水分は失われやすくなります',
- outbath:'傷みの多くは、乾かすときの熱と摩擦から｜濡れた髪はやわらかく、熱やこすれの影響を受けやすい状態です',
- style:'崩れやすいのは、髪に合ったスタイリング剤を使えていないから｜髪質に合わないと、重くなったり、すぐ崩れたりしやすくなります',
- treat:'広がり・パサつきの元は、髪の内側のうるおい不足｜カラーや熱、紫外線で、髪の内側のうるおいは少しずつ失われます',
- generic:'その悩み、毎日の積み重ねが原因かもしれません｜熱・乾燥・紫外線など、毎日のことで髪は少しずつ変わっていきます'};
+ gray:'年齢とともに、【髪の色をつくる働き】がゆるやかに｜根元から少しずつ白髪が増え、全体が暗く沈んで見えやすくなります',
+ color:'【色落ち】の大きな原因は、毎日の熱と洗い方｜ドライヤーの熱やシャンプーで、色は少しずつ抜けていきます',
+ straight:'【うねり】は、髪の内側のかたよりから｜湿気を吸うと内側の水分にかたよりができ、うねりや広がりが出やすくなります',
+ perm:'カールがだれるのは、【乾燥とダメージ】から｜パサついた髪は形を保ちにくく、カールがゆるみやすくなります',
+ spa:'頭皮にも、毎日【汚れ】がたまっていきます｜シャンプーだけでは落としきれない皮脂や汚れが、ニオイやベタつきの元になりやすいです',
+ cut:'【まとまらない】のは、重さの位置がずれるから｜髪が伸びると量と流れのバランスが変わり、広がりやすくなります',
+ shampoo:'【きしみ】の元は、毎日の洗い方とシャンプー選び｜髪や頭皮に合わないシャンプーは、うるおいまで落としやすくなります',
+ oil:'【パサつき】の元は、熱と乾燥でうるおいが逃げること｜ドライヤーやアイロンの熱で、髪の水分は失われやすくなります',
+ outbath:'【傷み】の多くは、乾かすときの熱と摩擦から｜濡れた髪はやわらかく、熱やこすれの影響を受けやすい状態です',
+ style:'【崩れやすい】のは、髪に合わないスタイリング剤から｜髪質に合わないと、重くなったり、すぐ崩れたりしやすくなります',
+ treat:'広がり・パサつきの元は、【内側のうるおい不足】｜カラーや熱、紫外線で、髪の中の水分や栄養は少しずつ失われます',
+ generic:'その悩み、【毎日の積み重ね】が原因かもしれません｜熱・乾燥・紫外線など、毎日のことで髪は少しずつ変わっていきます'};
 { const pk={...PRESET_CAT,'お悩み診断':'treat','その他':'treat'}; Object.entries(pk).forEach(([p,k])=>{ if(PRESETS[p]&&PRESETS[p].cause==null) PRESETS[p].cause=CAUSE[k]; }); }
 const CAT_FIELDS=['worry','want','num','sub','benefits','checks','cause'];
 function preset(v){ const b=PRESETS[v.purpose] || PRESETS['メニュー紹介']; const c=catOf(v);
@@ -3647,8 +3648,12 @@ function renderAppealSugg(){
   const hk=isSol(state.v)?SOL_KICKS:(state.v.purpose===NEED&&!state.v._isBack)?NEED_HOOKS:null;
   if(hk){ b.innerHTML='<div class="nbrow" style="flex-direction:column;align-items:flex-start"><small>型の例（押すと入ります。言葉は商品に合わせて直してください）：</small>'+hk.map(([t,x])=>`<button type="button" class="sg" data-fill="appeal" data-val="${esc(x)}"><small>${esc(t)}</small>　${esc(x)}</button>`).join('')+'<small>見出しは24文字以内が目安です。何のケアか（頭皮・髪など）が分かる言葉を入れます。</small></div>'; return; }
   const p=preset(state.v); if(!p.copy) { b.innerHTML=''; return; }
-  const list=['悩み共感型','なりたい姿型','問いかけ型','五感型','正直型'].map(t=>fillCopy(p.copy[t],state.v)).filter(x=>x && !/【】/.test(x));
-  b.innerHTML=list.length?'<div class="nbrow" style="flex-direction:column;align-items:flex-start"><small>例（押すと入ります）：</small>'+list.map(x=>`<button type="button" class="sg" data-fill="appeal" data-val="${esc(x)}">${esc(x)}</button>`).join('')+'</div>':'';
+  // 見出しは3つの方向（問いかけ・気づかせ・ポジティブ）で出して、比べて選べるようにします
+  const v=state.v, f=t=>fillCopy(p.copy[t]||'',v), ok=x=>x && !/【】/.test(x) && x.replace(/【|】/g,'').length<=26;
+  const w=w1(v)||w1(p), ch=String(v.cause||p.cause||'').split(/[|｜]/)[0].trim();
+  let aware=''; if(ch){ aware=ch.replace(/[。]+$/,''); if(!/【/.test(aware) && w && aware.includes(w)) aware=aware.replace(w,'【'+w+'】'); aware+='。'; }
+  const dirs=[['問いかけ',[f('問いかけ型'),f('悩み共感型')]],['気づかせ',[aware,f('正直型')]],['ポジティブ',[f('なりたい姿型'),f('五感型')]]].map(([t,xs])=>[t,xs.find(ok)]).filter(x=>x[1]);
+  b.innerHTML=dirs.length?'<div class="nbrow" style="flex-direction:column;align-items:flex-start"><small>見出しの3つの方向（押すと入ります。比べて、いちばん「自分のことだ」と思えるものを）：</small>'+dirs.map(([t,x])=>`<button type="button" class="sg" data-fill="appeal" data-val="${esc(x)}"><small>${esc(t)}</small>　${esc(x)}</button>`).join('')+'</div>':'';
 }
 function renderNameBuilder(){
   renderBadgeSugg(); renderAppealSugg();
@@ -4084,7 +4089,7 @@ function needPOP(v, vt, t, vs, k, P){
   const NB={'髪質改善':'うねり・パサパサ・ごわつき','熱ダメージ':'ごわごわ・パサパサ・かたい','頭皮のニオイ':'ベタつき・におい・重たい','カラーの色持ち':'色落ち・くすみ・パサつき','乾燥・パサつき':'パサパサ・広がる・静電気'};
   const thn=String(v.needTheme||'髪質改善'), th=NEED_THEMES.find(x=>x[0]===thn)||NEED_THEMES[0], nbk=Object.keys(NB).find(x=>thn.startsWith(x));
   const bw=(nbk && String(v.needChecks||'')===String(th[1].needChecks||'')) ? NB[nbk].split('・') : [];
-  const fig=(!P && bw.length)?`<div class="nfig"><svg viewBox="0 0 120 120" class="ink">${figOf(v,0,'before')}</svg>${bw.map((w,i)=>ed(k+'nbw'+i, esc(w), 'span', 'nbub nb'+i)).join('')}</div>`:'';
+  const fig=(!P && bw.length)?`<div class="nfig"><svg viewBox="0 0 120 120" class="ink">${(illSetOf(v,0)==='strand'?ILL_SETS.long:ILL_SETS[illSetOf(v,0)]).before}</svg>${bw.map((w,i)=>ed(k+'nbw'+i, esc(w), 'span', 'nbub nb'+i)).join('')}</div>`:'';
   const one=!typed&&gs.length?`<div class="none1">${ed(k+'n1', '1つでも当てはまったら <b>→ 今が、ケアの始めどき</b>', 'span', '')}</div>`:'';
   const chk=gs.length?`<div class="nck">${ed(k+'ckq', typed?'あなたはどのタイプ？<small>当てはまるものにチェック</small>':'こんなこと、ありませんか？', 'div', 'nck-q')}<div class="nckrow"><div class="ncs n${gs.length}">${boxes}</div>${fig}</div>${judge}${one}</div>`:'';
   const rs=lines(v.needReasons).slice(0,3).map(l=>{ const a=l.split(/[|｜]/).map(x=>x.trim()); return [a[0], a[1]||'', a[2]||'']; });
@@ -4101,27 +4106,37 @@ function needPOP(v, vt, t, vs, k, P){
 const ILL_FIG={
  before:`<path d="M30 62c-8-6-10-20-4-30 4-8 12-14 22-16 10-3 22-1 30 5 9 6 13 17 11 28 0 6-3 11-6 15"/><path d="M26 40l-8-4M24 52l-10 0M28 64l-8 6M92 40l9-5M95 52l10 0M92 64l8 6M40 20l-4-8M60 14l0-9M80 20l5-8"/><path d="M38 60c0 18 10 30 22 30s22-12 22-30"/><path d="M38 58c6-12 16-18 22-18s16 6 22 18"/><path d="M46 63l9-4M74 63l-9-4"/><circle cx="51" cy="69" r="1.6" fill="currentColor"/><circle cx="69" cy="69" r="1.6" fill="currentColor"/><path d="M52 80c3-3 5 0 8-2s5 1 8-1"/><path d="M88 72c2 3 3 5 1 7s-5 0-4-3 2-3 3-4z" stroke="#4A9AD8"/><path d="M60 90v10M44 112c4-8 9-12 16-12s12 4 16 12"/>`,
  after:`<path d="M36 58c0-22 10-36 24-36s24 14 24 36c0 16 4 28 8 36M36 58c0 16-4 28-8 36"/><path d="M40 60c0 18 9 28 20 28s20-10 20-28"/><path d="M40 56c8-4 14-12 18-22 4 10 12 18 22 22"/><path d="M48 68c2-2 4-2 6 0M66 68c2-2 4-2 6 0"/><path d="M52 77c4 4 12 4 16 0"/><circle cx="46" cy="74" r="3" stroke="#FF8FB3"/><circle cx="74" cy="74" r="3" stroke="#FF8FB3"/><path d="M60 88v12M44 112c4-8 9-12 16-12s12 4 16 12"/><path d="M30 40l3-7 3 7-7-3 7 0zM92 30l2-5 2 5-5-2 5 0zM96 60l2-5 2 5-5-2 5 0z" stroke="#D9A43A"/>`};
-// イラストの絵柄（同じ絵ばかりにならないように）：ロングの女性・ボブの女性・男性・髪のアップ
-const FACE_W={brow:'<path d="M46 63l9-4M74 63l-9-4"/>', eyes:'<circle cx="51" cy="69" r="1.6" fill="currentColor"/><circle cx="69" cy="69" r="1.6" fill="currentColor"/>', mouth:'<path d="M52 80c3-3 5 0 8-2s5 1 8-1"/>', drop:'<path d="M88 72c2 3 3 5 1 7s-5 0-4-3 2-3 3-4z" stroke="#4A9AD8"/>'};
-const FACE_H={eyes:'<path d="M48 68c2-2 4-2 6 0M66 68c2-2 4-2 6 0"/>', mouth:'<path d="M52 77c4 4 12 4 16 0"/>', cheek:'<circle cx="46" cy="74" r="3" stroke="#FF8FB3"/><circle cx="74" cy="74" r="3" stroke="#FF8FB3"/>', spark:'<path d="M26 34l3-7 3 7-7-3 7 0zM94 26l2-5 2 5-5-2 5 0zM98 58l2-5 2 5-5-2 5 0z" stroke="#D9A43A"/>'};
-const BODY='<path d="M60 88v12M44 112c4-8 9-12 16-12s12 4 16 12"/>';
+// イラストの絵柄（同じ絵ばかりにならないように）：ロングの女性・ボブの女性・男性・髪のアップ。塗りのあるやさしい絵柄で、悩み顔→笑顔
+const IC={hair:'#5A4036', hair2:'#6E5146', skin:'#F8E3D6', line:'#3B2E2A', cheek:'#F2A7A7', sweat:'#8EC6EC', gold:'#E0AE45'};
+const IP={
+ body:`<path d="M20 120c2-15 17-23 40-23s38 8 40 23z" fill="var(--p-accent)" opacity=".85" stroke="none"/><path d="M52 84h16v12c-4 4-12 4-16 0z" fill="${IC.skin}" stroke="none"/>`,
+ face:(rx=20)=>`<ellipse cx="60" cy="62" rx="${rx}" ry="24" fill="${IC.skin}" stroke="none"/>`,
+ ears:`<ellipse cx="40" cy="64" rx="4" ry="6" fill="${IC.skin}" stroke="none"/><ellipse cx="80" cy="64" rx="4" ry="6" fill="${IC.skin}" stroke="none"/>`,
+ sad:`<path d="M47 56l8 2.5M73 56l-8 2.5" stroke="${IC.line}" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="52" cy="64" r="2" fill="${IC.line}" stroke="none"/><circle cx="68" cy="64" r="2" fill="${IC.line}" stroke="none"/><path d="M54 76q3-2.5 6 0t6 0" stroke="${IC.line}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M84 54c2.5 3.5 3.5 6 1.5 8s-5 .5-4.5-2.5 1.5-3.5 3-5.5z" fill="${IC.sweat}" stroke="none"/>`,
+ happy:`<path d="M48 64q4-4 8 0M64 64q4-4 8 0" stroke="${IC.line}" stroke-width="1.9" fill="none" stroke-linecap="round"/><path d="M53 73q7 6 14 0" stroke="${IC.line}" stroke-width="1.9" fill="${IC.cheek}" fill-opacity=".35" stroke-linecap="round"/><ellipse cx="46" cy="70" rx="4" ry="2.6" fill="${IC.cheek}" opacity=".7" stroke="none"/><ellipse cx="74" cy="70" rx="4" ry="2.6" fill="${IC.cheek}" opacity=".7" stroke="none"/>`,
+ spark:`<g fill="${IC.gold}" stroke="none"><path d="M18 36l2.4 5.6 5.6 2.4-5.6 2.4L18 52l-2.4-5.6L10 44l5.6-2.4z"/><path d="M100 22l1.8 4.2 4.2 1.8-4.2 1.8-1.8 4.2-1.8-4.2-4.2-1.8 4.2-1.8z"/><path d="M104 62l1.4 3.2 3.2 1.4-3.2 1.4-1.4 3.2-1.4-3.2-3.2-1.4 3.2-1.4z"/></g>`,
+ shine:(d)=>`<path d="${d}" stroke="#fff" stroke-width="2.6" fill="none" opacity=".75" stroke-linecap="round"/>`,
+ frizz:(d)=>`<path d="${d}" stroke="${IC.hair}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+};
 const ILL_SETS={
- long:{name:'ロングの女性'},
+ long:{name:'ロングの女性',
+  before:`${IP.body}<path d="M31 60c0-22 12-37 29-37s29 15 29 37v46q0 6-6 6h-11q-4-10-4-26h-16q0 16-4 26h-11q-6 0-6-6z" fill="${IC.hair}" stroke="none"/>${IP.frizz('M31 72l-8-3M30 86l-9 1M33 98l-7 5M89 72l8-3M90 86l9 1M87 98l7 5M37 44l-7-5M83 44l7-5M60 22v-7')}${IP.face()}<path d="M35 58c1-19 12-30 25-30s24 11 25 30c-7-9-15-13-23-13-5 7-15 11-27 13z" fill="${IC.hair2}" stroke="none"/>${IP.sad}`,
+  after:`${IP.body}<path d="M31 60c0-22 12-37 29-37s29 15 29 37v46q0 6-6 6h-11q-4-10-4-26h-16q0 16-4 26h-11q-6 0-6-6z" fill="${IC.hair}" stroke="none"/>${IP.face()}<path d="M35 58c1-19 12-30 25-30s24 11 25 30c-7-9-15-13-23-13-5 7-15 11-27 13z" fill="${IC.hair2}" stroke="none"/>${IP.shine('M42 40q8-9 20-9')}${IP.happy}${IP.spark}`},
  bob:{name:'ボブの女性',
-  before:`<path d="M30 72c-4-22 2-44 30-48 28 4 34 26 30 48"/><path d="M28 58l-8-3M27 70l-9 2M92 58l8-3M93 70l9 2M34 40l-7-6M86 40l7-6M60 20v-8"/><path d="M40 52c8-8 30-10 40 0"/><path d="M40 56c0 20 9 32 20 32s20-12 20-32"/>${FACE_W.brow}${FACE_W.eyes}${FACE_W.mouth}${FACE_W.drop}${BODY}`,
-  after:`<path d="M32 74c-4-24 4-48 28-50 24 2 32 26 28 50-4 2-8 0-8-6M32 74c4 2 8 0 8-6"/><path d="M40 54c10-8 30-10 40 0"/><path d="M40 56c0 20 9 32 20 32s20-12 20-32"/><path d="M38 40c4-7 10-11 17-12" stroke="var(--p-accent)" stroke-width="3"/>${FACE_H.eyes}${FACE_H.mouth}${FACE_H.cheek}${FACE_H.spark}${BODY}`},
+  before:`${IP.body}<path d="M33 58c0-21 12-35 27-35s27 14 27 35v16q0 12-11 12q-5 0-7-4H51q-2 4-7 4q-11 0-11-12z" fill="${IC.hair}" stroke="none"/>${IP.frizz('M31 66l-8-2M31 78l-9 3M89 66l8-2M89 78l9 3M38 40l-6-6M82 40l6-6M50 24l-2-7M70 24l2-7')}${IP.face()}<path d="M36 56c0-17 10-27 24-27s24 10 24 27c-16-5-32-5-48 0z" fill="${IC.hair2}" stroke="none"/>${IP.sad}`,
+  after:`${IP.body}<path d="M33 58c0-21 12-35 27-35s27 14 27 35v16q0 12-11 12q-5 0-7-4H51q-2 4-7 4q-11 0-11-12z" fill="${IC.hair}" stroke="none"/>${IP.face()}<path d="M36 56c0-17 10-27 24-27s24 10 24 27c-16-5-32-5-48 0z" fill="${IC.hair2}" stroke="none"/>${IP.shine('M43 38q8-7 18-7')}${IP.happy}${IP.spark}`},
  man:{name:'男性',
-  before:`<path d="M38 54c-2-18 8-30 22-30s24 12 22 30"/><path d="M44 30l-3-6M52 26l-1-7M62 25l2-7M72 28l4-6"/><path d="M40 54c0 22 9 34 20 34s20-12 20-34"/><path d="M40 60c-5 0-5 10 0 10M80 60c5 0 5 10 0 10"/>${FACE_W.brow}${FACE_W.eyes}<path d="M53 80h14"/>${FACE_W.drop}<path d="M60 88v10M40 112c4-9 10-14 20-14s16 5 20 14"/><path d="M94 30c4 0 6 3 4 6M100 22c6 1 8 6 5 11" stroke="#9AA0A8"/>`,
-  after:`<path d="M38 54c-2-18 8-30 22-30s24 12 22 30"/><path d="M40 44c10-10 26-12 40-4"/><path d="M40 54c0 22 9 34 20 34s20-12 20-34"/><path d="M40 60c-5 0-5 10 0 10M80 60c5 0 5 10 0 10"/>${FACE_H.eyes}${FACE_H.mouth}${FACE_H.spark}<path d="M60 88v10M40 112c4-9 10-14 20-14s16 5 20 14"/>`},
+  before:`${IP.body}<path d="M48 97l12 10 12-10" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>${IP.ears}${IP.face(19)}<path d="M40 58c-3-21 7-34 20-34s23 13 20 34c-2-9-6-14-10-16-9 5-20 7-30 16z" fill="${IC.hair}" stroke="none"/>${IP.frizz('M52 26c-2-5 0-9 4-10M62 25c1-6 5-8 9-7M46 30c-4-2-6-6-4-10M74 30c4-1 7-4 7-8')}${IP.sad.replace('M54 76q3-2.5 6 0t6 0','M54 76h12')}`,
+  after:`${IP.body}<path d="M48 97l12 10 12-10" stroke="#fff" stroke-width="2" fill="none" opacity=".8"/>${IP.ears}${IP.face(19)}<path d="M40 58c-3-21 7-34 20-34s23 13 20 34c-1-7-4-12-8-15-12 0-24 4-32 15z" fill="${IC.hair}" stroke="none"/>${IP.shine('M47 33q7-4 15-3')}${IP.happy.replace(/<ellipse[^>]*>/g,'')}${IP.spark}`},
  strand:{name:'髪のアップ',
-  before:`<path d="M34 10c-6 16 8 22 0 38s6 26-4 44M50 8c-8 18 10 24 0 42s8 26-2 46M66 8c-6 16 10 26 0 42s6 22 0 44M82 10c-6 18 8 22 0 40s8 26-4 44"/><path d="M30 92l-5 9M30 92l1 10M48 96l-5 8M48 96l3 8M66 94l-4 9M66 94l3 8M78 94l-5 8M78 94l2 9"/><path d="M20 40l-7-2M22 60l-8 1M96 46l8-3M98 66l8 1M90 26l6-5" stroke="#9AA0A8"/>`,
-  after:`<path d="M34 8c-2 30 2 60-2 92M48 8c-2 30 2 60-2 94M62 8c-2 30 2 60-2 94M76 8c-2 30 2 60-2 92M90 10c-2 30 2 58-2 88"/><path d="M28 46c18-7 46-7 66 0" stroke="var(--p-accent)" stroke-width="4" opacity=".7"/>${FACE_H.spark}`},
+  before:`<path d="M44 8c-3 26 2 52-4 82l-4 20h48l-4-20c-6-30-1-56-4-82z" fill="${IC.hair}" stroke="none"/><path d="M50 14c-2 20 2 44-2 70M60 12c0 24 2 48-1 74M70 14c-1 22 2 46-2 70" stroke="${IC.hair2}" stroke-width="2" fill="none"/>${IP.frizz('M40 30l-9-3M38 52l-10 1M38 74l-9 4M80 34l9-3M82 56l10 1M82 78l9 4M38 108l-6 8M48 110l-3 8M60 110v9M72 110l3 8M82 108l6 8')}`,
+  after:`<path d="M44 8c-2 30 0 60-4 100h40c-4-40-2-70-4-100z" fill="${IC.hair}" stroke="none"/><path d="M52 14c-1 30 0 60-2 92M60 12v96M68 14c1 30 0 60 2 92" stroke="${IC.hair2}" stroke-width="2" fill="none"/><path d="M42 44q18 8 36 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/><path d="M41 70q19 7 38 0" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>${IP.spark}`},
 };
 const ILL_FIRST={straight:'strand',treat:'strand',shampoo:'strand',outbath:'bob',oil:'long',color:'bob',gray:'bob',perm:'bob',cut:'man',spa:'man',style:'man',generic:'long'};
 function illSetOf(v,si){ const pick={'ロングの女性':'long','ボブの女性':'bob','男性':'man','髪のアップ':'strand'}[v.illFig]; if(pick) return pick;
   const c=catOf(v), first=ILL_FIRST[c?c.key:(PRESET_CAT[v.purpose]||'treat')]||'long', all=['long','bob','man','strand'];
   const ord=[first,...all.filter(x=>x!==first)]; return ord[(si||0)%ord.length]; }
-function figOf(v,si,w){ const k=illSetOf(v,si); return (ILL_SETS[k]&&ILL_SETS[k][w])||ILL_FIG[w]; }
+function figOf(v,si,w){ const k=illSetOf(v,si); return (ILL_SETS[k]&&ILL_SETS[k][w])||ILL_SETS.long[w]; }
 const ILL_STEP={
  towel:`<rect x="26" y="44" width="68" height="40" rx="6"/><path d="M26 74h68M26 66h68"/><path d="M34 44c0-6 52-6 52 0"/><path d="M46 16c3 5 5 8 3 11s-6 1-6-2 2-5 3-9zM62 10c3 5 5 8 3 11s-6 1-6-2 2-5 3-9zM78 18c3 5 5 8 3 11s-6 1-6-2 2-5 3-9z" stroke="#4A9AD8"/>`,
  hand:`<path d="M18 28h16v7H18zM23 20h6v8M20 35h12v52H20z"/><path d="M23 20h10"/><path d="M52 86V60l-6-12c-2-4 3-7 6-3l6 10V30c0-4 6-4 6 0v20V24c0-4 6-4 6 0v26V28c0-4 6-4 6 0v24V34c0-4 6-4 6 0v32c0 12-8 20-20 20z"/><path d="M62 66c4-4 12-4 14 0-2 4-10 4-14 0z" fill="#F3E3C8"/>`,
@@ -4173,10 +4188,10 @@ function storyPOP(v, vt, t, vs, k, P, withPrice, pc, price, cta){
   let n=0; const steps=[];
   const si=vt.sidx!=null?vt.sidx:vt.idx; const fig=(w)=>`<div class="sfig"><svg viewBox="0 0 120 120" class="ink">${figOf(v,si,w)}</svg></div>`;
   if(chk.length) steps.push(`<div class="sst s-worry">${lab(++n,'こんなお悩み、ありませんか？')}<ul>${chk.map((c,i)=>ed(k+'sc'+i,esc(c),'li','')).join('')}</ul>${fig('before')}</div>`);
-  if(cz.length) steps.push(`<div class="sst s-cause">${lab(++n,'その原因は…')}${ed(k+'szh',esc(cz[0]),'b','szh')}${cz[1]?ed(k+'szd',esc(cz[1]),'p','szd'):''}<div class="sico">${needIcon(cz[0],0,cz[1]||'')}</div></div>`);
+  if(cz.length) steps.push(`<div class="sst s-cause">${lab(++n,'その原因は…')}${ed(k+'szh',emph(cz[0]),'b','szh')}${cz[1]?ed(k+'szd',esc(cz[1]),'p','szd'):''}<div class="sico">${needIcon(cz[0].replace(/【|】/g,''),0,cz[1]||'')}</div></div>`);
   const img=state.imgs.imgMain&&v.photo!=='使わない'?`<div class="sph"><img src="${state.imgs.imgMain}" alt=""></div>`:(v.purpose==='商品紹介'&&v.photo!=='使わない'?`<div class="sph empty"><span>商品写真</span></div>`:`<div class="sph">${fig('after').replace('sfig','sfig af')}</div>`);
   const want=String(v.want||preset(v).want||'').trim();
-  const goal=want&&!after?`<div class="sgoal">${ed(k+'sgoal',`目指すのは、<b>${esc(want.replace(/[。]+$/,''))}</b>`,'div','')}</div>`:'';
+  const goal=want&&!after&&!vt.appeal.replace(/【|】/g,'').includes(want)?`<div class="sgoal">${ed(k+'sgoal',`目指すのは、<b>${esc(want.replace(/[。]+$/,''))}</b>`,'div','')}</div>`:'';
   steps.push(`<div class="sst s-sol">${lab(++n, steps.length?'だから、これ。':'おすすめは、これ。')}<div class="ssolin">${img}<div class="ssolt">${has(v.name)?ed(k+'snm',esc(v.name),'div','snm'+(v.name.length>14?' l2':v.name.length>9?' l1':'')):''}${has(v.sub)?ed(k+'ssub',esc(v.sub),'p','ssub'):''}${ben.length?`<ol class="sben">${ben.map((b,i)=>`<li><span>${i+1}</span><div>${ed(k+'sb'+i,esc(b[0]),'b','')}${b[1]?ed(k+'sbd'+i,esc(b[1]),'p',''):''}</div></li>`).join('')}</ol>`:''}${after&&lines(v.checks).length?`<div class="sfor"><b>こんな方におすすめ</b><ul>${lines(v.checks).slice(0,3).map((c,i)=>ed(k+'sf'+i,esc(c),'li','')).join('')}</ul></div>`:''}${goal}</div></div></div>`);
   const arw=P?'<div class="sarw">▼</div>':'<div class="sarw">▶</div>';
   const flow=`<div class="sflow n${steps.length}">${steps.join(arw)}</div>`;
@@ -4318,7 +4333,22 @@ function lintPop(){ const el=$('#lint'), pop=document.querySelector('#stage .pop
   const out=lintColors(pop), txt=pop.innerText||'';
   const hd=pop.querySelector('.skick,.ncatch,.catch'); if(hd){ const n=(hd.innerText||'').replace(/\s/g,'').length; if(n>24) out.push(`<b>見出しが${n}文字です。</b>24文字以内にすると、2秒で伝わりやすくなります。`); }
   NG_RULES.forEach(([re,msg])=>{ const hit=[...new Set(txt.match(re)||[])]; if(hit.length) out.push(`<b>「${hit.map(esc).join('」「')}」</b>：${msg}。`); });
-  el.hidden=!out.length; el.innerHTML=out.length?'⚠ 色と言葉のチェック（POPには入りません）<br>'+out.join('<br>'):''; }
+  out.push(...lintPro(pop, hd));
+  el.hidden=!out.length; el.innerHTML=out.length?'⚠ プロの目でチェック（POPには入りません）<br>'+out.join('<br>'):''; }
+// これまでのPOPづくりで、直す前に必ず見ていたところ（はみ出し・同じ言葉のくり返し・何のケアか・数字の出典）
+const GENRE_W=/髪|頭皮|頭|地肌|白髪|カラー|色|うねり|クセ|くせ|パサ|ツヤ|艶|香り|ニオイ|におい|ダメージ|傷|まとま|広が|ごわ|きしみ|ぺたんこ|こり|ボリューム|ストレート|パーマ|トリートメント|スパ|カット|シャンプー|手ざわり|手触り/;
+function lintPro(pop, hd){ const out=[], v=curF()&&state.side==='B'?state.v:state.v, nm=String(v.name||'').trim();
+  const pr=pop.getBoundingClientRect(); let over=false;
+  pop.querySelectorAll('.body,.sst,.sflow,.ssolt,.icard,.bn').forEach(e=>{ if(e.scrollHeight>e.clientHeight+4&&e.clientHeight>0) over=true; });
+  pop.querySelectorAll('[data-edit]').forEach(e=>{ const r=e.getBoundingClientRect(); if(r.width&&(r.bottom>pr.bottom+2||r.right>pr.right+2)) over=true; if(e.scrollWidth>e.clientWidth+3&&getComputedStyle(e).overflow!=='visible') over=true; });
+  if(over) out.push('<b>文字がPOPの外にはみ出しています。</b>文を短くするか、項目を1つ減らしてください。');
+  const norm=x=>String(x||'').replace(/[\s、。！？!?「」『』（）()・…\-—～〜]/g,'');
+  const els=[...pop.querySelectorAll('[data-edit]')].filter(e=>!/cta|pn|nm|snm|ttl|eye|badge|bnm|price/.test(e.dataset.edit)&&!e.closest('.price,.cta')).map(e=>norm(e.innerText).replace(norm(nm),'｜'));
+  let rep=''; if(STORY_P.includes(v.purpose)||v.purpose===NEED) for(let i=0;i<els.length&&!rep;i++) for(let j=i+1;j<els.length&&!rep;j++){ const a=els[i], b=els[j]; for(let L=Math.min(a.length,9);L>=7&&!rep;L--) for(let x=0;x+L<=a.length;x++){ const sub=a.substr(x,L); if(!sub.includes('｜')&&b.includes(sub)){ rep=sub; break; } } }
+  if(rep) out.push(`<b>同じ言葉「${esc(rep)}」が2か所に出ています。</b>場所ごとに役割を分ける（上＝何がいいか、下＝なぜ必要か など）と、くどくなりません。`);
+  if(hd && (STORY_P.includes(v.purpose)||v.purpose===NEED) && !GENRE_W.test(hd.innerText||'') && !(nm && (hd.innerText||'').includes(nm))) out.push('<b>見出しだけでは、何のケアか分かりにくいかもしれません。</b>「髪」「頭皮」「カラー」など、ジャンルが分かる言葉を入れると伝わります。');
+  const t=pop.innerText||''; if(/\d+(\.\d+)?\s*(%|％|割)(?!\s*(OFF|off|オフ|引))/.test(t) && !/出典|調べ|調査/.test(t)) out.push('<b>数字には出典を入れてください。</b>出典がない数字は、数字ごと外すのが安全です。');
+  return out; }
 function updEditHint(){ const n=Object.keys(state.edits||{}).length, sub=$('#edithintSub'); if(!sub) return;
   sub.textContent = n ? `いま${n}か所を手直ししています。元に戻すときは下の「文字の手直しを元に戻す」を押してください。` : '文字にカーソルを合わせると点線が出ます（スマホはタップ）。直したあとは、下のボタンで保存できます。'; }
 function fitStage(){
