@@ -3069,7 +3069,7 @@ const QUESTIONS = [
   {sec:'A', id:'backForm', label:'裏面の形は？', type:'radio', options:['解決策型（表の悩みの答えとして紹介）','ほかの型（下の「何のPOPですか？」に合わせる）'], def:'解決策型（表の悩みの答えとして紹介）',
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
-  {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
+  {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>!baseOn(v),
    help:'選ぶと、合った案を作ります。「必要性を伝える」は、なぜケアが必要かを伝えるPOPです。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
@@ -3715,7 +3715,7 @@ function keptImgs(){ const o={}; allFields().forEach(f=>{ if(f.keep && state.img
 function loadLogos(){ try{ return JSON.parse(localStorage.getItem('popmaker.logos')||'{}')||{}; }catch(e){ return {}; } }
 function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt="" class="${state.cutSt&&state.cutSt[f.id]==='done'?'cutimg':''}"> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>${cutNote(f.id)}`:''; }); }
 const BASE_TEXT_KEYS=['name','appeal','options','callTxt','benefits','nick','sub','baseText','_gen'];
-function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
+function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; if(s.base==='ある') s.base='ない'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
 
 /* ---------- POPの組み立て ---------- */
 function onKey(id){ return id==='color'?'colorOn':id+'On'; }
@@ -3733,7 +3733,9 @@ function themeVars(v, vs){
   return {w,h,orient:w>=h?'L':'P',
     style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame}`};
 }
-function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>v.base!=='ある' && (old?old(v):true); } }); }
+function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>!baseOn(v) && (old?old(v):true); } }); }
+// ベースのPOPは、画像を入れたときだけ効かせます（前に保存した答えで質問が消えないように）
+function baseOn(v){ return v.base==='ある' && !!(state.imgs && state.imgs.baseImg); }
 function useReplica(v){ return v.base==='ある' && v.baseMode!=='型だけ' && !!(state.replica&&state.replica.pages&&state.replica.pages.length); }
 /* ---------- 表面・裏面 ---------- */
 function curF(){ return state.side==='B' ? (state.vF||state.v) : state.v; }
@@ -3793,7 +3795,7 @@ function ed(key, html, tag='div', cls=''){ // 手直し可能な要素
   return `<${tag} class="${cls}" data-edit="${k}" contenteditable="true" spellcheck="false">${val}</${tag}>`;
 }
 function w1(v){ return String(v.worry||'').split(/[・、,／\/]/)[0].replace(/[…。\s]+$/,'').trim(); }
-function nickOf(v){ return String(v.nick||'').trim() || String(v.name||'').trim(); }
+function nickOf(v){ return String(v.name||'').trim() || String(v.nick||'').trim(); } // 呼び名の質問は画面に出ないので、名前を優先します
 function fillCopy(t, v){ const p=preset(v); return String(t||'').replace(/\{w1\}/g, w1(v)||w1(p)).replace(/\{want\}/g, v.want||p.want||'').replace(/\{nick\}/g, nickOf(v)).replace(/\{num\}/g, v.num||p.num||'').replace(/\{feel\}/g, v.nkFeel||p.feel||'').replace(/\{name\}/g, v.name||''); }
 function genAppeal(v){ const p=preset(v); if(!p.copy) return null;
   const types=String(v.copyTypes||'').split(',').filter(t=>p.copy[t]); if(!types.length) return null;
@@ -3875,7 +3877,7 @@ function popHTML(v, vt, withPrice){
   const eyeTxt = isPersonal(v) ? 'My Recommend' : (String(v.eyeTxt||'').trim()||EYEBROW[v.purpose]||'Salon Menu');
   const eye= v.user==='個人で使う' ? recBlock(v,k) : ed(k+'eye', esc(eyeTxt), 'p', 'eye');
   const catchEl=ed(k+'catch', emph(vt.appeal), 'h2','catch');
-  const nk=String(v.nick||'').trim();
+  const nk=String(v.name||'').trim()?'':String(v.nick||'').trim();
   const nickEl = nk && !vt.appeal.includes(nk) ? ed(k+'nick', `<span class="nq">“</span>${esc(nk)}<span class="nq">”</span>`, 'div','nick') : '';
   const badgeEl = v.badge && v.purpose!=='メニュー表' ? ed(k+'badge', esc(v.badge), 'span','badge') : '';
   const call= (vt.backMode || (v.baseText && v.base==='ある' && !String(v.callTxt||'').trim())) ? '' : `<div class="callrow">${badgeEl}${ed(k+'call', callText(v, si), 'p','call')}</div>`;
