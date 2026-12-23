@@ -3276,7 +3276,7 @@ const SECTIONS = {A:'ベースにするPOP', B:'ベース', C:'見た目', D:'PO
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>テーマにないことは、下の質問に自分で書けます。入った文もすべて直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
 // 最初の3問（サイズ・ベースのPOP・写真）で、POPの形がおおよそ決まります。そのあとに中身を聞きます（SHOTA氏 2026/12/23）
-const BASIC_Q = ['size','base','photo','purpose','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge','backSide'];
+const BASIC_Q = ['size','base','photo','purpose','backSide','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3676,7 +3676,7 @@ function buildForm(){
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
   html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはここだけ<span class="hint">メニュー名を入れると例文が入ります</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
-  BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; if(id==='backSide') html+='<hr class="bsep">'; if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='purpose') html+=NEED_THEMEBOX; });
+  BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return;  if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='backSide') html+='<hr class="bsep">'+NEED_THEMEBOX; }); // 形を決める質問（〜裏面）と中身の質問のあいだに区切り線
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
     const qs=QUESTIONS.filter(q=>q.sec===k && !BASIC_Q.includes(q.id)); if(!qs.length) return; const letter=String.fromCharCode(65+secN++);
@@ -4125,7 +4125,7 @@ function applyPreset(from, to){
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
   if(to===NEED && !state.v._isBack){
     if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='サロンの仕上がりを、おうちでも。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
-    setTimeout(()=>showMsg('必要性を伝えるPOPです。裏面（答えになるメニュー・商品）も作るかは、下の「裏面も作りますか？」で選べます。'),60); }
+    setTimeout(()=>showMsg('必要性を伝えるPOPです。裏面（答えになるメニュー・商品）も作るかは、「裏面も作りますか？」（5問目）で選べます。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
 function parseMenu(txt){
