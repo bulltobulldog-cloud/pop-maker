@@ -2451,6 +2451,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .thumbs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .thumbs img{height:48px;border-radius:4px;border:1px solid var(--line)}
 .thumbs{align-items:center}
+.q .slot{display:none}
 .thumbs img.cutimg{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/10px 10px}
 .thumbs .cutst{font-size:12px;color:var(--sub,#666);flex-basis:100%}
 .thumbs .cutst.ok{color:#2E7D4F;font-weight:700;flex-basis:auto}
@@ -3231,10 +3232,10 @@ const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で
   checks:['こんな方におすすめ（3つまで・1行ずつ）',''],
   photo:['商品・メニューの写真は使いますか？','写真は右の列に大きく入ります。白い背景の写真がきれいです。']};
 QUESTIONS.forEach((q,i)=>q.no=i+1);
-const SECTIONS = {A:'目的・場面', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
+const SECTIONS = {A:'ベースにするPOP', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>あとから自由に直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
-const BASIC_Q = ['purpose','name','checks','cause','appeal','benefits','badge','photo','backSide'];
+const BASIC_Q = ['size','purpose','name','checks','cause','appeal','benefits','badge','photo','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3606,7 +3607,7 @@ function buildForm(){
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
   html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはここだけ<span class="hint">名前を入れると下書きが入ります</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
   BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; if(id==='backSide') html+='<hr class="bsep">'; if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='purpose') html+=NEED_THEMEBOX; });
-  html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>裏面・サイズ・雰囲気・色・写真・ロゴ・おすすめの人・価格など（空欄ならおまかせ）</small></summary>`;
+  html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
     const qs=QUESTIONS.filter(q=>q.sec===k && !BASIC_Q.includes(q.id)); if(!qs.length) return; const letter=String.fromCharCode(65+secN++);
     html+=`<details class="sec" open><summary><span class="letter">${letter}</span>${title}<span class="hint">空欄ならおまかせ</span></summary><div class="qs">${SECTION_INTRO[k]||''}`;
@@ -3683,10 +3684,11 @@ function renderNameBuilder(){
     (p.nicks&&p.nicks.length?`<div class="nbrow"><small>例：</small>${p.nicks.map(x=>`<button type="button" class="sg" data-fill="nick" data-val="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'');
 }
 function renderNeedThemes(){ const b=$('#needThemes'); if(!b) return; b.innerHTML=NEED_THEMES.map((t,i)=>`<button type="button" class="sg nb ${state.v.needTheme===t[0]?'on':''}" data-ntheme="${i}" aria-pressed="${state.v.needTheme===t[0]}">${esc(t[0])}</button>`).join(''); }
-function syncVisibility(){ renderNeedThemes();
+function hideEmptySecs(){ document.querySelectorAll('#moreBox > details.sec').forEach(d=>{ const qs=[...d.querySelectorAll('.q[data-q]')]; d.hidden=!qs.some(q=>!q.hidden); }); }
+function syncVisibility(){ renderNeedThemes(); setTimeout(hideEmptySecs,0);
   allFields().forEach(f=>{ if(!f.showIf) return; const box=document.querySelector(`[data-sub="${f.id}"]`); if(box) box.hidden=!f.showIf(state.v); });
   QUESTIONS.forEach(q=>{ if(!q.showIf) return; const box=document.querySelector(`.q[data-q="${q.id}"]`); if(box) box.hidden=!q.showIf(state.v); });
-  const pu=state.v.purpose, g=pu==='案内書', qq=pu==='QR案内', nd=pu===NEED; document.querySelectorAll('.slotmap,.slothelp').forEach(e=>e.hidden=g||qq||nd); document.querySelectorAll('.needintro').forEach(e=>e.hidden=!nd); document.querySelectorAll('.guideintro').forEach(e=>e.hidden=!g); document.querySelectorAll('.qrintro').forEach(e=>e.hidden=!qq);
+  const pu=state.v.purpose, g=pu==='案内書', qq=pu==='QR案内', nd=pu===NEED; document.querySelectorAll('.slotmap,.slothelp').forEach(e=>e.hidden=true); document.querySelectorAll('.needintro').forEach(e=>e.hidden=!nd); document.querySelectorAll('.guideintro').forEach(e=>e.hidden=!g); document.querySelectorAll('.qrintro').forEach(e=>e.hidden=!qq);
   document.querySelectorAll('[data-story]').forEach(e=>e.hidden=!(STORY_P.includes(state.v.purpose)&&!isSol(state.v)&&!isAfterNeed(state.v)));
   { const so=isSol(state.v); document.querySelectorAll('.solintro,.ssol').forEach(e=>e.hidden=!so); document.querySelectorAll('.nsol').forEach(e=>e.hidden=so); if(so) document.querySelectorAll('.slotmap,.slothelp').forEach(e=>e.hidden=true); }
   renderNameBuilder();
