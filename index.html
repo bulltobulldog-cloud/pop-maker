@@ -3123,8 +3123,8 @@ const QUESTIONS = [
    help:'価格・ボタン・強調の文字に使う色です。おまかせなら、雰囲気に合った色で作ります。'},
   {sec:'C', id:'bgColor', label:'背景の色を指定しますか？', type:'color',
    help:'POPの背景の色です。おまかせなら、雰囲気の色で作ります。文字の色は、背景の明るさに合わせて読みやすく自動で変わります。'},
-  {sec:'C', id:'photo', label:'写真は使いますか？', type:'radio',
-   help:'商品やモデルの写真を入れると、自動できれいに整えます（商品は背景を消して切り抜き、モデルは人に寄せて背景を少し残します）。写真がなくてもイラストや文字の型で作れます。',
+  {sec:'C', id:'photo', label:'商品やモデルの写真を入れますか？', type:'radio',
+   help:'商品やモデルの写真を入れると、写真を大きく見せる形で作り、写真は自動できれいに整えます（商品は背景を消して切り抜き、モデルは人に寄せて背景を少し残します）。「使わない」や、写真をまだ入れていないときは、文字だけで読ませる形で作ります。',
    options:['使う','使わない'], def:'使う',
    sub:[{id:'imgMain', label:'メイン写真（モデル・商品・案内書は大きな写真）', type:'file', showIf:v=>v.photo==='使う'},
         {id:'photoLook', label:'写真の見せ方', type:'select', options:()=>[['','おまかせ（商品＝切り抜き＋影／メニュー＝四角い写真）'],['cut','切り抜き＋影（商品写真に。背景は自動で消します）'],['box','四角い写真を大きく（モデル・施術写真に）'],['frame','線の枠つき']], showIf:v=>v.photo==='使う'&&isSol(v)},
@@ -3275,7 +3275,8 @@ QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'ベースにするPOP', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>テーマにないことは、下の質問に自分で書けます。入った文もすべて直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
-const BASIC_Q = ['size','purpose','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge','photo','backSide'];
+// 最初の3問（サイズ・ベースのPOP・写真）で、POPの形がおおよそ決まります。そのあとに中身を聞きます（SHOTA氏 2026/12/23）
+const BASIC_Q = ['size','base','photo','purpose','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
