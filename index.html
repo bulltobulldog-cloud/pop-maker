@@ -2376,6 +2376,23 @@ header.top h1{margin:0;font-size:22px;letter-spacing:.06em}
 header.top p{margin:0;color:var(--muted);font-size:13px}
 .layout{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;align-items:start}
 @media (max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}}
+.mtabs{display:none}
+@media (max-width:900px){
+  .mtabs{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:var(--bg,#fff);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+  .mtabs button{flex:1;font:inherit;font-weight:700;font-size:15px;padding:12px 8px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--fg);cursor:pointer}
+  .mtabs button.on{background:var(--accent);color:var(--accent-ink)}
+  body{padding-bottom:76px}
+  .toast{bottom:88px;z-index:60}
+  body.m-pop .layout > .form{display:none}
+  body:not(.m-pop) .layout > .preview{display:none}
+}
+.bsep{border:0;border-top:1px dashed var(--line);margin:14px 0 4px}
+.more{border:1px dashed var(--line);border-radius:14px;margin:10px 0;padding:0}
+.more > summary{cursor:pointer;list-style:none;padding:14px 16px;font-weight:700;font-size:15px;display:flex;flex-direction:column;gap:2px}
+.more > summary::before{content:'＋ ';color:var(--accent)}
+.more[open] > summary::before{content:'－ '}
+.more > summary small{font-weight:400;color:var(--muted);font-size:12px}
+.more > .sec{margin:0 8px 8px}
 .form{display:flex;flex-direction:column;gap:12px}
 .sec{background:var(--panel);border:1px solid var(--line);border-radius:10px}
 .sec>summary{cursor:pointer;list-style:none;padding:12px 16px;font-weight:700;display:flex;gap:10px;align-items:center}
@@ -2423,6 +2440,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .nbrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;width:100%}
 .nbrow small{min-width:3.6em}
 .sugg .sg.nb{border-style:solid;border-color:var(--line)}
+.themebox{background:var(--chip);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.themebox .sg{border:1px solid var(--accent);background:var(--bg,#fff);color:var(--fg);border-radius:999px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.themebox .sg.on{background:var(--accent);color:var(--accent-ink)}
+.themebox .nbrow{display:flex;flex-wrap:wrap;gap:6px}
 .sugg .sg.nb.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .sugg .sg{border:1px dashed var(--accent);background:transparent;color:var(--fg);border-radius:999px;padding:3px 10px;font:inherit;font-size:12px;cursor:pointer}
 .sub-field small{display:block;color:var(--fg);font-size:13px;font-weight:500;margin-bottom:4px}
@@ -2479,6 +2500,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .head .lg{display:flex;align-items:center;gap:calc(var(--u)*3);min-width:0}
 .pop .head b{color:var(--p-ink);font-size:calc(var(--u)*3.6);letter-spacing:.18em}
 .pop .logo-img{max-height:calc(var(--u)*10);max-width:calc(var(--u)*55);object-fit:contain;display:block}
+.pop .foot .mk{display:flex;align-items:flex-end;flex:none}
+.pop .foot .mk .logo-img{max-height:calc(var(--u)*6);max-width:calc(var(--u)*30)}
+.pop .foot .mk .logo-txt{font-size:calc(var(--u)*2.6)!important}
+.pop .foot .mk .shop-ph{font-size:calc(var(--u)*2)}
 .pop .logo-txt{color:var(--p-ink);line-height:1;white-space:nowrap}
 .pop .shop-ph{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--u)*40);height:calc(var(--u)*10);border:calc(var(--u)*.3) dashed var(--p-accent2);border-radius:calc(var(--u)*1);font-size:calc(var(--u)*2.5);letter-spacing:.1em;color:var(--p-sub)}
 .pop .shop-logo{max-height:calc(var(--u)*11);max-width:calc(var(--u)*45);object-fit:contain;display:block}
@@ -2612,6 +2637,53 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.need .ncatch{line-height:1.25;text-wrap:wrap}
 .pop .body.need .ncatch em{font-size:1.9em;line-height:1.2;display:inline-block;position:relative;margin:0 .04em;letter-spacing:.01em;padding:0 .1em}
 .pop .body.need .ncatch em .bw{position:relative;z-index:1}
+.pop .body.ill{display:flex;flex-direction:column;gap:calc(var(--u)*3);flex:1;min-height:0;margin-top:calc(var(--u)*1)}
+.pop .body.ill .ihd{display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+.pop .body.ill .icatch{line-height:1.25}
+.pop .body.ill .icatch em{display:inline-block;position:relative;margin:0 .04em;padding:0 .08em}
+.pop .body.ill .icatch em .bw{position:relative;z-index:1}
+.pop .body.ill .icatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.04em;height:.36em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
+.pop .body.ill .isub{font-size:calc(var(--u)*3.4);line-height:1.6;color:var(--p-ink)}
+.pop .body.ill svg.ink{fill:none;stroke:var(--p-ink);color:var(--p-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pop .body.ill .istory{flex:1;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*3)}
+.pop .body.ill .iside{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;min-height:0}
+.pop .body.ill .ilbl{white-space:nowrap;font-size:calc(var(--u)*3.6);font-weight:800;padding:calc(var(--u)*1) calc(var(--u)*4);border-radius:99px;background:var(--p-card);color:var(--p-sub);border:1px solid color-mix(in srgb,var(--p-ink) 15%,transparent)}
+.pop .body.ill .ilbl.after{background:var(--p-accent);color:var(--p-onaccent,#fff);border-color:transparent}
+.pop .body.ill .ifig{position:relative;flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center}
+.pop .body.ill .ifig svg{height:100%;max-height:calc(var(--u)*60);width:auto;max-width:62%}
+.pop .body.ill .ibub{position:absolute;background:#fff;border:calc(var(--u)*.45) solid var(--p-ink);color:var(--p-ink);border-radius:50%;padding:calc(var(--u)*1.6) calc(var(--u)*3.4);font-size:calc(var(--u)*3.2);font-weight:700;white-space:nowrap}
+.pop .body.ill .ibub.good{border-color:var(--p-accent);color:var(--p-accent)}
+.pop .body.ill .ibub.b1{left:0;top:12%}.pop .body.ill .ibub.b2{right:0;top:2%}.pop .body.ill .ibub.b3{left:0;bottom:10%}
+.pop .body.ill .imid{flex:.7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);text-align:center}
+.pop .body.ill .iprod{width:calc(var(--u)*26);height:calc(var(--u)*26);border-radius:50%;border:1px dashed color-mix(in srgb,var(--p-ink) 30%,transparent);background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:calc(var(--u)*2.6);color:var(--p-sub);line-height:1.4}
+.pop .body.ill .iprod img{width:100%;height:100%;object-fit:contain}
+.pop .body.ill .imt{font-size:calc(var(--u)*3.2);font-weight:700;color:var(--p-accent);line-height:1.5}
+.pop .body.ill .iarr{width:calc(var(--u)*22);height:auto;fill:none;stroke:var(--p-accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.pop .body.ill .icards{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--u)*3)}
+.pop .body.ill .icards.n2{grid-template-columns:repeat(2,1fr)}.pop .body.ill .icards.n1{grid-template-columns:1fr}
+.pop .body.ill .icard{display:flex;gap:calc(var(--u)*2.4);align-items:flex-start;background:var(--p-card);border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.6) calc(var(--u)*3);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pop .body.ill .icard .ici{flex:none;width:calc(var(--u)*8);height:calc(var(--u)*8);color:var(--p-accent)}
+.pop .body.ill .icard .ici svg{width:100%;height:100%}
+.pop .body.ill .icard b{display:block;font-size:calc(var(--u)*3.4);color:var(--p-accent);margin-bottom:calc(var(--u)*.6);line-height:1.4}
+.pop .body.ill .icard p{font-size:calc(var(--u)*2.8);line-height:1.6;color:var(--p-ink)}
+.pop .body.ill .isteps{flex:1;min-height:0;display:flex;gap:calc(var(--u)*2.4);align-items:stretch}
+.pop .body.ill .istep{flex:1;min-width:0;background:var(--p-card);border-radius:calc(var(--u)*2.6);display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*3);gap:calc(var(--u)*2);box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pop .body.ill .isn{align-self:flex-start;font-family:var(--p-latin);font-weight:700;font-size:calc(var(--u)*4.4);letter-spacing:.08em;color:var(--p-accent)}
+.pop .body.ill .istep svg{flex:1;min-height:0;width:80%;max-height:calc(var(--u)*44)}
+.pop .body.ill .istep p{font-size:calc(var(--u)*3.6);line-height:1.6;text-align:center;font-weight:600;color:var(--p-ink)}
+.pop .body.ill .iarw{align-self:center;font-size:calc(var(--u)*5);color:var(--p-accent2)}
+.pop .body.ill.ip .istory{gap:calc(var(--u)*1.4)}.pop .body.ill.ip .imid{flex:.55}.pop .body.ill.ip .iprod{width:calc(var(--u)*20);height:calc(var(--u)*20)}.pop .body.ill.ip .iarr{width:calc(var(--u)*14)}.pop .body.ill.ip .ibub{font-size:calc(var(--u)*2.8);padding:calc(var(--u)*1.2) calc(var(--u)*2.4)}.pop .body.ill.ip .ilbl{font-size:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*2.4)}.pop .body.ill.ip .ifig svg{max-width:70%}.pop .body.ill.ip .ibub.b1{top:4%}.pop .body.ill.ip .ibub.b2{top:auto;bottom:34%;right:0}.pop .body.ill.ip .ibub.b3{bottom:2%}
+.pop .body.ill.ip .icards{grid-template-columns:1fr}
+.pop .body.ill.ip .isteps{flex-direction:column}.pop .body.ill.ip .istep{display:grid;grid-template-columns:calc(var(--u)*40) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--u)*4);align-items:center;padding:calc(var(--u)*2.4) calc(var(--u)*4)}.pop .body.ill.ip .isn{grid-column:1/3}.pop .body.ill.ip .istep svg{width:100%;height:100%;max-height:calc(var(--u)*30)}.pop .body.ill.ip .istep p{text-align:left;font-size:calc(var(--u)*4.2)}.pop .body.ill.ip .iarw{transform:rotate(90deg);font-size:calc(var(--u)*3.6)}
+.pop[data-type="ilba"] .deco,.pop[data-type="ilstep"] .deco{display:none}
+#stage .pop .body.ill .ibub,.pop .body.ill .ibub{border-radius:999px}
+.pop .body.ill .bot.one .grp{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--u)*3);align-items:stretch}
+.pop .body.ill .bot .price{padding:calc(var(--u)*2) calc(var(--u)*3.4)}
+.pop .body.ill .bot .price .pr{font-size:calc(var(--u)*7)}
+.pop .body.ill .bot .cta{display:flex;flex-direction:column;justify-content:center}
+.pop .body.ill .bot.one,.pop .body.ill .bot.one .grp{width:100%}
+.pop.P .body.ill .bot.one{grid-template-columns:1fr}
+.pop .body.ill.ip .ifig svg{max-width:100%;max-height:calc(var(--u)*70)}
 .pop .body.need .ncatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.06em;height:.3em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
 .pop .body.need .nsub{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.5);line-height:1.6;color:var(--p-ink);font-weight:500}
 .pop .body.need .nck{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
@@ -2797,7 +2869,7 @@ input[type=file]{font-size:12px;max-width:100%}
       <p class="hero-eye">Salon POP Maker</p>
       <h1><span class="hero-en">POP MAKER</span><span class="hero-ja">お客様の心が動くPOPを、質問に答えるだけで。</span></h1>
       <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PNG・PDFで保存</li></ol>
-      <p class="hero-note">必須は6問だけ。残りは空欄でも、プロの構成で自動で組み上げます。</p>
+      <p class="hero-note">まずは3問だけ。残りは空欄でも、プロの構成で自動で組み上げます。</p>
     </div>
     <div class="hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -2825,6 +2897,7 @@ input[type=file]{font-size:12px;max-width:100%}
     </section>
   </div>
 </div>
+<nav class="mtabs" id="mtabs" aria-label="表示の切り替え"><button type="button" data-mt="form" class="on">質問に答える</button><button type="button" data-mt="pop">POPを見る</button></nav>
 <div id="exportStage" aria-hidden="true"></div>
 <div id="printArea"></div>
 
@@ -2849,7 +2922,7 @@ const COPY_TYPE_NOTES = {
   '必要性型':'「毎日のことだから必要」と納得してもらう',
 };
 const QUESTIONS = [
-  {sec:'A', id:'backSide', label:'まず、裏面も作りますか？（両面印刷）', type:'radio', options:['作らない','作る'], def:'作らない',
+  {sec:'A', id:'backSide', label:'裏面も作りますか？（両面印刷）', type:'radio', options:['作らない','作る'], def:'作らない',
    help:'「作る」にすると、フォームの上に「表面／裏面」のタブが出ます。裏面タブで、表面と同じ質問に答えて、裏面だけ別の内容（例：表は商品紹介、裏はQR案内）で作れます。両面印刷用です。', showIf:v=>!v._isBack},
   {sec:'A', id:'size', label:'サイズは？', type:'radio',
    options:['A4横','A4縦','A5横','A5縦','卓上（B5横）','卓上（B5縦）'], def:'A4横'},
@@ -2888,8 +2961,8 @@ const QUESTIONS = [
         {id:'imgAfter', label:'アフター写真', type:'file', showIf:v=>v.photo==='使う'&&!['案内書','QR案内'].includes(v.purpose)}]},
 
   {sec:'C', id:'maker', label:'メーカーのロゴを入れますか？', type:'radio', required:true,
-   help:'入れる場合は、POPの左上に入ります。',
-   options:['入れる','入れない'], def:'入れる',
+   help:'サロンさんのPOPなので、ふだんは入れなくて大丈夫です。入れる場合は、POPの右下に小さく入ります。',
+   options:['入れる','入れない'], def:'入れない',
    sub:[{id:'makerLogo', label:'メーカーのロゴ画像（PNG・JPG。背景が透明なPNGがきれいです）', type:'file', keep:true, showIf:v=>v.maker==='入れる'},
         {id:'makerName', label:'ロゴ画像がないときは、メーカー名を文字で入れます', type:'text', showIf:v=>v.maker==='入れる'}]},
   {sec:'C', id:'shopLogo', label:'お店のロゴを入れますか？', type:'radio', required:true,
@@ -2989,6 +3062,14 @@ const QUESTIONS = [
         {id:'menuItems', label:'メニューの中身（「■カテゴリ名」の下に「メニュー名｜説明｜価格」を1行ずつ。説明は省略できます）', type:'textarea', def:'', showIf:v=>v.purpose==='メニュー表'},
         {id:'sub', label:'なぜそうなれるのか（根拠の一言・小さく入ります）', type:'text', def:'傷んでから直すのではなく、これからも髪を楽しむためのトリートメント。'},
         {id:'options', label:'選べるコース（比較型で使います・「名前｜説明｜価格」）', type:'textarea', def:'クイック｜手軽にツヤをプラス｜\nフルコース｜しっかり集中ケアで手ざわりまで変える｜', showIf:v=>v.purpose!=='メニュー表'}]},
+  {sec:'D', id:'illust', label:'イラスト型の文（イラスト型の案で使います）', type:'group', showIf:v=>!SPECIAL.includes(v.purpose)&&v.purpose!==NEED&&v.purpose!=='メニュー表',
+   help:'イラスト型は、絵で「使う前→使ったあと」や「使い方」を見せる型です。上の小さな案から選べます。空欄ならおまかせの文が入ります。',
+   sub:[{id:'ilBefore', label:'ビフォー→アフター：左の見出し（例：いつものケアだと…）', type:'text', def:''},
+        {id:'ilWorry', label:'左の悩み（3つ・「・」区切り。例：パサパサ・うねり・ごわつき）', type:'text', def:''},
+        {id:'ilMid', label:'まん中の一言（例：乾かす前に、なじませるだけ）', type:'text', def:''},
+        {id:'ilAfter', label:'右の見出し（例：使い続けると…）', type:'text', def:''},
+        {id:'ilGood', label:'右のなりたい姿（3つ・「・」区切り。例：しっとり・まとまる・やわらか）', type:'text', def:''},
+        {id:'ilSteps', label:'使い方ステップ：3つまで・1行ずつ（タオル・なじませる・乾かす・シャンプー・カウンセリング等の言葉で絵が変わります）', type:'textarea', def:''}]},
   {sec:'E', id:'format', label:'出力形式は？', type:'radio',
    options:['PDF（印刷用）','PNG（画像）','両方'], def:'両方'},
 ];
@@ -3012,6 +3093,8 @@ const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で
 QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'目的・場面', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
+const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>あとから自由に直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
+const BASIC_Q = ['purpose','name','appeal','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書き、答え（メニュー・商品・価格）は裏面に入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3039,6 +3122,8 @@ const TYPES = {
   order:   {name:'読み順型',           note:'タイトル→打ち出し→おすすめの方→特徴→金額の順で読ませる'},
 };
 const LAYOUT_KEYS=['order','ba','photo','product','check','compare'];
+TYPES.ilba={name:'イラスト型（ビフォー→アフター）', note:'悩みの絵→商品・メニュー→なりたい絵。見る人がひと目で分かる'};
+TYPES.ilstep={name:'イラスト型（使い方ステップ）', note:'使い方・流れを絵つきの3ステップで見せる'};
 TYPES.sol={name:'解決策型（裏面）', note:'問いかけ（筆の線）→名前→説明→特徴3つ→こんな方に／写真・締め・金額・サロンロゴ'};
 // 表面が「必要性を伝える」のときの裏面（メニュー紹介・商品紹介）は、解決策型で作ります
 function isSol(v){ return !!(v&&v._isBack) && (curF()||{}).purpose===NEED && !String(v.backForm||'').startsWith('ほかの型') && ['メニュー紹介','商品紹介'].includes(v.purpose); }
@@ -3048,15 +3133,15 @@ function layoutKey(v){ return LAYOUT_KEYS.find(k=>TYPES[k].name===v.layout)||'';
 function styleOf(v,i){ let f=VARIANT_STYLES.find(x=>x.name===v.look) || VARIANT_STYLES[i % VARIANT_STYLES.length]; if(v.base==='ある' && state.imgs.baseImg && v.baseMirror!=null && !!v.baseMirror!==!!f.mirror) f={...f,mirror:!!v.baseMirror}; return f; }
 // 目的ごとのおすすめ順
 const TYPE_ORDER = {
-  'メニュー紹介':['order','ba','check','photo','compare'],
-  '商品紹介':['product','photo','check','compare'],
-  'キャンペーン':['photo','product','compare','ba'],
-  'お悩み診断':['check','compare','ba','photo'],
+  'メニュー紹介':['order','ilba','ba','check','photo','compare','ilstep'],
+  '商品紹介':['product','ilstep','ilba','photo','check','compare'],
+  'キャンペーン':['photo','ilba','product','compare','ba'],
+  'お悩み診断':['check','ilba','compare','ba','photo'],
   '必要性を伝える':['need'],
   'メニュー表':['menu'],
   '案内書':['guide'],
   'QR案内':['qrc'],
-  'その他':['order','photo','product','check'],
+  'その他':['order','ilba','photo','product','check','ilstep'],
 };
 // 雰囲気（色・書体）
 const MOODS = {
@@ -3168,6 +3253,17 @@ PRESETS['その他'] = {
     checks:'はじめての方\nもっと詳しく知りたい方\nスタッフに相談したい方', options:'コースA｜おすすめの内容をひとこと｜\nコースB｜おすすめの内容をひとこと｜',
     mcap:'', ans:'「{name}」はスタッフまで', action:'スタッフに声をかける',
     calls:['<b>スタッフのおすすめです</b>','<b>お気軽にどうぞ</b>','<b>はじめての方にもおすすめです</b>','<b>ご案内</b>'] };
+const NEED_THEMES=[["熱ダメージ（アイロン・ドライヤー）",{"appeal": "髪は、【熱】でかたくなる。", "needSub": "ドライヤー・アイロン・コテ。毎日の熱で、髪はごわつきやすくなります。", "needChecks": "■熱のダメージ\nアイロンやコテを毎日使う\n乾かしたあと、毛先がかたい\n朝のスタイルが夕方にはくずれる\n毛先がパサついて広がる", "needQ": "熱で髪がかたくなる理由は、3つあります", "needReasons": "濡れた髪は熱に弱いから｜髪は濡れているときほど熱の影響を受けやすく、高い温度が続くと、ごわつきやすくなります。\n髪の表面が傷みやすくなるから｜熱や摩擦で髪の表面が傷むと、手ざわりがざらつき、ツヤも出にくくなります。\nうるおいが逃げやすくなるから｜熱で水分が抜けると、髪がかたく、まとまりにくくなります。", "needClose": "毎日のドライ、熱から守れていますか？", "needNote": "※一般的な髪・頭皮のしくみの説明です。感じ方には個人差があります。"}],["頭皮のニオイ（頭皮ケア）",{"appeal": "頭皮も、【ケア】していますか？", "needSub": "顔や髪と同じように、頭皮にも毎日のケアが大切です。", "needChecks": "■頭皮のニオイ\n夕方、頭皮のニオイが気になる\n自分の枕のニオイが気になる\n根元がべたつきやすい\n家族の頭皮のニオイが気になる", "needQ": "頭皮のニオイが気になる理由は、3つあります", "needReasons": "頭皮は皮脂が出やすいから｜頭皮は皮脂が多い場所です。時間がたった皮脂は、ニオイのもとになりやすくなります。\n洗い残しがたまりやすいから｜髪に隠れて見えにくいため、シャンプーやスタイリング剤の洗い残しがたまりやすくなります。\n乾燥すると、皮脂が増えることがあるから｜洗いすぎて頭皮が乾燥すると、かえって皮脂が出やすくなることがあります。", "needClose": "近づいたとき、いい香りの人に。", "needNote": "※一般的な髪・頭皮のしくみの説明です。感じ方には個人差があります。"}],["カラーの色持ち",{"appeal": "その色、【長く】楽しみませんか？", "needSub": "せっかくのカラーも、毎日のシャンプーや紫外線で、少しずつ抜けていきます。", "needChecks": "■色落ち\nカラーしてすぐ明るくなる\n色が抜けて黄色っぽくなる\nツヤがなくなってきた\n毛先だけ色がちがう", "needQ": "カラーが抜けやすくなる理由は、3つあります", "needReasons": "シャンプーで色が流れるから｜洗うたびに、髪の中の色が少しずつ流れ出ます。洗い方やシャンプー選びで差が出ます。\n紫外線や熱で色があせるから｜日差しやドライヤー・アイロンの熱は、色があせる原因になります。\n傷んだ髪は色をとどめにくいから｜髪の表面が傷んでいると、色が抜けやすく、ツヤも出にくくなります。", "needClose": "きれいな色、次のカラーまで楽しみませんか？", "needNote": "※一般的な髪・頭皮のしくみの説明です。感じ方には個人差があります。"}],["乾燥・パサつき（ホームケア）",{"appeal": "髪の【うるおい】、足りていますか？", "needSub": "空気の乾燥や毎日のドライで、髪のうるおいは少しずつ減っていきます。", "needChecks": "■乾燥\n毛先がパサつく\n静電気で広がる\nツヤがない\n朝、まとまりにくい", "needQ": "髪が乾燥しやすくなる理由は、3つあります", "needReasons": "空気が乾燥しているから｜冬やエアコンの効いた部屋では、髪の水分が逃げやすくなります。\n毎日の熱で水分が抜けるから｜ドライヤーやアイロンの熱で、髪の水分が少しずつ抜けていきます。\nうるおいを守る油分が減るから｜髪の表面を守る油分が減ると、水分を保ちにくくなり、パサつきやすくなります。", "needClose": "毎日のケアで、まとまる髪に。", "needNote": "※一般的な髪・頭皮のしくみの説明です。感じ方には個人差があります。"}]];
+NEED_THEMES.unshift(['髪質改善（ダメージ毛・エイジング毛）', Object.fromEntries(['appeal','needSub','needChecks','needQ','needReasons','needClose','needNote'].map(k=>[k,PRESETS[NEED][k]]))]);
+const NEED_KEYS=['appeal','needSub','needChecks','needQ','needReasons','needClose','needNote'];
+// テーマを選ぶと、必要性の文の下書きが入ります（自分で書き換えた欄はそのまま）
+function applyNeedTheme(i){ const th=NEED_THEMES[i]; if(!th) return; readForm(); let kept=0;
+  const known=k=>[...NEED_THEMES.map(t=>String(t[1][k]||'')), String(PRESETS[NEED][k]||'')];
+  NEED_KEYS.forEach(k=>{ const cur=String(state.v[k]||''); if(!cur.trim() || known(k).includes(cur)){ state.v[k]=th[1][k]; } else kept++; });
+  Object.keys(state.edits).forEach(k=>{ if(/(catch|nsub|cg|cc|nq|nrh|nrd|ncl|nnote|nnum)/.test(k)) delete state.edits[k]; });
+  state.v.needTheme=th[0]; writeForm(); try{ syncVisibility(); }catch(e){} save(); render();
+  showMsg(kept?`「${th[0]}」の下書きを入れました。自分で書いた${kept}か所はそのまま残しています。`:`「${th[0]}」の下書きを入れました。文は自由に直せます。`); }
+// LINE公式アカウント用の文：POPの表面と同じ中身を、そのまま送れる文にします
 const PRESET_FIELDS = ['needSub','needChecks','needQ','needReasons','needClose','needNote','qrEye','qrGuide','qrTicket','qrBonus','guideDate','guideBody','guideInfoHd','guideInfo','guideCta','guideFoot','appeal','name','worry','want','nick','num','sub','benefits','checks','options','action','menuItems'];
 function preset(v){ return PRESETS[v.purpose] || PRESETS['メニュー紹介']; }
 // 案ごとの呼びかけ（{worry}=お悩み、{name}=メニュー名）
@@ -3232,22 +3328,25 @@ function fieldHTML(f){
 }
 function buildForm(){
   const form=$('#form'); let html='';
-  let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
-    const qs=QUESTIONS.filter(q=>q.sec===k); if(!qs.length) return; const letter=String.fromCharCode(65+secN++);
-    const reqN=qs.filter(q=>q.required).length;
-    html+=`<details class="sec" ${i<1||reqN?'open':''}><summary><span class="letter">${letter}</span>${title}<span class="hint">${reqN?`必須 ${reqN}問`:'任意（空欄なら自動で作ります）'}</span></summary><div class="qs">${SECTION_INTRO[k]||''}`;
-    qs.forEach(q=>{
-      html+=`<div class="q ${q.hint?'hintq':''}" data-q="${q.id}"><label class="t"><span class="no">Q${q.no}</span>${q.slot?`<span class="slot" title="POPの${q.slot}の場所">${q.slot}${q.hint?'を作る':''}</span>`:''}<span class="lb${SOL_LABEL[q.id]?' nsol':''}">${esc(q.label)}</span>${SOL_LABEL[q.id]?`<span class="lb ssol" hidden>${esc(SOL_LABEL[q.id][0])}</span>`:''}${q.required?'<span class="req">必須</span>':''}</label>`;
+  const qHTML=q=>{ let html='';
+      html+=`<div class="q ${q.hint?'hintq':''}" data-q="${q.id}"><label class="t"><span class="no">Q${q.no}</span>${q.slot?`<span class="slot" title="POPの${q.slot}の場所">${q.slot}${q.hint?'を作る':''}</span>`:''}<span class="lb${SOL_LABEL[q.id]?' nsol':''}">${esc(q.label)}</span>${SOL_LABEL[q.id]?`<span class="lb ssol" hidden>${esc(SOL_LABEL[q.id][0])}</span>`:''}${q.required&&BASIC_Q.includes(q.id)?'<span class="req">必須</span>':''}</label>`;
       if(q.help) html+=`<p class="help${SOL_LABEL[q.id]&&SOL_LABEL[q.id][1]?' nsol':''}">${helpHTML(q.help)}</p>`;
       if(SOL_LABEL[q.id]&&SOL_LABEL[q.id][1]) html+=`<p class="help ssol" hidden>${esc(SOL_LABEL[q.id][1])}</p>`;
       if(q.type==='radio' && !q.required && q.def) html+=`<p class="help opt"><span class="hl one">選ばなくてもOK（選ばなければ「${esc(q.def)}」。もう一度押すと外せます）</span></p>`;
       if(q.type!=='group') html+=fieldHTML(q);
       (q.sub||[]).forEach(s=>{ html+=`<div class="sub-field" data-sub="${s.id}"><small>${esc(s.label)}</small>${fieldHTML(s)}</div>`; });
-      html+='</div>';
-    });
+      html+='</div>'; return html; };
+  // まずはこの3つだけ（残りは「もっと細かく決める」の中）
+  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはこの3つだけ<span class="hint">あとは空欄でもOK</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">3つ答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
+  BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; if(id==='backSide') html+='<hr class="bsep">'; html+=qHTML(q); if(id==='purpose') html+=NEED_THEMEBOX; });
+  html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>裏面・サイズ・雰囲気・色・写真・ロゴ・おすすめの人・価格など（空欄ならおまかせ）</small></summary>`;
+  let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
+    const qs=QUESTIONS.filter(q=>q.sec===k && !BASIC_Q.includes(q.id)); if(!qs.length) return; const letter=String.fromCharCode(65+secN++);
+    html+=`<details class="sec" open><summary><span class="letter">${letter}</span>${title}<span class="hint">空欄ならおまかせ</span></summary><div class="qs">${SECTION_INTRO[k]||''}`;
+    qs.forEach(q=>{ html+=qHTML(q); });
     html+='</div></details>';
   });
-  html+=`<button type="button" class="btn" id="btnMake">この内容でPOPを作る</button>`;
+  html+=`</details><button type="button" class="btn" id="btnMake">この内容でPOPを作る</button>`;
   form.innerHTML=html;
 }
 function writeForm(){
@@ -3311,13 +3410,14 @@ function renderNameBuilder(){
     `<div class="nbrow"><small>候補：</small>${ideas.length?ideas.map(x=>`<button type="button" class="sg" data-fill="nick" data-val="${esc(x)}">${esc(x)}</button>`).join(''):'<small>①〜③を選ぶと出ます</small>'}</div>`+
     (p.nicks&&p.nicks.length?`<div class="nbrow"><small>例：</small>${p.nicks.map(x=>`<button type="button" class="sg" data-fill="nick" data-val="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:'');
 }
-function syncVisibility(){
+function renderNeedThemes(){ const b=$('#needThemes'); if(!b) return; b.innerHTML=NEED_THEMES.map((t,i)=>`<button type="button" class="sg nb ${state.v.needTheme===t[0]?'on':''}" data-ntheme="${i}" aria-pressed="${state.v.needTheme===t[0]}">${esc(t[0])}</button>`).join(''); }
+function syncVisibility(){ renderNeedThemes();
   allFields().forEach(f=>{ if(!f.showIf) return; const box=document.querySelector(`[data-sub="${f.id}"]`); if(box) box.hidden=!f.showIf(state.v); });
   QUESTIONS.forEach(q=>{ if(!q.showIf) return; const box=document.querySelector(`.q[data-q="${q.id}"]`); if(box) box.hidden=!q.showIf(state.v); });
   const pu=state.v.purpose, g=pu==='案内書', qq=pu==='QR案内', nd=pu===NEED; document.querySelectorAll('.slotmap,.slothelp').forEach(e=>e.hidden=g||qq||nd); document.querySelectorAll('.needintro').forEach(e=>e.hidden=!nd); document.querySelectorAll('.guideintro').forEach(e=>e.hidden=!g); document.querySelectorAll('.qrintro').forEach(e=>e.hidden=!qq);
   { const so=isSol(state.v); document.querySelectorAll('.solintro,.ssol').forEach(e=>e.hidden=!so); document.querySelectorAll('.nsol').forEach(e=>e.hidden=so); if(so) document.querySelectorAll('.slotmap,.slothelp').forEach(e=>e.hidden=true); }
   renderNameBuilder();
-  { let n=0; QUESTIONS.forEach(q=>{ const e=document.querySelector(`.q[data-q="${q.id}"]`); if(!e||e.hidden) return; q.no=++n; const no=e.querySelector('.no'); if(no) no.textContent='Q'+n; }); }
+  { let n=0; document.querySelectorAll('#form .q[data-q]').forEach(e=>{ const q=QUESTIONS.find(x=>x.id===e.dataset.q); if(!q||e.hidden) return; q.no=++n; const no=e.querySelector('.no'); if(no) no.textContent='Q'+n; }); }
 }
 function save(){ try{ const sv={...curF()}; delete sv.person; delete sv.personMsg; localStorage.setItem('popmaker.v1', JSON.stringify(sv)); const b=curB(); if(b){ const bv={...b}; delete bv.person; delete bv.personMsg; localStorage.setItem('popmaker.vb', JSON.stringify(bv)); } }catch(e){}
   try{ localStorage.setItem('popmaker.logos', JSON.stringify(keptImgs())); }catch(e){} }
@@ -3496,6 +3596,7 @@ function popHTML(v, vt, withPrice){
   if(vt.type==='qrc') return qrcPOP(v, vt, t, vs, k, P);
   if(vt.type==='need') return needPOP(v, vt, t, vs, k, P);
   if(vt.type==='sol') return solPOP(v, vt, t, vs, k, P, withPrice);
+  if(vt.type==='ilba'||vt.type==='ilstep') return illPOP(v, vt, t, vs, k, P, withPrice, pc);
   switch(vt.type){
     case 'ba': {
       const media=`<div class="media">${photoBox('imgBefore','ビフォー写真',false,'Before')}${photoBox('imgAfter','アフター写真',false,'After')}</div>${ed(k+'mcap',emph(preset(v).mcap),'div','mcap')}`;
@@ -3645,10 +3746,11 @@ function qrBlock(v){
   return items.length?`<div class="qrs">${items.join('')}</div>`:'';
 }
 function wrap(v, vt, t, vs, cs, body, eyeTxt, orb){
-  const brand = `<div class="lg">${makerLogo(v)}${v.brand?`<b>${esc(v.brand)}</b>`:''}</div>`;
+  const brand = `<div class="lg">${v.brand?`<b>${esc(v.brand)}</b>`:''}</div>`;
+  const mk = makerLogo(v);
   const shop = v.shopLogo==='入れる' && state.imgs.shopLogoImg ? `<img class="shop-logo" src="${state.imgs.shopLogoImg}" alt="">` : (v.shopLogo==='入れる'?`<span class="shop-ph">${vt.type==='sol'?'サロンロゴ':'お店のロゴ'}</span>`:'');
   const vcls=[vs.mirror?'mirror':'', vs.band?'band':'', vs.invert?'invert':''].join(' ');
-  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'&&vt.type!=='sol'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${vt.type==='sol'?'':esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED||vt.type==='sol'?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':vt.type==='sol'?'※使用感・仕上がりには個人差があります':'※効果・仕上がりには個人差があります'}</span></div><span></span></div></div>`;
+  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'&&vt.type!=='sol'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${vt.type==='sol'?'':esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED||vt.type==='sol'?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':vt.type==='ilba'?'※イラストはイメージです。使用感・仕上がりには個人差があります':vt.type==='ilstep'?'※使用感・仕上がりには個人差があります':vt.type==='sol'?'※使用感・仕上がりには個人差があります':'※効果・仕上がりには個人差があります'}</span></div><span class="mk">${mk}</span></div></div>`;
 }
 
 const GEN_SRC=['purpose','purposeOther','worry','want','nick','num','copyTypes','name'];
@@ -3720,6 +3822,45 @@ function needPOP(v, vt, t, vs, k, P){
   const inner = P ? `${head}${chk}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
                   : `<div class="ntop"><div class="nl">${head}${chk}${rec}</div><div class="nrt">${q}${cards}</div></div>${band}${note}`;
   return wrap(v, vt, t, vs, cs, `<div class="body need ${P?'np':'nw'}">${inner}</div>`, '', '');
+}
+// イラスト型（オリジナルの線画）：見る人がひと目で分かるように、絵で「使う前→使ったあと」や「使い方」を見せる
+const ILL_FIG={
+ before:`<path d="M30 62c-8-6-10-20-4-30 4-8 12-14 22-16 10-3 22-1 30 5 9 6 13 17 11 28 0 6-3 11-6 15"/><path d="M26 40l-8-4M24 52l-10 0M28 64l-8 6M92 40l9-5M95 52l10 0M92 64l8 6M40 20l-4-8M60 14l0-9M80 20l5-8"/><path d="M38 60c0 18 10 30 22 30s22-12 22-30"/><path d="M38 58c6-12 16-18 22-18s16 6 22 18"/><path d="M46 63l9-4M74 63l-9-4"/><circle cx="51" cy="69" r="1.6" fill="currentColor"/><circle cx="69" cy="69" r="1.6" fill="currentColor"/><path d="M52 80c3-3 5 0 8-2s5 1 8-1"/><path d="M88 72c2 3 3 5 1 7s-5 0-4-3 2-3 3-4z" stroke="#4A9AD8"/><path d="M60 90v10M44 112c4-8 9-12 16-12s12 4 16 12"/>`,
+ after:`<path d="M36 58c0-22 10-36 24-36s24 14 24 36c0 16 4 28 8 36M36 58c0 16-4 28-8 36"/><path d="M40 60c0 18 9 28 20 28s20-10 20-28"/><path d="M40 56c8-4 14-12 18-22 4 10 12 18 22 22"/><path d="M48 68c2-2 4-2 6 0M66 68c2-2 4-2 6 0"/><path d="M52 77c4 4 12 4 16 0"/><circle cx="46" cy="74" r="3" stroke="#FF8FB3"/><circle cx="74" cy="74" r="3" stroke="#FF8FB3"/><path d="M60 88v12M44 112c4-8 9-12 16-12s12 4 16 12"/><path d="M30 40l3-7 3 7-7-3 7 0zM92 30l2-5 2 5-5-2 5 0zM96 60l2-5 2 5-5-2 5 0z" stroke="#D9A43A"/>`};
+const ILL_STEP={
+ towel:`<rect x="26" y="44" width="68" height="40" rx="6"/><path d="M26 74h68M26 66h68"/><path d="M34 44c0-6 52-6 52 0"/><path d="M46 16c3 5 5 8 3 11s-6 1-6-2 2-5 3-9zM62 10c3 5 5 8 3 11s-6 1-6-2 2-5 3-9zM78 18c3 5 5 8 3 11s-6 1-6-2 2-5 3-9z" stroke="#4A9AD8"/>`,
+ hand:`<path d="M18 28h16v7H18zM23 20h6v8M20 35h12v52H20z"/><path d="M23 20h10"/><path d="M52 86V60l-6-12c-2-4 3-7 6-3l6 10V30c0-4 6-4 6 0v20V24c0-4 6-4 6 0v26V28c0-4 6-4 6 0v24V34c0-4 6-4 6 0v32c0 12-8 20-20 20z"/><path d="M62 66c4-4 12-4 14 0-2 4-10 4-14 0z" fill="#F3E3C8"/>`,
+ dryer:`<path d="M30 34h40c10 0 14 6 14 12s-4 12-14 12H30z"/><path d="M40 58l-4 26h12l4-26"/><path d="M84 40h6M84 52h6"/><path d="M96 36c6 2 10 6 12 10M96 48h14M96 60c6-2 10-6 12-10" stroke="var(--p-accent)"/>`,
+ wash:`<circle cx="40" cy="40" r="10"/><circle cx="62" cy="30" r="13"/><circle cx="82" cy="44" r="9"/><circle cx="56" cy="56" r="8"/><path d="M30 84c10-10 50-10 60 0" /><path d="M38 70c3 4 3 8 0 10M60 68c3 4 3 8 0 10M82 70c3 4 3 8 0 10" stroke="#4A9AD8"/>`,
+ talk:`<path d="M14 22h52a8 8 0 0 1 8 8v20a8 8 0 0 1-8 8H38l-12 10v-10H14a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8z"/><path d="M56 50h42a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-6v10l-12-10H56a8 8 0 0 1-8-8" /><path d="M20 38h40M20 46h26" stroke="var(--p-accent)"/>`,
+ comb:`<path d="M22 40h76v14H22z"/><path d="M28 54v26M36 54v26M44 54v26M52 54v26M60 54v26M68 54v26M76 54v26M84 54v26M92 54v26"/>`,
+ spray:`<path d="M44 40h24v52H44z"/><path d="M48 40V28h16v12M64 30h10"/><path d="M82 24l14-6M82 32h16M82 40l14 6" stroke="var(--p-accent)"/>`,
+ sparkle:`<path d="M60 16l7 22 22 7-22 7-7 22-7-22-22-7 22-7z"/><path d="M92 68l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM28 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke="#D9A43A"/>`,
+ clock:`<circle cx="60" cy="52" r="32"/><path d="M60 32v20l14 10"/>`};
+function illStepIcon(t,i){ t=String(t||''); const k=/タオル|水分/.test(t)?'towel':/乾か|ドライ|ブロー/.test(t)?'dryer':/手のひら|手に|なじま|つけ|塗/.test(t)?'hand':/シャンプー|洗/.test(t)?'wash':/カウンセリング|相談|話/.test(t)?'talk':/とか|ブラシ|コーム/.test(t)?'comb':/スプレー|吹き|ミスト/.test(t)?'spray':/分|時間/.test(t)?'clock':/仕上|完成|ツヤ/.test(t)?'sparkle':['hand','dryer','sparkle'][i%3];
+  return `<svg viewBox="0 0 120 100" class="ink">${ILL_STEP[k]}</svg>`; }
+function illPOP(v, vt, t, vs, k, P, withPrice, pc){
+  const has=x=>String(x||'').trim()!=='', sp=x=>String(x||'').split(/[・、,，\/／]/).map(y=>y.replace(/[…。.]+$/,'').trim()).filter(Boolean).slice(0,3);
+  const cl=vt.appeal.replace(/【|】/g,'').length, cs=P?(cl>24?7.2:cl>16?8.4:9.6):(cl>24?6.6:cl>16?7.6:9);
+  const BR='<span class="brush" aria-hidden="true"></span>';
+  const head=`<div class="ihd">${ed(k+'catch', emph(vt.appeal).replace(/<em>([\s\S]*?)<\/em>/g,(m,x)=>`<em>${BR}<span class="bw">${x}</span></em>`), 'h2', 'catch icatch')}${has(v.sub)?ed(k+'isub', esc(v.sub.trim()), 'p', 'isub'):''}</div>`;
+  const ben=lines(v.benefits).slice(0,3).map(l=>{ const a=l.split(/[|｜]/).map(x=>x.trim()); return [a[0],a[1]||'']; });
+  const cards=ben.length?`<div class="icards n${ben.length}">${ben.map((b,i)=>`<div class="icard"><div class="ici">${needIcon(b[0],i,b[1])}</div><div>${ed(k+'ich'+i, esc(b[0]), 'b', '')}${b[1]?ed(k+'icd'+i, esc(b[1]), 'p', ''):''}</div></div>`).join('')}</div>`:'';
+  let mid='';
+  if(vt.type==='ilba'){
+    const wr=sp(v.ilWorry).length?sp(v.ilWorry):sp(v.worry).length>=2?sp(v.worry):['パサパサ','うねり','ごわつき'];
+    const gd=sp(v.ilGood).length?sp(v.ilGood):['しっとり','まとまる','やわらか'];
+    const pos=['b1','b2','b3'];
+    const bub=(arr,cls,p)=>arr.map((w,i)=>ed(k+p+i, esc(w), 'span', 'ibub '+pos[i]+' '+cls)).join('');
+    const img=state.imgs.imgMain&&v.photo!=='使わない'?`<img src="${state.imgs.imgMain}" alt="">`:`<span>商品・メニューの<br>写真</span>`;
+    mid=`<div class="istory"><div class="iside">${ed(k+'ilb', esc(String(v.ilBefore||'').trim()||'いつものケアだと…'), 'div', 'ilbl')}<div class="ifig"><svg viewBox="0 0 120 120" class="ink">${ILL_FIG.before}</svg>${bub(wr,'','iw')}</div></div>
+      <div class="imid"><div class="iprod">${img}</div>${ed(k+'ilm', esc(String(v.ilMid||'').trim()||'毎日のケアに、ひと手間'), 'div', 'imt')}<svg viewBox="0 0 120 40" class="iarr"><path d="M5 20h100M92 8l14 12-14 12"/></svg></div>
+      <div class="iside">${ed(k+'ila', esc(String(v.ilAfter||'').trim()||'続けると…'), 'div', 'ilbl after')}<div class="ifig"><svg viewBox="0 0 120 120" class="ink">${ILL_FIG.after}</svg>${bub(gd,'good','ig')}</div></div></div>`;
+    return wrap(v, vt, t, vs, cs, `<div class="body ill iba ${P?'ip':'iw'}">${head}${mid}${cards}<div class="bot one">${pc}</div></div>`, '', '');
+  }
+  const st=lines(v.ilSteps).slice(0,3); const steps=st.length?st:(v.purpose==='メニュー紹介'||v.purpose==='その他'?['カウンセリングで、髪の悩みをお聞きします','髪の状態に合わせて施術します','仕上げに、おうちでのケアもお伝えします']:['シャンプーのあと、タオルで水分をとります','手のひらに取り、毛先を中心になじませます','いつもどおり乾かすだけ']);
+  mid=`<div class="isteps n${steps.length}">${steps.map((x,i)=>`${i?'<div class="iarw">▶</div>':''}<div class="istep"><div class="isn">STEP ${i+1}</div>${illStepIcon(x,i)}${ed(k+'ist'+i, esc(x), 'p', '')}</div>`).join('')}</div>`;
+  return wrap(v, vt, t, vs, cs, `<div class="body ill istp ${P?'ip':'iw'}">${head}${mid}<div class="bot one">${pc}</div></div>`, '', '');
 }
 // 解決策型（表裏POPの裏面）：問いかけ（筆の線）→名前→説明→特徴3つ→こんな方に／写真＋吹き出し→締め→金額・サロンロゴ
 function solPOP(v, vt, t, vs, k, P, withPrice){
@@ -4272,7 +4413,7 @@ async function takeUrl(name, url){
 /* ---------- 起動 ---------- */
 function init(){
   buildForm();
-  { const ld=load(); state.v={...defaults(), ...(ld||{})}; if(ld && !ld._unset) state.v._unset=[]; if(ld && !ld._c1){ state.v.count='1'; state.v.look='おまかせ'; } state.v._c1=1; try{ const lb=JSON.parse(localStorage.getItem('popmaker.vb')||'null'); if(lb && state.v.backSide==='作る'){ state.vB={...defaults(),...lb,_isBack:true}; } }catch(e){} }
+  { const ld=load(); state.v={...defaults(), ...(ld||{})}; if(ld && !ld._unset) state.v._unset=[]; if(ld && !ld._c1){ state.v.count='1'; state.v.look='おまかせ'; } state.v._c1=1; if(ld && !ld._m2 && state.v.maker==='入れる' && !String(state.v.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.v.maker='入れない'; state.v._m2=1; try{ const lb=JSON.parse(localStorage.getItem('popmaker.vb')||'null'); if(lb && state.v.backSide==='作る'){ state.vB={...defaults(),...lb,_isBack:true}; if(!lb._m2 && state.vB.maker==='入れる' && !String(state.vB.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.vB.maker='入れない'; state.vB._m2=1; } }catch(e){} }
   Object.assign(state.imgs, loadLogos());
   allFields().forEach(f=>{ if(f.type==='radio'){ const o=typeof f.options==='function'?f.options():f.options; if(!o.includes(state.v[f.id])) state.v[f.id]=f.def; } });
   const OLD={nick:['艶髪チャージ','朝ワンプッシュ艶オイル','ご褒美リセットスパ','髪の健康診断','ほめ髪トリートメント','ほめ髪オイル','とろける頭スパ','髪のトリセツ'], want:['朝、手ぐしでまとまる髪','サロン帰りの手ざわりが続く髪','頭も気持ちも軽くなる帰り道','自分の髪の扱い方がわかる毎日','さわりたくなる髪','頭も心も軽くなる','自分の髪に、もう迷わない毎日'], num:['プラス20分','1日ワンプッシュ','+10分','+20分','5秒']};
@@ -4303,12 +4444,15 @@ function init(){
     const pm=e.target.closest('[data-pm]'); if(pm){ state.v.mood=pm.dataset.pm; unset('mood',false); writeForm(); save(); render(); return; }
     const ug=e.target.closest('[data-urlgo]'); if(ug){ const inp=form.querySelector(`[data-urlfor="${ug.dataset.urlgo}"]`); takeUrl(ug.dataset.urlgo, inp.value); inp.value=''; return; }
     const nk=e.target.closest('[data-nk]'); if(nk){ const k=nk.dataset.nk; state.v[k] = state.v[k]===nk.dataset.val ? '' : nk.dataset.val; renderNameBuilder(); maybeGen(); save(); render(); return; }
+    const nt=e.target.closest('[data-ntheme]'); if(nt){ applyNeedTheme(+nt.dataset.ntheme); return; }
     const sg=e.target.closest('[data-fill]'); if(sg){ const el=$('#f_'+sg.dataset.fill); el.value=sg.dataset.val; if(sg.dataset.fill==='appeal') Object.keys(state.edits).forEach(k=>{ if(/catch$/.test(k)) delete state.edits[k]; }); readForm(); maybeGen(); save(); render(); return; }
     if(e.target.id==='btnGen'){ readForm(); maybeGen(true); state.edits={}; save(); render(); } });
+  window.setMTab=t=>{ document.body.classList.toggle('m-pop',t==='pop'); document.querySelectorAll('#mtabs [data-mt]').forEach(b=>b.classList.toggle('on',b.dataset.mt===t)); window.scrollTo({top:document.querySelector('.layout').offsetTop-8}); if(t==='pop'&&typeof fitStage==='function') setTimeout(fitStage,30); };
+  document.querySelectorAll('#mtabs [data-mt]').forEach(b=>b.onclick=()=>setMTab(b.dataset.mt));
   $('#btnMake').onclick=()=>{
     readForm(); const miss=QUESTIONS.filter(q=>q.required && !(q.showIf&&!q.showIf(state.v)) && !String(state.v[q.id]||'').trim());
-    if(miss.length){ showMsg('まだ答えていない必須の質問があります：'+miss.map(q=>'Q'+q.no).join('、')); const qe=document.querySelector(`.q[data-q="${miss[0].id}"]`); if(qe){ const d=qe.closest('details'); if(d) d.open=true; qe.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
-    state.sel=0; state.pulse=true; render(); const n=variantsAll().length;
+    if(miss.length){ showMsg('まだ答えていない必須の質問があります：'+miss.map(q=>'Q'+q.no).join('、')); const qe=document.querySelector(`.q[data-q="${miss[0].id}"]`); if(qe){ let d=qe.closest('details'); while(d){ d.open=true; d=d.parentElement&&d.parentElement.closest('details'); } qe.scrollIntoView({behavior:'smooth',block:'center'}); } return; }
+    state.sel=0; state.pulse=true; if(matchMedia('(max-width:900px)').matches) setMTab('pop'); render(); const n=variantsAll().length;
     (n>1?$('#variants'):$('.stagewrap')).scrollIntoView({behavior:'smooth',block:'start'});
     const st=$('.stagewrap'); st.classList.remove('flash'); void st.offsetWidth; st.classList.add('flash');
     showMsg(n>1?`POPを${n}案作りました。上の小さな案を押すと切り替わります。文字はPOPを押すとその場で直せます。`:'POPを作りました。文字はPOPを押すとその場で直せます。型や雰囲気を変えたいときは、質問の答えを変えてください。');
