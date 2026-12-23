@@ -2538,6 +2538,8 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .call b{color:var(--p-ink);font-weight:700}
 .pop .catch{word-break:keep-all;overflow-wrap:normal;font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*var(--cs,10.5));line-height:1.36;letter-spacing:.06em;text-wrap:balance}
 .pop .catch em,.pop .em{font-style:normal;color:var(--p-accent)}
+/* ピンクの筆の線（売れる土台。どの型・どのテイストでも共通） */
+.pop .body:not(.need):not(.sol):not(.ill):not(.guide) .catch em,.pop .body.qrc .catch em{background:linear-gradient(90deg,rgba(255,95,162,.55) 0%,rgba(255,95,162,.5) 75%,rgba(255,95,162,.18) 94%,rgba(255,95,162,0) 100%) no-repeat 0 92%/100% .32em;padding:0 .08em}
 .pop .nick{align-self:flex-start;font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*5);color:var(--p-accent);letter-spacing:.1em;line-height:1.3;border-top:calc(var(--u)*.3) solid var(--p-accent);border-bottom:calc(var(--u)*.3) solid var(--p-accent);padding:calc(var(--u)*1.1) calc(var(--u)*1.5)}
 .pop .nick .nq{font-family:var(--p-latin);font-style:italic;opacity:.7;margin:0 .1em}
 .pop .subcopy{font-size:calc(var(--u)*3.4);color:var(--p-sub);line-height:1.85;letter-spacing:.06em}
@@ -2547,7 +2549,8 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .bn .n{flex:none;font-family:var(--p-latin);font-style:italic;font-size:calc(var(--u)*5.4);color:var(--p-accent);line-height:1;min-width:calc(var(--u)*8)}
 .pop .bn .t{font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*4.1);letter-spacing:.05em;line-height:1.4}
 .pop .icons{display:flex;gap:calc(var(--u)*3);justify-content:center;flex-wrap:wrap}
-.pop .icons div{width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--p-card);border:calc(var(--u)*.3) solid var(--p-accent2);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*3.1);line-height:1.35;padding:calc(var(--u)*2.5)}
+.pop .icons div{width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--p-card);border:calc(var(--u)*.3) solid var(--p-accent2);display:flex;align-items:center;justify-content:center;text-align:center;font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*3);line-height:1.4;padding:calc(var(--u)*2.6);word-break:keep-all;overflow-wrap:anywhere}
+.pop .icons div{width:calc(var(--u)*29);height:calc(var(--u)*29)}
 
 .pop .media{position:relative;flex:1;min-height:calc(var(--u)*30);display:flex;gap:calc(var(--u)*4);align-items:stretch}
 .pop .fr{position:relative;flex:1;display:flex;min-width:0}
@@ -2869,7 +2872,7 @@ input[type=file]{font-size:12px;max-width:100%}
       <p class="hero-eye">Salon POP Maker</p>
       <h1><span class="hero-en">POP MAKER</span><span class="hero-ja">お客様の心が動くPOPを、質問に答えるだけで。</span></h1>
       <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PNG・PDFで保存</li></ol>
-      <p class="hero-note">まずは3問だけ。残りは空欄でも、プロの構成で自動で組み上げます。</p>
+      <p class="hero-note">まずは4問だけ。残りは空欄でも、プロの構成で自動で組み上げます。</p>
     </div>
     <div class="hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
   </header>
@@ -2922,7 +2925,7 @@ const COPY_TYPE_NOTES = {
   '必要性型':'「毎日のことだから必要」と納得してもらう',
 };
 const QUESTIONS = [
-  {sec:'A', id:'backSide', label:'裏面も作りますか？（両面印刷）', type:'radio', options:['作らない','作る'], def:'作らない',
+  {sec:'A', id:'backSide', label:'裏面も作りますか？（両面印刷）', type:'radio', required:true, options:['作らない','作る'],
    help:'「作る」にすると、フォームの上に「表面／裏面」のタブが出ます。裏面タブで、表面と同じ質問に答えて、裏面だけ別の内容（例：表は商品紹介、裏はQR案内）で作れます。両面印刷用です。', showIf:v=>!v._isBack},
   {sec:'A', id:'size', label:'サイズは？', type:'radio',
    options:['A4横','A4縦','A5横','A5縦','卓上（B5横）','卓上（B5縦）'], def:'A4横'},
@@ -2936,7 +2939,7 @@ const QUESTIONS = [
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
-   help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介＝読み順型（タイトル→打ち出し→おすすめの方→特徴→金額）／商品紹介＝商品メイン型／キャンペーン＝写真メイン型／お悩み診断＝チェック診断型／必要性を伝える＝表面で「なぜ必要か」を伝え、裏面でメニュー・商品を紹介する表裏セット（裏面は自動で作ります）。',
+   help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介＝読み順型（タイトル→打ち出し→おすすめの方→特徴→金額）／商品紹介＝商品メイン型／キャンペーン＝写真メイン型／お悩み診断＝チェック診断型／必要性を伝える＝「なぜ必要か」を伝えるPOP（1枚だけでも、裏面にメニュー・商品を入れた表裏セットでも作れます）。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
   {sec:'A', id:'user', label:'お店として使いますか？個人で使いますか？', type:'radio', showIf:v=>false,
@@ -3014,7 +3017,7 @@ const QUESTIONS = [
   {sec:'D', id:'needReasons', label:'理由（3つまで・1行ずつ「見出し｜説明」）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
    help:'アイコン付きで並びます。出典のある数字があるときは「見出し｜説明｜60%」のように3つ目に書くと、アイコンの丸に数字が大きく入ります（出典は説明の最後か注記に）。見出しは「〜だから」、説明は「〜すると、〜になります」とつながる文で2行くらいが読みやすいです。・専門用語は使わず、症状のくり返しではなく「しくみ」を書きます。・数字・たとえ話・意外性（「実は、〜も逆効果」）を1つずつ入れると記憶に残ります。'},
   {sec:'D', id:'needClose', label:'締めのひとこと', type:'text', showIf:v=>v.purpose==='必要性を伝える',
-   help:'下の帯の左に入ります。右には「答えは裏面へ」のボタンが入ります（ボタンの文字はPOP上で直せます）。例：夕方のニオイ、今日もがまんしますか？'},
+   help:'下の帯の左に入ります。右にはボタンが入ります（裏面を作るときは「答えは裏面へ」、作らないときは「くわしくは、スタッフへ」。文字はPOP上で直せます）。例：夕方のニオイ、今日もがまんしますか？'},
   {sec:'D', id:'needNote', label:'いちばん下の小さな注記（出典など）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
    help:'研究や数字を使ったときは、出典と、その数字が何についての結果か（範囲）を書きます。見出しが出典より広い言い方になるときは、特に必要です。「個人差があります」も入れておくと安心です。'},
   {sec:'D', id:'solLead', label:'商品・メニューの説明（名前の下・1〜2行）', type:'textarea', showIf:v=>isSol(v),
@@ -3096,7 +3099,7 @@ const SECTIONS = {A:'目的・場面', B:'ベース', C:'見た目', D:'POPに�
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>あとから自由に直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
 const BASIC_Q = ['purpose','name','appeal','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
-<div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書き、答え（メニュー・商品・価格）は裏面に入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
+<div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
 <div class="solintro" hidden><p class="help" style="margin:0 0 6px">表面が「必要性を伝える」なので、裏面は<b>解決策型</b>で作ります。読む順に並びます（横向き：左の列→右の列）。</p><ol class="gorder"><li>問いかけ（強みをひと言で。ピンクの筆の線）</li><li>商品名・メニュー名と説明</li><li>特徴3つ（番号・説明・主な成分）</li><li>こんな方におすすめ</li><li>右の列：写真と吹き出し → 締めのひとこと → 金額・サロンロゴ</li></ol></div>
 <div class="slotmap" aria-label="POPの場所と番号">
@@ -3337,7 +3340,7 @@ function buildForm(){
       (q.sub||[]).forEach(s=>{ html+=`<div class="sub-field" data-sub="${s.id}"><small>${esc(s.label)}</small>${fieldHTML(s)}</div>`; });
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
-  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはこの3つだけ<span class="hint">あとは空欄でもOK</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">3つ答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
+  html+=`<details class="sec start" open><summary><span class="letter">★</span>まずはこの4つだけ<span class="hint">あとは空欄でもOK</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
   BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return; if(id==='backSide') html+='<hr class="bsep">'; html+=qHTML(q); if(id==='purpose') html+=NEED_THEMEBOX; });
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>裏面・サイズ・雰囲気・色・写真・ロゴ・おすすめの人・価格など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
@@ -3491,6 +3494,7 @@ function variantList(v){
   if(SPECIAL.includes(v.purpose)) return [{type:v.purpose==='QR案内'?'qrc':'guide', appeal:(lines(v.appeal)[0]||v.name||'ご案内'), copyType:'', idx:0}];
   if(v.base==='ある' && v.baseType){ order=[v.baseType,...order.filter(t=>t!==v.baseType)]; }
   const lk=v.purpose!=='メニュー表' && !(v.base==='ある'&&v.baseType) && purposeLayout(v); if(lk){ order=[lk,...order.filter(t=>t!==lk)]; }
+  if(v.photo!=='使わない' && !state.imgs.imgMain && !state.imgs.imgBefore && !(v.base==='ある'&&v.baseType)){ const heavy=['photo','ba','product']; order=[...order.filter(t=>!heavy.includes(t)),...order.filter(t=>heavy.includes(t))]; }
   if(v.photo==='使わない'){ order=order.filter(t=>t!=='ba'&&t!=='photo'); ['check','compare','product'].forEach(t=>{if(!order.includes(t))order.push(t)}); }
   const appeals=lines(v.appeal); if(!appeals.length) appeals.push(v.name||'POP');
   const ct = v.appeal===v._gen && Array.isArray(v.appealTypes) ? v.appealTypes : [];
@@ -3562,7 +3566,13 @@ function baseMoodObj(v){ const p=v.basePal; if(!(v.base==='ある'&&state.imgs.b
   return {...base, inv:undefined, isDark:dark, bg:`linear-gradient(135deg,${bg},${c2})`, ink:dark?'#F6F1EA':'#2A2520', sub:dark?'rgba(255,255,255,.75)':'#5A5148', accent:acc, accent2:p.colors[2]||base.accent2, card:dark?'rgba(255,255,255,.08)':'rgba(255,255,255,.72)', on:lum(acc)>.62?'#222':'#fff'}; }
 function isBaseMood(v){ return v.mood==='ベースに合わせる'||v.mood==='おまかせ'; }
 function moodOf(v,i){ return isBaseMood(v) ? (baseMoodObj(v)?'ベースに合わせる':'上品') : v.mood; }
+// 見本の文（プリセット）が、自分で書いた名前・打ち出しと食い違わないように：名前か打ち出しを変えたら、見本専用の文は使わない
+const SAMPLE_ONLY=['nick','worry','want','qrEye','qrTicket','qrBonus','guideInfo','guideInfoHd'];
+function cleanSample(v){ const p=preset(v); const nm=String(v.name||'').trim(), ap=String(v.appeal||'').trim();
+  const changed=(nm&&p.name&&nm!==p.name)||(ap&&p.appeal&&ap!==p.appeal); if(!changed) return v;
+  const o={...v}; SAMPLE_ONLY.forEach(f=>{ if(p[f]!==undefined && String(o[f]||'')===String(p[f]||'')) o[f]=''; }); return o; }
 function popHTML(v, vt, withPrice){
+  v=cleanSample(v);
   const si=vt.sidx!=null?vt.sidx:vt.idx;
   if(isBaseMood(v)){ const bm=baseMoodObj(v); if(bm){ state._bm=bm; v={...v, mood:'__base'}; } else v={...v, mood:'上品'}; }
   const vs=styleOf(v, si);
@@ -3759,9 +3769,9 @@ function applyPreset(from, to){
   PRESET_FIELDS.forEach(f=>{ const cur=String(state.v[f]??''); if(cur==='' || cur===String(pf[f]??'') || (f==='appeal' && cur===state.v._gen)) state.v[f]=pt[f]??''; });
   if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && state.v.size==='A4縦'){ state.v.size='A4横'; }
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
-  if(to===NEED && !state.v._isBack){ state.v.backSide='作る'; unset('backSide',false);
+  if(to===NEED && !state.v._isBack){
     if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
-    setTimeout(()=>showMsg('表面＝必要性、裏面＝解決策（メニュー・商品）で作ります。裏面は「裏面」タブで書き換えられます（色・書体・サイズは表とそろえます）。'),60); }
+    setTimeout(()=>showMsg('必要性を伝えるPOPです。裏面（答えになるメニュー・商品）も作るかは、下の「裏面も作りますか？」で選べます。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
 function parseMenu(txt){
@@ -3816,7 +3826,7 @@ function needPOP(v, vt, t, vs, k, P){
   const rs=lines(v.needReasons).slice(0,3).map(l=>{ const a=l.split(/[|｜]/).map(x=>x.trim()); return [a[0], a[1]||'', a[2]||'']; });
   const q=has(v.needQ)?ed(k+'nq', esc(v.needQ.trim()), 'div', 'nq-t'):'';
   const cards=rs.length?`<div class="nrs n${rs.length}">${rs.map((r,i)=>`<div class="nr"><div class="ni${r[2]?' num':''}">${r[2]?ed(k+'nnum'+i, esc(r[2]), 'span', ''):needIcon(r[0],i,r[1])}</div><div class="nt"><div class="nrh"><span class="nn">${i+1}</span>${ed(k+'nrh'+i, esc(r[0]), 'span', '')}</div>${r[1]?ed(k+'nrd'+i, esc(r[1]), 'p', 'nrd'):''}</div></div>`).join('')}</div>`:'';
-  const band=`<div class="nband">${has(v.needClose)?ed(k+'ncl', esc(v.needClose.trim()), 'div', 'ncl-t'):'<span></span>'}${ed(k+'nnext', 'どうすればいい？　答えは裏面へ →', 'div', 'nnext')}</div>`;
+  const band=`<div class="nband">${has(v.needClose)?ed(k+'ncl', esc(v.needClose.trim()), 'div', 'ncl-t'):'<span></span>'}${ed(k+'nnext', hasBack(curF()||v)?'どうすればいい？　答えは裏面へ →':'くわしくは、スタッフへお気軽に', 'div', 'nnext')}</div>`;
   const note=has(v.needNote)?ed(k+'nnote', esc(v.needNote.trim()), 'p', 'nnote'):'';
   const rec=recBlock(v,k+'n');
   const inner = P ? `${head}${chk}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
