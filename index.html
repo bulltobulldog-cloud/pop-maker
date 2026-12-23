@@ -4370,7 +4370,8 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const uses=lines(has(v.solUse)?v.solUse:(v.purpose==='商品紹介'?(X.use||''):stepUse)).slice(0,3).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
   const useEl=uses.length?`<div class="suse n${uses.length}">${uses.map((u,i)=>`<div class="su">${u[0]?ed(k+'sut'+i, esc(u[0]), 'span', 'sut'):''}${ed(k+'suh'+i, esc(u[1]||''), 'b', '')}${u[2]?ed(k+'sud'+i, esc(u[2]), 'p', ''):''}</div>`).join('')}</div>`:'';
   const tg=String(has(v.solTags)?v.solTags:(pr.good||cat.good||'')).split(/[・、,，\/／]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
-  const tagEl=tg.length&&!(uses.length>2&&!P)?`<div class="stags">${tg.map((x,i)=>ed(k+'stg'+i, esc(x), 'span', '')).join('')}</div>`:'';
+  const usePh0=v.photo!=='使わない' && !!state.imgs.imgMain; // 写真ありの横向きは左がいっぱいなので、使い方カードがあるときはタグを省きます
+  const tagEl=tg.length&&!((uses.length>2||(usePh0&&uses.length))&&!P)?`<div class="stags">${tg.map((x,i)=>ed(k+'stg'+i, esc(x), 'span', '')).join('')}</div>`:'';
   const left=`<div class="sl"><div class="shd">${kick}${name}${lead}</div>${useEl}${tagEl}${ptt}${plist}${target}</div>`;
   const vo=lines(v.solVoice).slice(0,2); const voice=vo.length?`<div class="svoice"><span class="svh">ご愛用者の声</span><div class="svq">${vo.map((q,i)=>ed(k+'svq'+i, '「'+esc(q.replace(/^[「『]|[」』]$/g,''))+'」', 'div', '')).join('')}</div></div>`:'';
   const right=`<div class="sr">${ph}${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`;
