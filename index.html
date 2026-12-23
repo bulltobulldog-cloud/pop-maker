@@ -2711,6 +2711,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .sfig{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center}
 .pop .body.story .sfig svg{height:100%;max-height:calc(var(--u)*40);width:auto;max-width:80%}
 .pop .body.story .sfig.af svg{stroke:var(--p-accent);max-height:calc(var(--u)*46)}
+.pop .body.story .sph.real img{border-radius:calc(var(--u)*1.6);filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
 .pop .body.story .sph.empty{border:1px dashed color-mix(in srgb,var(--p-ink) 30%,transparent);border-radius:calc(var(--u)*2);background:color-mix(in srgb,var(--p-ink) 4%,#fff);color:var(--p-sub);font-size:calc(var(--u)*2.8)}
 .pop .body.story .sgoal{margin-top:auto;background:color-mix(in srgb,var(--p-accent) 10%,#fff);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*3.2);font-size:calc(var(--u)*3.2);color:var(--p-ink)}
 .pop .body.story .sgoal b{color:var(--p-accent)}
@@ -3082,7 +3083,7 @@ const QUESTIONS = [
   {sec:'C', id:'photo', label:'写真は使いますか？', type:'radio',
    options:['使う','使わない'], def:'使う',
    sub:[{id:'imgMain', label:'メイン写真（モデル・商品・案内書は大きな写真）', type:'file', showIf:v=>v.photo==='使う'},
-        {id:'photoLook', label:'写真の見せ方', type:'select', options:()=>[['','おまかせ（商品＝切り抜き＋影／メニュー＝四角い写真）'],['cut','切り抜き＋影（白い背景の商品写真に）'],['box','四角い写真を大きく（モデル・施術写真に）'],['frame','線の枠つき']], showIf:v=>v.photo==='使う'&&isSol(v)},
+        {id:'photoLook', label:'写真の見せ方', type:'select', options:()=>[['','おまかせ（商品＝切り抜き＋影／メニュー＝四角い写真）'],['cut','切り抜き＋影（商品写真に。背景は自動で消します）'],['box','四角い写真を大きく（モデル・施術写真に）'],['frame','線の枠つき']], showIf:v=>v.photo==='使う'&&isSol(v)},
         {id:'imgBefore', label:'ビフォー写真', type:'file', showIf:v=>v.photo==='使う'&&!['案内書','QR案内'].includes(v.purpose)},
         {id:'imgAfter', label:'アフター写真', type:'file', showIf:v=>v.photo==='使う'&&!['案内書','QR案内'].includes(v.purpose)}]},
 
@@ -3807,7 +3808,7 @@ function makerLogo(v){
 }
 function photoBox(id, label, contain, tag){
   const src=state.imgs[id];
-  return `<div class="fr"><div class="ph ${contain?'contain':''}">${tag?`<span class="tag ${tag==='After'?'after':''}">${tag}</span>`:''}${src?`<img src="${src}" alt="">`:`<div class="ph-empty">${label}</div>`}</div></div>`;
+  return `<div class="fr"><div class="ph ${contain?'contain':''}">${tag?`<span class="tag ${tag==='After'?'after':''}">${tag}</span>`:''}${src?`<img src="${src}" alt=""${state.pos&&state.pos[id]&&!contain?` style="object-position:${state.pos[id]}"`:''}>`:`<div class="ph-empty">${label}</div>`}</div></div>`;
 }
 function priceBlock(v,k,withPrice){
   const pr = withPrice && v.priceVal ? `¥${esc(v.priceVal)}<small>${esc(v.tax||'税込')}</small>` : `¥<span class="blank"></span>`;
@@ -4194,7 +4195,7 @@ function storyPOP(v, vt, t, vs, k, P, withPrice, pc, price, cta){
   const si=vt.sidx!=null?vt.sidx:vt.idx; const fig=(w)=>`<div class="sfig"><svg viewBox="0 0 120 120" class="ink">${figOf(v,si,w)}</svg></div>`;
   if(chk.length) steps.push(`<div class="sst s-worry">${lab(++n,'こんなお悩み、ありませんか？')}<ul>${chk.map((c,i)=>ed(k+'sc'+i,esc(c),'li','')).join('')}</ul>${fig('before')}</div>`);
   if(cz.length) steps.push(`<div class="sst s-cause">${lab(++n,'その原因は…')}${ed(k+'szh',emph(cz[0]),'b','szh')}${cz[1]?ed(k+'szd',esc(cz[1]),'p','szd'):''}<div class="sico">${needIcon(cz[0].replace(/【|】/g,''),0,cz[1]||'')}</div></div>`);
-  const img=state.imgs.imgMain&&v.photo!=='使わない'?`<div class="sph"><img src="${state.imgs.imgMain}" alt=""></div>`:(v.purpose==='商品紹介'&&v.photo!=='使わない'?`<div class="sph empty"><span>商品写真</span></div>`:`<div class="sph">${fig('after').replace('sfig','sfig af')}</div>`);
+  const img=state.imgs.imgMain&&v.photo!=='使わない'?`<div class="sph${state.cutSt&&state.cutSt.imgMain==='done'?'':' real'}"><img src="${state.imgs.imgMain}" alt=""></div>`:(v.purpose==='商品紹介'&&v.photo!=='使わない'?`<div class="sph empty"><span>商品写真</span></div>`:`<div class="sph">${fig('after').replace('sfig','sfig af')}</div>`);
   const want=String(v.want||preset(v).want||'').trim();
   const goal=want&&!after&&!vt.appeal.replace(/【|】/g,'').includes(want)?`<div class="sgoal">${ed(k+'sgoal',`目指すのは、<b>${esc(want.replace(/[。]+$/,''))}</b>`,'div','')}</div>`:'';
   steps.push(`<div class="sst s-sol">${lab(++n, steps.length?'だから、これ。':'おすすめは、これ。')}<div class="ssolin">${img}<div class="ssolt">${has(v.name)?ed(k+'snm',esc(v.name),'div','snm'+(v.name.length>14?' l2':v.name.length>9?' l1':'')):''}${has(v.sub)?ed(k+'ssub',esc(v.sub),'p','ssub'):''}${ben.length?`<ol class="sben">${ben.map((b,i)=>`<li><span>${i+1}</span><div>${ed(k+'sb'+i,esc(b[0]),'b','')}${b[1]?ed(k+'sbd'+i,esc(b[1]),'p',''):''}</div></li>`).join('')}</ol>`:''}${after&&lines(v.checks).length?`<div class="sfor"><b>こんな方におすすめ</b><ul>${lines(v.checks).slice(0,3).map((c,i)=>ed(k+'sf'+i,esc(c),'li','')).join('')}</ul></div>`:''}${goal}</div></div></div>`);
@@ -4514,22 +4515,81 @@ async function cutProduct(src){
 function wantCut(){ return [state.v, curB()].filter(Boolean).some(v=>v.photo!=='使わない' && (v.photoLook==='cut' || (!v.photoLook && v.purpose==='商品紹介'))); }
 async function doCut(name){
   const src=state.raw[name]||state.imgs[name]; if(!src) return;
-  state.raw[name]=src; state.cutSt[name]='busy'; showThumbs();
+  state.raw[name]=src; state.cutSt[name]='busy'; if(state.pos) delete state.pos[name]; showThumbs();
   let out=null; try{ out=await cutProduct(src); }catch(e){ out=null; }
   if(state.raw[name]!==src) return;   // 途中で別の写真に入れ替わった
-  if(out){ state.imgs[name]=out; state.cutSt[name]='done'; } else { state.imgs[name]=src; state.cutSt[name]='fail'; }
+  if(out){ state.imgs[name]=out; state.cutImg=state.cutImg||{}; state.cutImg[name]=out; state.cutSt[name]='done'; } else { state.imgs[name]=src; state.cutSt[name]='fail'; }
   showThumbs(); render();
 }
-function undoCut(name){ if(state.raw[name]){ state.imgs[name]=state.raw[name]; } state.cutSt[name]='raw'; showThumbs(); render(); }
-function cutNote(id){
-  if(id!=='imgMain' || !state.imgs[id]) return '';
-  const s=state.cutSt[id], b=(k,t)=>`<button type="button" class="btn ghost" data-cut="${k}" style="padding:2px 8px;font-size:12px">${t}</button>`;
-  if(s==='busy') return `<span class="cutst">商品だけを切り抜いています…（はじめは10秒ほど）</span>`;
-  if(s==='done') return `<span class="cutst ok">✓ 商品だけを切り抜きました</span>${b('raw','元の写真に戻す')}`;
-  if(s==='fail') return `<span class="cutst">背景と商品を見分けられなかったので、元の写真のまま使います。白や無地の背景で撮った写真だときれいに切り抜けます。</span>`;
-  return b('cut','商品だけ切り抜く');
+// モデル写真：白抜きにはせず、人が主役になるように寄せる（背景は少し残し、ほんのりぼかして明るくする）
+async function frameModel(src){
+  const im=await imgOf(src), W0=im.naturalWidth, H0=im.naturalHeight, sc=Math.min(1,1600/Math.max(W0,H0));
+  const W=Math.max(1,Math.round(W0*sc)), H=Math.max(1,Math.round(H0*sc));
+  let m=null; try{ m=await mlMask(await loadCut(),im,W,H); }catch(e){ return null; }
+  let n=0,x0=W,y0=H,x1=-1,y1=-1;
+  for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++){ if(m[yy*W+xx]>50){ n++; if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; } }
+  const cov=n/(W*H); if(cov<.03 || x1<0) return null;
+  // 人のまわりに余白（左右18%・上14%）を残して切る。もともと人が大きく写っているなら切らない
+  const bw=x1-x0, bh=y1-y0;
+  let cx0=Math.max(0,Math.round(x0-bw*.18)), cx1=Math.min(W,Math.round(x1+bw*.18)), cy0=Math.max(0,Math.round(y0-bh*.14)), cy1=Math.min(H,Math.round(y1+bh*.06));
+  if((cx1-cx0)*(cy1-cy0) > W*H*.88){ cx0=0; cx1=W; cy0=0; cy1=H; }
+  const cw=cx1-cx0, ch=cy1-cy0;
+  const base=cnvOf(W,H), bx=base.getContext('2d'); bx.drawImage(im,0,0,W,H);
+  // 背景：少しぼかして明るく（人はそのまま）
+  const soft=cnvOf(W,H), sx=soft.getContext('2d'); sx.filter=`blur(${Math.max(2,Math.round(Math.max(W,H)/260))}px) brightness(1.08) saturate(.85)`; sx.drawImage(base,0,0); sx.filter='none';
+  const person=cnvOf(W,H), px=person.getContext('2d'); px.drawImage(base,0,0);
+  const pd=px.getImageData(0,0,W,H); for(let i=0;i<W*H;i++) pd.data[i*4+3]=Math.max(0,Math.min(255,m[i]*1.15)); px.putImageData(pd,0,0);
+  sx.drawImage(person,0,0);
+  const o=cnvOf(cw,ch); o.getContext('2d').drawImage(soft,cx0,cy0,cw,ch,0,0,cw,ch);
+  // 顔が切れないよう、POPの枠に合わせて切るときの基準を「人の上のほう」にする
+  const fy=Math.round(Math.min(100,Math.max(0,(y0-cy0)/ch*100))), fx=Math.round(Math.min(100,Math.max(0,((x0+x1)/2-cx0)/cw*100)));
+  return {src:o.toDataURL('image/jpeg',.92), pos:`${fx}% ${fy}%`};
 }
-function setImg(name, src){ state.imgs[name]=src; if(state.raw) delete state.raw[name]; if(state.cutSt) delete state.cutSt[name]; if(name==='imgMain' && wantCut()) setTimeout(()=>doCut(name),0); if(name==='baseImg') analyzeBase(src); showThumbs(); save(); render(); try{ syncVisibility(); }catch(e){} }
+async function doFrame(name){
+  const src=state.raw[name]||state.imgs[name]; if(!src) return;
+  state.raw[name]=src; state.cutSt[name]='busy'; showThumbs();
+  let out=null; try{ out=await frameModel(src); }catch(e){ out=null; }
+  if(state.raw[name]!==src) return;
+  if(out){ state.imgs[name]=out.src; state.pos=state.pos||{}; state.pos[name]=out.pos; state.cutSt[name]='frame'; } else { state.imgs[name]=src; state.cutSt[name]='raw'; }
+  showThumbs(); render();
+}
+// 切り抜いた商品を「白いスタジオで撮ったような写真」にする（床の影＋うっすら映り込み）
+async function studioize(cutSrc){
+  const im=await imgOf(cutSrc), iw=im.naturalWidth, ih=im.naturalHeight;
+  const H=1500, ph=Math.round(H*.74), pw=Math.round(iw*ph/ih), Wd=Math.max(Math.round(H*.72), Math.round(pw*1.4));
+  const c=cnvOf(Wd,H), x=c.getContext('2d'), floorY=Math.round(H*.86), left=Math.round((Wd-pw)/2), top=floorY-ph;
+  // 背景：奥の壁は明るい白、床はほんの少しグレー（境目はぼかす）
+  const g=x.createLinearGradient(0,0,0,H); g.addColorStop(0,'#FFFFFF'); g.addColorStop(.70,'#F6F5F3'); g.addColorStop(.86,'#ECEAE6'); g.addColorStop(1,'#E4E1DC');
+  x.fillStyle=g; x.fillRect(0,0,Wd,H);
+  const rg=x.createRadialGradient(Wd/2,H*.42,0,Wd/2,H*.42,Wd*.7); rg.addColorStop(0,'rgba(255,255,255,.9)'); rg.addColorStop(1,'rgba(255,255,255,0)'); x.fillStyle=rg; x.fillRect(0,0,Wd,H);
+  // 映り込み（上下反転、下へ行くほど消える）
+  const rf=cnvOf(pw,Math.round(ph*.35)), rx=rf.getContext('2d'); rx.translate(0,ph); rx.scale(1,-1); rx.drawImage(im,0,0,pw,ph); rx.setTransform(1,0,0,1,0,0);
+  rx.globalCompositeOperation='destination-in'; const fg=rx.createLinearGradient(0,0,0,rf.height); fg.addColorStop(0,'rgba(0,0,0,.22)'); fg.addColorStop(1,'rgba(0,0,0,0)'); rx.fillStyle=fg; rx.fillRect(0,0,pw,rf.height);
+  x.drawImage(rf,left,floorY);
+  // 接地の影（広くうすい影＋足元の濃い影）
+  x.save(); x.filter=`blur(${Math.round(H*.018)}px)`; x.fillStyle='rgba(40,32,24,.22)'; x.beginPath(); x.ellipse(Wd/2,floorY,pw*.62,H*.016,0,0,Math.PI*2); x.fill();
+  x.filter=`blur(${Math.round(H*.005)}px)`; x.fillStyle='rgba(30,24,18,.45)'; x.beginPath(); x.ellipse(Wd/2,floorY-1,pw*.47,H*.005,0,0,Math.PI*2); x.fill(); x.restore();
+  x.drawImage(im,left,top,pw,ph);
+  return c.toDataURL('image/jpeg',.92);
+}
+async function doStudio(name){
+  const cut=state.cutImg&&state.cutImg[name]; if(!cut) return;
+  state.cutSt[name]='busy'; showThumbs();
+  try{ state.imgs[name]=await studioize(cut); state.cutSt[name]='studio'; }catch(e){ state.imgs[name]=cut; state.cutSt[name]='done'; }
+  showThumbs(); render();
+}
+function undoCut(name){ if(state.raw[name]){ state.imgs[name]=state.raw[name]; } if(state.pos) delete state.pos[name]; state.cutSt[name]='raw'; showThumbs(); render(); }
+function cutNote(id){
+  if(!['imgMain','imgBefore','imgAfter'].includes(id) || !state.imgs[id]) return '';
+  const s=state.cutSt[id], b=(k,t,f)=>`<button type="button" class="btn ghost" data-cut="${k}" data-cutfor="${f||id}" style="padding:2px 8px;font-size:12px">${t}</button>`;
+  if(s==='busy') return `<span class="cutst">写真を整えています…（はじめは10秒ほど）</span>`;
+  if(s==='frame') return `<span class="cutst ok">✓ モデルが主役になるように寄せました（背景は少し残しています）</span>${b('raw','元の写真に戻す',id)}${id==='imgMain'?b('cut','商品だけ切り抜く',id):''}`;
+  if(s==='done') return `<span class="cutst ok">✓ 商品だけを切り抜きました</span>${b('studio','白いスタジオ風にする',id)}${b('raw','元の写真に戻す',id)}`;
+  if(s==='studio') return `<span class="cutst ok">✓ 白いスタジオで撮ったような写真にしました</span>${b('cutonly','切り抜きだけに戻す',id)}${b('raw','元の写真に戻す',id)}`;
+  if(s==='fail') return `<span class="cutst">背景と商品を見分けられなかったので、元の写真のまま使います。白や無地の背景で撮った写真だときれいに切り抜けます。</span>`;
+  return (id==='imgMain'?b('cut','商品だけ切り抜く',id):'')+b('frame','モデルに寄せる',id);
+}
+function setImg(name, src){ state.imgs[name]=src; if(state.raw) delete state.raw[name]; if(state.cutSt) delete state.cutSt[name]; if(state.pos) delete state.pos[name]; if(name==='imgMain' && wantCut()) setTimeout(()=>doCut(name),0); else if(['imgMain','imgBefore','imgAfter'].includes(name)) setTimeout(()=>doFrame(name),0); if(name==='baseImg') analyzeBase(src); showThumbs(); save(); render(); try{ syncVisibility(); }catch(e){} }
 // 見本POPの画像から色を読み取り、強調色と近い雰囲気に反映します
 function hexOf(r,g,b){ return '#'+[r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase(); }
 function rgbOf(h){ const m=String(h).match(/#([0-9a-f]{6})/i); if(!m) return null; const n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
@@ -4869,7 +4929,7 @@ function init(){
   const OLD={nick:['艶髪チャージ','朝ワンプッシュ艶オイル','ご褒美リセットスパ','髪の健康診断','ほめ髪トリートメント','ほめ髪オイル','とろける頭スパ','髪のトリセツ'], want:['朝、手ぐしでまとまる髪','サロン帰りの手ざわりが続く髪','頭も気持ちも軽くなる帰り道','自分の髪の扱い方がわかる毎日','さわりたくなる髪','頭も心も軽くなる','自分の髪に、もう迷わない毎日'], num:['プラス20分','1日ワンプッシュ','+10分','+20分','5秒']};
   Object.entries(OLD).forEach(([f,list])=>{ if(list.includes(state.v[f])) state.v[f]=preset(state.v)[f]; });
   state.pulse=true; writeForm(); maybeGen(); showThumbs();
-  $('#form').addEventListener('click',e=>{ const cb=e.target.closest('[data-cut]'); if(cb){ cb.dataset.cut==='raw'?undoCut('imgMain'):doCut('imgMain'); return; } const b=e.target.closest('[data-rm]'); if(!b) return; if(state.raw) delete state.raw[b.dataset.rm]; if(state.cutSt) delete state.cutSt[b.dataset.rm]; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
+  $('#form').addEventListener('click',e=>{ const cb=e.target.closest('[data-cut]'); if(cb){ const nm=cb.dataset.cutfor||'imgMain', k=cb.dataset.cut; k==='raw'?undoCut(nm):k==='frame'?doFrame(nm):k==='studio'?doStudio(nm):k==='cutonly'?(state.imgs[nm]=state.cutImg[nm],state.cutSt[nm]='done',showThumbs(),render()):doCut(nm); return; } const b=e.target.closest('[data-rm]'); if(!b) return; if(state.raw) delete state.raw[b.dataset.rm]; if(state.cutSt) delete state.cutSt[b.dataset.rm]; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
   const form=$('#form');
   form.addEventListener('input',e=>{ const tm=/^f_(\w+)_txt$/.exec(e.target.id||''); if(tm&&(tm[1]==='color'||tm[1]==='bgColor')){ const c=parseColor(e.target.value); if(c){ state.v[tm[1]]=c; state.v[onKey(tm[1])]=true; writeForm(); save(); render(); } } });
   form.addEventListener('keydown',e=>{ const u=e.target.closest&&e.target.closest('[data-urlfor]'); if(u && e.key==='Enter'){ e.preventDefault(); takeUrl(u.dataset.urlfor,u.value); u.value=''; } });
