@@ -2535,6 +2535,8 @@ input[type=file]{font-size:12px;max-width:100%}
 .sw1{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(0,0,0,.2)}
 .stagewrap.flash{animation:flash 1.2s ease}@keyframes flash{0%{box-shadow:0 0 0 0 rgba(160,71,90,.6)}100%{box-shadow:0 0 0 18px rgba(160,71,90,0)}}
 .variants[hidden],[hidden].colorpick{display:none!important}
+@media (min-width:901px){#sidetabs2{display:none!important}}
+@media (max-width:900px){.toast{bottom:92px!important}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100vw - 32px));background:#231C1F;color:#FBF7F3;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .help.opt{font-size:12.5px!important}
 .pop .callrow{display:flex;align-items:center;gap:calc(var(--u)*2.2);flex-wrap:wrap}
@@ -2713,7 +2715,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .sfig svg{height:100%;max-height:calc(var(--u)*40);width:auto;max-width:80%}
 .pop .body.story .sfig.af svg{stroke:var(--p-accent);max-height:calc(var(--u)*46)}
 .pop .ph img.studio{filter:none!important;padding:0!important}
-.pop .body.story .sph.studio img{filter:none;max-height:calc(var(--u)*78)}
+.pop .body.story .sph.studio img{filter:none;max-height:calc(var(--u)*64)}
 .pop .body.story .sph.real img{border-radius:calc(var(--u)*1.6);filter:drop-shadow(0 4px 8px rgba(0,0,0,.12))}
 .pop .body.story .sph.empty{border:1px dashed color-mix(in srgb,var(--p-ink) 30%,transparent);border-radius:calc(var(--u)*2);background:color-mix(in srgb,var(--p-ink) 4%,#fff);color:var(--p-sub);font-size:calc(var(--u)*2.8)}
 .pop .body.story .sgoal{margin-top:auto;background:color-mix(in srgb,var(--p-accent) 10%,#fff);border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*1.2) calc(var(--u)*3.2);font-size:calc(var(--u)*3.2);color:var(--p-ink)}
@@ -3142,17 +3144,17 @@ const QUESTIONS = [
    help:'見出しの理由や根拠を、短く書きます。数字を使うときは、出典のある数字だけにしてください。'},
   {sec:'D', id:'needChecks', label:'お客様のお悩みチェック（1行に1つ。「■タイプ名」で区切ると、タイプ診断になります）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
    help:'「夕方」「自分の枕」など、時間・持ち物・場面が浮かぶ言葉にすると、自分ごとになります。・■で2つに分けると「〇〇が2個以上→〇〇タイプ」の判定が自動で入ります。・分けなければ、チェックだけ並びます。'},
-  {sec:'D', id:'needQ', label:'理由の見出し', type:'text', showIf:v=>v.purpose==='必要性を伝える',
-   help:'例：そうなる理由は、3つあります'},
+  {sec:'D', id:'needQ', label:'何についての必要性ですか？（理由の見出しになります）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
+   help:'テーマにないことも、ここに自由に書けます。例：ダメージ毛になる理由は、3つあります／頭皮がにおう理由は、3つあります'},
   {sec:'D', id:'needReasons', label:'理由（3つまで・1行ずつ「見出し｜説明」）', type:'textarea', showIf:v=>v.purpose==='必要性を伝える',
    help:'アイコン付きで並びます。出典のある数字があるときは「見出し｜説明｜60%」のように3つ目に書くと、アイコンの丸に数字が大きく入ります（出典は説明の最後か注記に）。見出しは「〜だから」、説明は「〜すると、〜になります」とつながる文で2行くらいが読みやすいです。・専門用語は使わず、症状のくり返しではなく「しくみ」を書きます。・数字・たとえ話・意外性（「実は、〜も逆効果」）を1つずつ入れると記憶に残ります。'},
   {sec:'D', id:'needClose', label:'締めのひとこと', type:'text', showIf:v=>v.purpose==='必要性を伝える',
    help:'下の帯の左に入ります。右にはボタンが入ります（裏面を作るときは「答えは裏面へ」、作らないときは「くわしくは、スタッフへ」。文字はPOP上で直せます）。例：夕方のニオイ、今日もがまんしますか？'},
   {sec:'D', id:'needNote', label:'いちばん下の小さな注記（出典など）', type:'text', showIf:v=>v.purpose==='必要性を伝える',
    help:'研究や数字を使ったときは、出典と、その数字が何についての結果か（範囲）を書きます。見出しが出典より広い言い方になるときは、特に必要です。「個人差があります」も入れておくと安心です。'},
-  {sec:'D', id:'solLead', label:'商品・メニューの説明（名前の下・1〜2行）', type:'textarea', showIf:v=>isSol(v),
+  {sec:'D', id:'solLead', label:'商品・メニューの説明（名前の下・1〜2行）', type:'textarea', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'使い方や手軽さを短く書きます。例：シュッとひと吹きで、上質な頭皮ケア。／タオルドライ後、なじませて乾かすだけ。'},
-  {sec:'D', id:'solPtTitle', label:'特徴の見出し', type:'text', showIf:v=>isSol(v),
+  {sec:'D', id:'solPtTitle', label:'特徴の見出し', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'特徴3つの上に入ります。例：3つの役割で、ニオイケア。／3つの悩みに、これ1本。'},
   {sec:'D', id:'guideDate', label:'日時・場所', type:'text', showIf:v=>v.purpose==='案内書',
    help:'タイトルの下に大きく入ります。例：○月○日（○） ○時〜○時　サロン内'},
@@ -3180,13 +3182,13 @@ const QUESTIONS = [
    options:['空欄にする','入れる'], def:'空欄にする',
    sub:[{id:'priceVal', label:'価格（例：5,000〜）', type:'text', showIf:v=>v.price==='入れる'},
         {id:'tax', label:'税の表示', type:'select', options:()=>[['税込','税込'],['税抜','税抜']], showIf:v=>v.price==='入れる'}]},
-  {sec:'D', id:'solClose', label:'写真の下の締めのひとこと', type:'text', showIf:v=>isSol(v),
+  {sec:'D', id:'solClose', label:'写真の下の締めのひとこと', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'言い切りの一文にします。例：いい香りは、頭皮ケアから。／毎日のひと手間で、うるおいに満ちた髪へ。'},
-  {sec:'D', id:'solUse', label:'使い方カード（任意・2つまで・「いつ｜見出し｜説明」を1行ずつ。例：毎日｜乾かす前に｜タオルドライ後、毛先を中心になじませる）', type:'textarea', showIf:v=>isSol(v)},
-  {sec:'D', id:'solTags', label:'特徴の小さなタグ（任意・3つまで・「・」区切り。例：重くならない・芯からやわらかく・やさしい香り）', type:'text', showIf:v=>isSol(v)},
-  {sec:'D', id:'solDays', label:'1つで何日くらい使えますか？（任意・数字。例：90）', type:'text', showIf:v=>isSol(v), help:'価格と日数が入っていると、金額の上に「1日あたり 約◯円」が入ります（価格を入れたときだけ）。'},
+  {sec:'D', id:'solUse', label:'使い方カード（任意・2つまで・「いつ｜見出し｜説明」を1行ずつ。例：毎日｜乾かす前に｜タオルドライ後、毛先を中心になじませる）', type:'textarea', showIf:v=>isSol(v)||SOL_P.includes(v.purpose)},
+  {sec:'D', id:'solTags', label:'特徴の小さなタグ（任意・3つまで・「・」区切り。例：重くならない・芯からやわらかく・やさしい香り）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose)},
+  {sec:'D', id:'solDays', label:'1つで何日くらい使えますか？（任意・数字。例：90）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose), help:'価格と日数が入っていると、金額の上に「1日あたり 約◯円」が入ります（価格を入れたときだけ）。'},
   {sec:'D', id:'solVoice', label:'お客様の声（任意・2つまで・1行ずつ。実際にいただいた声だけを入れてください）', type:'textarea', showIf:v=>isSol(v)||STORY_P.includes(v.purpose), help:'「周りの人も使っている」と伝わると、手に取ってもらいやすくなります。写真の下に「ご愛用者の声」として入ります。'},
-  {sec:'D', id:'solNote', label:'金額の下の小さな案内（任意）', type:'text', showIf:v=>isSol(v),
+  {sec:'D', id:'solNote', label:'金額の下の小さな案内（任意）', type:'text', showIf:v=>isSol(v)||SOL_P.includes(v.purpose),
    help:'例：香りのお試しは、スタッフにお声がけください。'},
   {sec:'D', id:'action', slot:'⑦', label:'ボタン（見た人にしてほしいこと）', type:'radio',
    options:['スタッフに声をかける','今日のメニューに追加','商品を買う','次回の予約','自分で入力'], def:'スタッフに声をかける',
@@ -3234,8 +3236,8 @@ const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で
 QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'ベースにするPOP', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
-const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>あとから自由に直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
-const BASIC_Q = ['size','purpose','name','checks','cause','appeal','benefits','badge','photo','backSide'];
+const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>テーマにないことは、下の質問に自分で書けます。入った文もすべて直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
+const BASIC_Q = ['size','purpose','name','checks','cause','appeal','needQ','needChecks','needReasons','needClose','benefits','badge','photo','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3267,17 +3269,18 @@ TYPES.bold={name:'色面ヒーロー型', note:'大きな色面に見出しを�
 TYPES.ilba={name:'イラスト型（ビフォー→アフター）', note:'悩みの絵→商品・メニュー→なりたい絵。見る人がひと目で分かる'};
 TYPES.ilstep={name:'イラスト型（使い方ステップ）', note:'使い方・流れを絵つきの3ステップで見せる'};
 TYPES.story={name:'ストーリー型', note:'お悩み→原因→解決（名前・特徴）→声・価格の順に、上から読むだけで話が分かる'};
-TYPES.sol={name:'解決策型（裏面）', note:'問いかけ（筆の線）→名前→説明→特徴3つ→こんな方に／写真・締め・金額・サロンロゴ'};
+TYPES.sol={name:'紹介型', note:'問いかけ（筆の線）→名前→説明→特徴3つ→こんな方に／写真・締め・金額・サロンロゴ'};
 // 表面が「必要性を伝える」のときの裏面（メニュー紹介・商品紹介）は、解決策型で作ります
+const SOL_P=['メニュー紹介','商品紹介'];
 function isSol(v){ return !!(v&&v._isBack) && (curF()||{}).purpose===NEED && !String(v.backForm||'').startsWith('ほかの型') && ['メニュー紹介','商品紹介'].includes(v.purpose); }
 hideForReplica(); hideOnBack(['size','format']);
-function purposeLayout(v){ return STORY_P.includes(v.purpose)?'story':'order'; }
+function purposeLayout(v){ return ['メニュー紹介','商品紹介'].includes(v.purpose)?'sol':STORY_P.includes(v.purpose)?'story':'order'; }
 function layoutKey(v){ return LAYOUT_KEYS.find(k=>TYPES[k].name===v.layout)||''; }
 function styleOf(v,i){ let f=VARIANT_STYLES.find(x=>x.name===v.look) || VARIANT_STYLES[i % VARIANT_STYLES.length]; if(v.base==='ある' && state.imgs.baseImg && v.baseMirror!=null && !!v.baseMirror!==!!f.mirror) f={...f,mirror:!!v.baseMirror}; return f; }
 // 目的ごとのおすすめ順
 const TYPE_ORDER = {
-  'メニュー紹介':['story','order','bold','ilba','ba','check','photo','compare','ilstep'],
-  '商品紹介':['story','product','bold','ilstep','ilba','photo','check','compare'],
+  'メニュー紹介':['sol','story','bold','order','ilba','ba','check','photo','compare','ilstep'],
+  '商品紹介':['sol','story','product','bold','ilstep','ilba','photo','check','compare'],
   'キャンペーン':['story','photo','bold','ilba','product','compare','ba'],
   'お悩み診断':['story','check','bold','ilba','compare','ba','photo'],
   '必要性を伝える':['need'],
@@ -3659,8 +3662,8 @@ function renderBadgeSugg(){
   b.innerHTML=list.length?'<div class="nbrow"><small>例（押すと入ります。「人気」「リピート」は本当のときだけ）：</small>'+list.map(x=>`<button type="button" class="sg" data-fill="badge" data-val="${esc(x)}">${esc(x)}</button>`).join('')+'</div>':'';
 }
 // 表裏POPの見出しの型（POSH・PLAY WORKで反応がよかった型）
-const NEED_HOOKS=[['問いかけ','髪と同じように、【頭皮】もケアしてる？'],['気づき','香りは、【頭皮】から。'],['なりたい姿','いい香りの人は、【頭皮】まで香る。'],['意外性','知ってましたか？ 髪は、【熱】でかたくなる。'],['数字（出典つき）','美髪で、【−5歳】']];
-const SOL_KICKS=[['問いかけ','【頭皮の香水】、知っていますか？'],['答え','その答えが、【洗い流さないトリートメント】。'],['言い切り','毎日のケアに、【ひと吹き】の習慣を。']];
+const NEED_HOOKS=[['数字（出典つき）','美髪で、【−5歳】'],['意外性','知ってましたか？ 髪は、【熱】でかたくなる。'],['問いかけ','髪の【うるおい】、足りていますか？'],['問いかけ','頭皮も、【ケア】していますか？'],['なりたい姿','その色、【長く】楽しみませんか？']];
+const SOL_KICKS=[['問いかけ','その【パサつき】、あきらめていませんか？'],['答え','その答えが、【洗い流さないトリートメント】。'],['言い切り','毎日のケアに、【ひと手間】の習慣を。']];
 function renderAppealSugg(){
   const b=document.querySelector('[data-sugg="appeal"]'); if(!b) return;
   const hk=isSol(state.v)?SOL_KICKS:(state.v.purpose===NEED&&!state.v._isBack)?NEED_HOOKS:null;
@@ -3742,9 +3745,9 @@ function renderSideTabs(){
   const mk=(id,before)=>{ let bar=$('#'+id); if(!bar){ bar=document.createElement('div'); bar.id=id; bar.className='sidetabs'; before(bar); bar.addEventListener('click',e=>{ const b=e.target.closest('button[data-side]'); if(b) switchSide(b.dataset.side); }); } return bar; };
   const b1=mk('sidetabs',bar=>{ const f=$('#form'); f.insertBefore(bar,f.firstChild); });
   const b2=mk('sidetabs2',bar=>{ const v=$('#variants'); v.parentElement.insertBefore(bar,v); });
-  const html=`<button type="button" data-side="F" aria-pressed="${state.side!=='B'}">表面</button><button type="button" data-side="B" aria-pressed="${state.side==='B'}">裏面</button><small>いま答えているのは<b>${state.side==='B'?'裏面':'表面'}</b>の質問です。${state.side==='B'?'目的・型・雰囲気などは、裏面だけに反映されます（サイズは表面と同じ）。':'裏面は「裏面」を押すと、表面と同じ手順で別に作れます。'}</small>`;
-  [b1,b2].forEach(b=>{ b.hidden=!on; if(on) b.innerHTML=html; });
-  if(on&&!state._hadBack){ showMsg('裏面を作ります。「裏面」のタブを押すと、裏面の質問に切り替わります。'); }
+  const html=`<button type="button" data-side="F" aria-pressed="${state.side!=='B'}">表面</button><button type="button" data-side="B" aria-pressed="${state.side==='B'}">裏面</button><small>${state.side==='B'?'いまは<b>裏面</b>を作っています。表面に戻るときは「表面」を押します。':'いまは<b>表面</b>を作っています。表面ができたら「裏面」を押して、裏面を作ります。'}</small>`;
+  [b1,b2].forEach(b=>{ b.hidden=!on; if(on&&b._h!==html){ b.innerHTML=html; b._h=html; } });
+  if(on&&state._hadBack===false){ showMsg('裏面を作ります。「裏面」のタブを押すと、裏面の質問に切り替わります。'); }
   state._hadBack=on;
 }
 function switchSide(to,selIdx){
@@ -4052,7 +4055,7 @@ function applyPreset(from, to){
   if(to==='案内書'||to==='QR案内'){ state.v.size='A4縦'; unset('size',false); } else if((from==='案内書'||from==='QR案内') && state.v.size==='A4縦'){ state.v.size='A4横'; }
   if(to==='QR案内'){ state.v.qr='入れる'; unset('qr',false); }
   if(to===NEED && !state.v._isBack){
-    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='髪の内側からうるおいを与えて、まとまりやすい髪へ。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
+    if(!state.vB) state.vB=newBack(state.v); state.vB.count='1'; if(!state.vB._logoSet){ state.vB.shopLogo='入れる'; state.vB._logoSet=1; } if(state.vB.purpose===NEED) state.vB.purpose='メニュー紹介'; if(!String(state.vB.appeal||'').trim()) state.vB.appeal='その答えが、【髪質改善】。'; if(!String(state.vB.solLead||'').trim()) state.vB.solLead='サロンの仕上がりを、おうちでも。'; if(!String(state.vB.solPtTitle||'').trim()) state.vB.solPtTitle='3つの悩みに、まとめてアプローチ。'; if(!String(state.vB.solClose||'').trim()) state.vB.solClose='毎日のひと手間で、まとまる髪へ。';
     setTimeout(()=>showMsg('必要性を伝えるPOPです。裏面（答えになるメニュー・商品）も作るかは、下の「裏面も作りますか？」で選べます。'),60); }
   state.v.nkScene=state.v.nkFeel=state.v.nkResult=''; state.edits={}; state.sel=0; writeForm();
 }
@@ -4345,7 +4348,7 @@ function render(){
   // 案のサムネイル
   const vbox=$('#variants'); const [w,h]=SIZES[v.size]||SIZES['A4横']; vbox.hidden=list.length<2;
   const mw=170, sc=mw/(w*3.7795);
-  vbox.innerHTML=list.map((vt,i)=>`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}の裏面`:`案${vt.pn||i+1}`}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}・${styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
+  vbox.innerHTML=list.map((vt,i)=>`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}・裏面`:(hasBack(curF())?`案${vt.pn||i+1}・表面`:`案${vt.pn||i+1}`)}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}・${styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
   vbox.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   vbox.querySelectorAll('.vcard').forEach(b=>{ const pick=()=>{ const i=+b.dataset.i, vt=list[i]; if(vt&&hasBack(curF())&&!!vt.back!==(state.side==='B')){ switchSide(vt.back?'B':'F',i); return; } if(state.sel!==i){ state.sel=i; render(); } }; b.addEventListener('pointerdown',pick); b.onclick=pick; });
   // 大きいプレビュー
