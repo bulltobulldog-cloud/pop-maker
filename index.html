@@ -3564,7 +3564,9 @@ function preset(v){ const b=PRESETS[v.purpose] || PRESETS['メニュー紹介'];
   return o; }
 function applyCat(){ const v=state.v, b=PRESETS[v.purpose]||{}, pc=preset(v), prev=v._catPrev||{}, nx={};
   CAT_FIELDS.forEach(f=>{ const cur=String(v[f]??''), q=allFields().find(x=>x.id===f); const nv=String(pc[f]??'');
-    if(cur===''||cur===String(b[f]??'')||cur===String(prev[f]??'')||(q&&q.def!==undefined&&cur===String(q.def))){ if(nv && cur!==nv){ v[f]=nv; const el=$('#f_'+f); if(el) el.value=nv; } }
+    // どこかのジャンルの見本の文のまま（＝自分で書いていない）なら、新しい名前のジャンルの文に入れ替えます。前に保存した答えが残っていても、古い商品の文が出ないように
+    const sample=[...CATS,CAT_GENERIC,...Object.values(PRESETS)].some(c=>c&&c[f]!=null&&String(c[f])===cur) || (f==='cause'&&Object.values(CAUSE).includes(cur));
+    if(cur===''||sample||cur===String(b[f]??'')||cur===String(prev[f]??'')||(q&&q.def!==undefined&&cur===String(q.def))){ if(nv && cur!==nv){ v[f]=nv; const el=$('#f_'+f); if(el) el.value=nv; } }
     nx[f]=nv; });
   if(catOf(v) && String(v.nick||'')===String(b.nick||'')) v.nick='';
   v._catPrev=nx; }
