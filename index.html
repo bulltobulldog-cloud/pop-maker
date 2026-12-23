@@ -3065,7 +3065,7 @@ const QUESTIONS = [
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>v.base!=='ある',
-   help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介＝読み順型（タイトル→打ち出し→おすすめの方→特徴→金額）／商品紹介＝商品メイン型／キャンペーン＝写真メイン型／お悩み診断＝チェック診断型／必要性を伝える＝「なぜ必要か」を伝えるPOP（1枚だけでも、裏面にメニュー・商品を入れた表裏セットでも作れます）。',
+   help:'選んだものでPOPの型（レイアウト）も決まります。メニュー紹介・商品紹介・キャンペーン・お悩み診断は、1案目が「お悩み→原因→解決」のストーリー型で、ほかの型の案も一緒に出ます／必要性を伝える＝「なぜ必要か」を伝えるPOP（1枚だけでも、裏面にメニュー・商品を入れた表裏セットでも作れます）／メニュー表・案内書・QR案内は、それ専用の形で作ります。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
   {sec:'A', id:'user', label:'お店として使いますか？個人で使いますか？', type:'radio', showIf:v=>false,
@@ -3083,6 +3083,7 @@ const QUESTIONS = [
   {sec:'C', id:'bgColor', label:'背景の色を指定しますか？', type:'color',
    help:'POPの背景の色です。おまかせなら、雰囲気の色で作ります。文字の色は、背景の明るさに合わせて読みやすく自動で変わります。'},
   {sec:'C', id:'photo', label:'写真は使いますか？', type:'radio',
+   help:'商品やモデルの写真を入れると、自動できれいに整えます（商品は背景を消して切り抜き、モデルは人に寄せて背景を少し残します）。写真がなくてもイラストや文字の型で作れます。',
    options:['使う','使わない'], def:'使う',
    sub:[{id:'imgMain', label:'メイン写真（モデル・商品・案内書は大きな写真）', type:'file', showIf:v=>v.photo==='使う'},
         {id:'photoLook', label:'写真の見せ方', type:'select', options:()=>[['','おまかせ（商品＝切り抜き＋影／メニュー＝四角い写真）'],['cut','切り抜き＋影（商品写真に。背景は自動で消します）'],['box','四角い写真を大きく（モデル・施術写真に）'],['frame','線の枠つき']], showIf:v=>v.photo==='使う'&&isSol(v)},
@@ -3233,7 +3234,7 @@ QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'目的・場面', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>あとから自由に直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
-const BASIC_Q = ['purpose','name','checks','cause','appeal','benefits','badge','backSide'];
+const BASIC_Q = ['purpose','name','checks','cause','appeal','benefits','badge','photo','backSide'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3465,6 +3466,13 @@ const CATS=[
   steps:'タオルで、髪の水分をとります\n手のひらにのばし、毛先を中心になじませます\nいつもどおり乾かすだけ',
   copy:{'悩み共感型':'毛先の【パサつき】、まだガマンしていますか？','なりたい姿型':'【サロン帰りの手ざわり】を、明日も。','ビフォーアフター型':'乾かす前にひとつ。【翌朝の手ざわり】を。','問いかけ型':'なぜ、【サロンで毎回これを使う】のか？','数字型':'乾かす前に【{num}】だけ。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手のひらで、【{feel}】とのびる。','正直型':'迷ったら、まず【手ざわり】で選んでください。','危機感型':'サロンで整えた髪を、【お家のケア】でも大切に。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
   calls:['<b>パサつきが気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'乾かすだけで【ツヤ】を仕込む'},
+ {key:'scalpitem', re:/(スキャルプ|スカルプ|頭皮|地肌)[^シ]*(ミスト|ローション|トニック|エッセンス|セラム|美容液|オイル|クリーム|スプレー)|(ミスト|ローション|トニック|エッセンス|セラム|美容液)[^シ]*(スキャルプ|スカルプ|頭皮|地肌)/, worry:'頭皮のにおい・乾燥・べたつき…', want:'髪をかき上げても気にならない頭皮', num:'ひと吹き', feel:'すっきり', good:'すっきり・うるおう・いい香り',
+  sub:'髪だけでなく、頭皮にも毎日のケアを。',
+  benefits:'頭皮に直接なじませるだけ\nうるおいを与えて、すこやかな頭皮へ\nサロンで使っているアイテムです',
+  checks:'夕方、頭皮のにおいが気になる\n頭皮の乾燥やべたつきが気になる\n髪をかき上げたときの印象が気になる\n髪のケアはしても、頭皮は後回し',
+  steps:'髪をかき分けて、頭皮を出します\n頭皮に直接なじませます\n指の腹で、やさしく広げるだけ',
+  copy:{'悩み共感型':'夕方の【頭皮のにおい】、気になりませんか？','なりたい姿型':'髪をかき上げても、【いい印象】。','ビフォーアフター型':'頭皮に、【なじませるだけ】。','問いかけ型':'頭皮のケア、【何か】していますか？','数字型':'1日【{num}】の頭皮ケア。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'頭皮が、【{feel}】。','正直型':'迷ったら、まず【サロンで香り】を試してください。','危機感型':'においは、【頭皮】からも。','タイミング型':'汗をかく季節の前に、【頭皮ケア】を。','必要性型':'顔と同じように、【頭皮】にも毎日のケアを。'},
+  calls:['<b>頭皮のにおいが気になる方へ</b>','<b>髪のケアの次は、頭皮へ</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'頭皮に【なじませるだけ】'},
  {key:'outbath', re:/ミルク|ミスト|バーム|クリーム|エッセンス|セラム|美容液|ヘアウォーター|洗い流さない/, worry:'パサつき・広がり・ごわつき…', want:'やわらかく、まとまる髪', num:'1プッシュ', feel:'しっとり', good:'しっとり・まとまる・やわらか',
   sub:'洗い流さないケアで、毎日の乾かす時間を、うるおいの時間に。',
   benefits:'乾かす前になじませるだけ\nうるおいを与えて、まとまりやすい髪へ\nサロンで使っているアイテムです',
@@ -3491,7 +3499,7 @@ const CAT_GENERIC={key:'generic', worry:'パサつき・広がり・まとまら
   benefits:'髪の状態に合わせてご提案します\nいつものメニューにプラスできます\nはじめての方もお気軽にどうぞ',
   checks:'髪がまとまりにくい\n今の髪に合うケアを知りたい\nいつもと少し変えてみたい',
   steps:'カウンセリングで、ご希望をお聞きします\n髪の状態に合わせて、ていねいに仕上げます\nおうちでのケアもお伝えします', copy:null, calls:null, mcap:null};
-function catOf(v){ const n=String(v&&v.name||'').trim(); if(!n) return null; const PROD=['shampoo','oil','outbath','style']; // 「頭皮用シャンプー」のように、商品の種類の言葉があればそちらを優先
+function catOf(v){ const n=String(v&&v.name||'').trim(); if(!n) return null; const PROD=['shampoo','scalpitem','oil','outbath','style']; // 「頭皮用シャンプー」のように、商品の種類の言葉があればそちらを優先
   const m=CATS.find(c=>PROD.includes(c.key)&&c.re.test(n))||CATS.find(c=>c.re.test(n)); if(m) return m;
   const b=PRESETS[v.purpose]; return (b && PRESET_CAT[v.purpose] && n!==b.name) ? CAT_GENERIC : null; }
 const PRESET_CAT={'メニュー紹介':'treat','商品紹介':'oil','キャンペーン':'spa'};
@@ -3505,6 +3513,7 @@ const CAUSE={
  cut:'【まとまらない】のは、重さの位置がずれるから｜髪が伸びると量と流れのバランスが変わり、広がりやすくなります',
  shampoo:'【きしみ】の元は、毎日の洗い方とシャンプー選び｜髪や頭皮に合わないシャンプーは、うるおいまで落としやすくなります',
  oil:'【パサつき】の元は、熱と乾燥でうるおいが逃げること｜ドライヤーやアイロンの熱で、髪の水分は失われやすくなります',
+ scalpitem:'においの元は、【頭皮】の皮脂や汗から｜朝きちんと洗っても、時間がたつと頭皮にはにおいがこもりやすくなります',
  outbath:'【傷み】の多くは、乾かすときの熱と摩擦から｜濡れた髪はやわらかく、熱やこすれの影響を受けやすい状態です',
  style:'【崩れやすい】のは、髪に合わないスタイリング剤から｜髪質に合わないと、重くなったり、すぐ崩れたりしやすくなります',
  treat:'広がり・パサつきの元は、【内側のうるおい不足】｜カラーや熱、紫外線で、髪の中の水分や栄養は少しずつ失われます',
@@ -4140,9 +4149,9 @@ const ILL_SETS={
   before:`<path d="M44 8c-3 26 2 52-4 82l-4 20h48l-4-20c-6-30-1-56-4-82z" fill="${IC.hair}" stroke="none"/><path d="M50 14c-2 20 2 44-2 70M60 12c0 24 2 48-1 74M70 14c-1 22 2 46-2 70" stroke="${IC.hair2}" stroke-width="2" fill="none"/>${IP.frizz('M40 30l-9-3M38 52l-10 1M38 74l-9 4M80 34l9-3M82 56l10 1M82 78l9 4M38 108l-6 8M48 110l-3 8M60 110v9M72 110l3 8M82 108l6 8')}`,
   after:`<path d="M44 8c-2 30 0 60-4 100h40c-4-40-2-70-4-100z" fill="${IC.hair}" stroke="none"/><path d="M52 14c-1 30 0 60-2 92M60 12v96M68 14c1 30 0 60 2 92" stroke="${IC.hair2}" stroke-width="2" fill="none"/><path d="M42 44q18 8 36 0" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/><path d="M41 70q19 7 38 0" stroke="#fff" stroke-width="3" fill="none" opacity=".4" stroke-linecap="round"/>${IP.spark}`},
 };
-const ILL_FIRST={straight:'strand',treat:'strand',shampoo:'strand',outbath:'bob',oil:'long',color:'bob',gray:'bob',perm:'bob',cut:'man',spa:'man',style:'man',generic:'long'};
+const ILL_FIRST={scalpitem:'long',straight:'strand',treat:'strand',shampoo:'strand',outbath:'bob',oil:'long',color:'bob',gray:'bob',perm:'bob',cut:'man',spa:'man',style:'man',generic:'long'};
 function illSetOf(v,si){ const pick={'ロングの女性':'long','ボブの女性':'bob','男性':'man','髪のアップ':'strand'}[v.illFig]; if(pick) return pick;
-  const c=catOf(v), first=ILL_FIRST[c?c.key:(PRESET_CAT[v.purpose]||'treat')]||'long', all=['long','bob','man','strand'];
+  const c=catOf(v), men=/メンズ|男性|men'?s|バーバー|フェード|ツーブロック/i.test(String(v.name||'')+String(v.appeal||'')), first=men?'man':(ILL_FIRST[c?c.key:(PRESET_CAT[v.purpose]||'treat')]||'long'), all=['long','bob','man','strand'];
   const ord=[first,...all.filter(x=>x!==first)]; return ord[(si||0)%ord.length]; }
 function figOf(v,si,w){ const k=illSetOf(v,si); return (ILL_SETS[k]&&ILL_SETS[k][w])||ILL_SETS.long[w]; }
 const ILL_STEP={
