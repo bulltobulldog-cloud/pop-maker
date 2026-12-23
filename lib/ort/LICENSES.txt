@@ -1,0 +1,6 @@
+このフォルダの部品（商品写真の切り抜きに使います）
+- ort.wasm.min.js / ort-wasm-simd-threaded.mjs / ort-wasm-simd-threaded.wasm
+  onnxruntime-web 1.20.1（Microsoft, MIT License） https://github.com/microsoft/onnxruntime
+- u2netp.onnx
+  U-2-Net の軽量版（Xuebin Qin ほか, Apache License 2.0） https://github.com/xuebinqin/U-2-Net
+  ONNX 形式は rembg（MIT License）の配布物 https://github.com/danielgatis/rembg

@@ -2450,6 +2450,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .thumbs{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
 .thumbs img{height:48px;border-radius:4px;border:1px solid var(--line)}
+.thumbs{align-items:center}
+.thumbs img.cutimg{background:repeating-conic-gradient(#e6e6e6 0 25%,#fff 0 50%) 0 0/10px 10px}
+.thumbs .cutst{font-size:12px;color:var(--sub,#666);flex-basis:100%}
+.thumbs .cutst.ok{color:#2E7D4F;font-weight:700;flex-basis:auto}
 .btn{font:inherit;font-weight:700;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);padding:9px 16px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--fg);border-color:var(--line)}
 .btn:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
@@ -2656,7 +2660,8 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.bold .br .grp{gap:calc(var(--u)*2.4)}
 .pop .body.bold .br .price{background:var(--p-card);padding:calc(var(--u)*2.4) calc(var(--u)*4);border-radius:calc(var(--u)*1)}
 .pop .body.bold.bw .bl{flex:0 0 calc(var(--w)*.44 - var(--u)*24)}
-.pop .body.bold.bp{flex-direction:column;gap:calc(var(--u)*10)}
+.pop .body.bold.bp{flex-direction:column;gap:calc(var(--u)*7)}
+.pop .body.bold.bp .br{gap:calc(var(--u)*3)}
 .pop .body.bold.bp .bl{flex:0 0 calc(var(--h)*.47 - var(--u)*28)}
 .pop .body.story{display:flex;flex-direction:column;gap:calc(var(--u)*3.2);flex:1;min-height:0;margin-top:calc(var(--u)*1)}
 .pop .body.story .shead{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.4)}
@@ -2682,7 +2687,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .szd{font-size:calc(var(--u)*3.3);line-height:1.65;color:var(--p-ink)}
 .pop .body.story .ssolin{flex:1;min-height:0;display:flex;gap:calc(var(--u)*3);align-items:stretch}
 .pop .body.story .sph{flex:0 0 38%;min-height:0;display:flex;align-items:center;justify-content:center}
-.pop .body.story .sph img{max-width:100%;max-height:calc(var(--u)*52);object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
+.pop .body.story .sph img{max-width:100%;max-height:calc(var(--u)*70);object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.15))}
 .pop .body.story .ssolt{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
 .pop .body.story .snm{font-size:calc(var(--u)*6);font-weight:800;line-height:1.25;color:var(--p-ink)}
 .pop .body.story .ssub{font-size:calc(var(--u)*2.9);line-height:1.6;color:var(--p-sub)}
@@ -3679,7 +3684,7 @@ function save(){ try{ const sv={...curF()}; delete sv.person; delete sv.personMs
   try{ localStorage.setItem('popmaker.logos', JSON.stringify(keptImgs())); }catch(e){} }
 function keptImgs(){ const o={}; allFields().forEach(f=>{ if(f.keep && state.imgs[f.id]) o[f.id]=state.imgs[f.id]; }); return o; }
 function loadLogos(){ try{ return JSON.parse(localStorage.getItem('popmaker.logos')||'{}')||{}; }catch(e){ return {}; } }
-function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt=""> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>`:''; }); }
+function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt="" class="${state.cutSt&&state.cutSt[f.id]==='done'?'cutimg':''}"> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>${cutNote(f.id)}`:''; }); }
 const BASE_TEXT_KEYS=['name','appeal','options','callTxt','benefits','nick','sub','baseText','_gen'];
 function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
 
@@ -4439,7 +4444,92 @@ function showMsg(t){ let el=$('#toast'); if(!el){ el=document.createElement('div
   el.textContent=t; el.hidden=false; clearTimeout(showMsg._t); showMsg._t=setTimeout(()=>{ el.hidden=true; }, Math.max(4000, t.length*120)); }
 
 /* ---------- 画像の読み込み ---------- */
-function setImg(name, src){ state.imgs[name]=src; if(name==='baseImg') analyzeBase(src); showThumbs(); save(); render(); try{ syncVisibility(); }catch(e){} }
+/* ---------- 商品だけを切り抜く（写真の背景を消して、商品の大きさに詰める） ----------
+   小さな学習済みモデル（U²-Net の軽量版 u2netp、約4.5MB）をブラウザの中だけで動かします。写真はどこにも送りません。
+   モデルが読めないとき（ネットなしで原本を開いた等）は、単色の背景だけを消す簡単な方法に切り替えます。 */
+const CUT_BASE=window.POP_LIB?String(window.POP_LIB)+'ort/':'https://bulltobulldog-cloud.github.io/pop-maker/lib/ort/';
+const CUT_ALT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/';
+state.raw=state.raw||{}; state.cutSt=state.cutSt||{};
+let cutP=null;
+function loadJs(src){ return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+function loadCut(){
+  if(cutP) return cutP;
+  cutP=(async()=>{
+    let base=CUT_BASE;
+    if(!window.ort){ try{ await loadJs(base+'ort.wasm.min.js'); }catch(e){ base=CUT_ALT; await loadJs(base+'ort.wasm.min.js'); } }
+    const ort=window.ort; ort.env.wasm.numThreads=1; ort.env.wasm.wasmPaths=new URL(base,location.href).href;
+    return ort.InferenceSession.create(new URL(CUT_BASE+'u2netp.onnx',location.href).href,{executionProviders:['wasm']});
+  })();
+  cutP.catch(()=>{ cutP=null; });
+  return cutP;
+}
+function imgOf(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=src; }); }
+function cnvOf(w,h){ const c=document.createElement('canvas'); c.width=w; c.height=h; return c; }
+// 学習済みモデルで「商品らしさ」の地図（0〜255）を作る
+async function mlMask(sess,im,W,H){
+  const S=320, c=cnvOf(S,S), x=c.getContext('2d'); x.drawImage(im,0,0,S,S);
+  const d=x.getImageData(0,0,S,S).data, f=new Float32Array(3*S*S), mu=[.485,.456,.406], sd=[.229,.224,.225];
+  for(let i=0;i<S*S;i++) for(let k=0;k<3;k++) f[k*S*S+i]=(d[i*4+k]/255-mu[k])/sd[k];
+  const r=await sess.run({[sess.inputNames[0]]:new window.ort.Tensor('float32',f,[1,3,S,S])});
+  const o=r[sess.outputNames[0]].data; let mn=1e9,mx=-1e9; for(const q of o){ if(q<mn) mn=q; if(q>mx) mx=q; }
+  const md=x.createImageData(S,S); for(let i=0;i<S*S;i++){ const g=Math.round((o[i]-mn)/((mx-mn)||1)*255); md.data[i*4]=md.data[i*4+1]=md.data[i*4+2]=g; md.data[i*4+3]=255; }
+  x.putImageData(md,0,0);
+  const c2=cnvOf(W,H), x2=c2.getContext('2d'); x2.imageSmoothingQuality='high'; x2.drawImage(c,0,0,W,H);
+  const b=x2.getImageData(0,0,W,H).data, m=new Uint8ClampedArray(W*H);
+  for(let i=0;i<W*H;i++) m[i]=(b[i*4]-45)*255/(210-45);   // ふちを少しくっきりさせる
+  return m;
+}
+// 予備：四辺の色がそろっている（単色の背景）ときだけ、外側から同じ色を消す
+function flatMask(px,W,H){
+  const at=i=>[px[i*4],px[i*4+1],px[i*4+2]], edge=[];
+  for(let xx=0;xx<W;xx+=2){ edge.push(xx, (H-1)*W+xx); } for(let yy=0;yy<H;yy+=2){ edge.push(yy*W, yy*W+W-1); }
+  const cs=edge.map(at), med=[0,1,2].map(k=>cs.map(c=>c[k]).sort((a,b)=>a-b)[cs.length>>1]);
+  const dist=i=>{ const a=at(i); return Math.hypot(a[0]-med[0],a[1]-med[1],a[2]-med[2]); };
+  if(edge.filter(i=>dist(i)<36).length < edge.length*.7) return null;   // 背景がばらばら＝この方法では無理
+  const m=new Uint8ClampedArray(W*H).fill(255), st=[];
+  for(let xx=0;xx<W;xx++){ st.push(xx,(H-1)*W+xx); } for(let yy=0;yy<H;yy++){ st.push(yy*W,yy*W+W-1); }
+  while(st.length){ const i=st.pop(); if(m[i]===0 || dist(i)>=36) continue; m[i]=0; const xx=i%W;
+    if(xx>0) st.push(i-1); if(xx<W-1) st.push(i+1); if(i>=W) st.push(i-W); if(i<W*(H-1)) st.push(i+W); }
+  return m;
+}
+// 写真から商品だけを取り出し、商品のまわりの余白を詰めた透明PNGを返す（無理なら null）
+async function cutProduct(src){
+  const im=await imgOf(src), W0=im.naturalWidth, H0=im.naturalHeight, sc=Math.min(1,1400/Math.max(W0,H0));
+  const W=Math.max(1,Math.round(W0*sc)), H=Math.max(1,Math.round(H0*sc));
+  const c=cnvOf(W,H), x=c.getContext('2d'); x.drawImage(im,0,0,W,H);
+  const id=x.getImageData(0,0,W,H), px=id.data;
+  let m=null; try{ m=await mlMask(await loadCut(),im,W,H); }catch(e){ m=null; }
+  if(!m) m=flatMask(px,W,H);
+  if(!m) return null;
+  let n=0,x0=W,y0=H,x1=-1,y1=-1;
+  for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++){ const a=m[yy*W+xx]; px[(yy*W+xx)*4+3]=Math.min(px[(yy*W+xx)*4+3],a); if(a>128){ n++; if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; } }
+  const cov=n/(W*H);
+  if(cov<.02 || cov>.96 || x1<0) return null;   // ほぼ何も残らない／ほぼ全部残る＝うまく見分けられていない
+  x.putImageData(id,0,0);
+  const pd=Math.round(Math.max(x1-x0,y1-y0)*.03); x0=Math.max(0,x0-pd); y0=Math.max(0,y0-pd); x1=Math.min(W-1,x1+pd); y1=Math.min(H-1,y1+pd);
+  const o=cnvOf(x1-x0+1,y1-y0+1); o.getContext('2d').drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);
+  return o.toDataURL('image/png');
+}
+// 商品として見せる設定（商品紹介、または「切り抜き＋影」）のときは自動で切り抜く
+function wantCut(){ return [state.v, curB()].filter(Boolean).some(v=>v.photo!=='使わない' && (v.photoLook==='cut' || (!v.photoLook && v.purpose==='商品紹介'))); }
+async function doCut(name){
+  const src=state.raw[name]||state.imgs[name]; if(!src) return;
+  state.raw[name]=src; state.cutSt[name]='busy'; showThumbs();
+  let out=null; try{ out=await cutProduct(src); }catch(e){ out=null; }
+  if(state.raw[name]!==src) return;   // 途中で別の写真に入れ替わった
+  if(out){ state.imgs[name]=out; state.cutSt[name]='done'; } else { state.imgs[name]=src; state.cutSt[name]='fail'; }
+  showThumbs(); render();
+}
+function undoCut(name){ if(state.raw[name]){ state.imgs[name]=state.raw[name]; } state.cutSt[name]='raw'; showThumbs(); render(); }
+function cutNote(id){
+  if(id!=='imgMain' || !state.imgs[id]) return '';
+  const s=state.cutSt[id], b=(k,t)=>`<button type="button" class="btn ghost" data-cut="${k}" style="padding:2px 8px;font-size:12px">${t}</button>`;
+  if(s==='busy') return `<span class="cutst">商品だけを切り抜いています…（はじめは10秒ほど）</span>`;
+  if(s==='done') return `<span class="cutst ok">✓ 商品だけを切り抜きました</span>${b('raw','元の写真に戻す')}`;
+  if(s==='fail') return `<span class="cutst">背景と商品を見分けられなかったので、元の写真のまま使います。白や無地の背景で撮った写真だときれいに切り抜けます。</span>`;
+  return b('cut','商品だけ切り抜く');
+}
+function setImg(name, src){ state.imgs[name]=src; if(state.raw) delete state.raw[name]; if(state.cutSt) delete state.cutSt[name]; if(name==='imgMain' && wantCut()) setTimeout(()=>doCut(name),0); if(name==='baseImg') analyzeBase(src); showThumbs(); save(); render(); try{ syncVisibility(); }catch(e){} }
 // 見本POPの画像から色を読み取り、強調色と近い雰囲気に反映します
 function hexOf(r,g,b){ return '#'+[r,g,b].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('').toUpperCase(); }
 function rgbOf(h){ const m=String(h).match(/#([0-9a-f]{6})/i); if(!m) return null; const n=parseInt(m[1],16); return [n>>16&255,n>>8&255,n&255]; }
@@ -4779,7 +4869,7 @@ function init(){
   const OLD={nick:['艶髪チャージ','朝ワンプッシュ艶オイル','ご褒美リセットスパ','髪の健康診断','ほめ髪トリートメント','ほめ髪オイル','とろける頭スパ','髪のトリセツ'], want:['朝、手ぐしでまとまる髪','サロン帰りの手ざわりが続く髪','頭も気持ちも軽くなる帰り道','自分の髪の扱い方がわかる毎日','さわりたくなる髪','頭も心も軽くなる','自分の髪に、もう迷わない毎日'], num:['プラス20分','1日ワンプッシュ','+10分','+20分','5秒']};
   Object.entries(OLD).forEach(([f,list])=>{ if(list.includes(state.v[f])) state.v[f]=preset(state.v)[f]; });
   state.pulse=true; writeForm(); maybeGen(); showThumbs();
-  $('#form').addEventListener('click',e=>{ const b=e.target.closest('[data-rm]'); if(!b) return; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
+  $('#form').addEventListener('click',e=>{ const cb=e.target.closest('[data-cut]'); if(cb){ cb.dataset.cut==='raw'?undoCut('imgMain'):doCut('imgMain'); return; } const b=e.target.closest('[data-rm]'); if(!b) return; if(state.raw) delete state.raw[b.dataset.rm]; if(state.cutSt) delete state.cutSt[b.dataset.rm]; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
   const form=$('#form');
   form.addEventListener('input',e=>{ const tm=/^f_(\w+)_txt$/.exec(e.target.id||''); if(tm&&(tm[1]==='color'||tm[1]==='bgColor')){ const c=parseColor(e.target.value); if(c){ state.v[tm[1]]=c; state.v[onKey(tm[1])]=true; writeForm(); save(); render(); } } });
   form.addEventListener('keydown',e=>{ const u=e.target.closest&&e.target.closest('[data-urlfor]'); if(u && e.key==='Enter'){ e.preventDefault(); takeUrl(u.dataset.urlfor,u.value); u.value=''; } });
