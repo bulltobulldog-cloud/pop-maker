@@ -4407,7 +4407,7 @@ function qaList(v){
   const chk=lines(v.checks).filter(Boolean), cz=String(v.cause||p.cause||'').split(/[|｜]/).map(x=>x.replace(/【|】/g,'').trim()).filter(Boolean);
   const ben=lines(v.benefits).map(l=>l.split(/[|｜]/)[0].trim().replace(/[。]+$/,'')).filter(Boolean);
   const out=[];
-  if(chk[0]) out.push([`${chk[0].replace(/[。…]+$/,'')}のは、なぜ？`, (cz[0]?cz[0].replace(/[。]+$/,'')+'。':'')+(ben[0]?(/(ます|です)$/.test(ben[0])?`${who}は、${ben[0]}。`:/[にへ]$/.test(ben[0])?`${who}で、${ben[0]}。`:`${who}は、${ben[0]}を目指します。`):'')]);
+  if(chk[0]) out.push([`${chk[0].replace(/[。…]+$/,'')}のは、なぜ？`, (cz[0]?cz[0].replace(/[。]+$/,'')+'。':'')+(ben[0]?(/[にへ]$/.test(ben[0])?`${who}で、${ben[0]}。`:/(ます|です)$/.test(ben[0])||(/([ぁ-ゖ]|OK)$/.test(ben[0])&&!/さ$/.test(ben[0]))?`${who}は、${ben[0]}。`:`${who}は、${ben[0]}を目指します。`):'')]);
   if(ben.length>1) out.push(['いつものケアと、何がちがうの？', ben.slice(1,3).map(b=>b+'。').join('')]);
   const fw=chk.slice(1,3);
   if(fw.length) out.push(['どんな人に向いていますか？', fw.map(c=>`「${c.replace(/[。…]+$/,'')}」`).join('')+'という方に、とくにおすすめです。']);
