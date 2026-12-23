@@ -2672,7 +2672,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.ill .isteps{flex:1;min-height:0;display:flex;gap:calc(var(--u)*2.4);align-items:stretch}
 .pop .body.ill .istep{flex:1;min-width:0;background:var(--p-card);border-radius:calc(var(--u)*2.6);display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*3);gap:calc(var(--u)*2);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .pop .body.ill .isn{align-self:flex-start;font-family:var(--p-latin);font-weight:700;font-size:calc(var(--u)*4.4);letter-spacing:.08em;color:var(--p-accent)}
-.pop .body.ill .istep svg{flex:1;min-height:0;width:80%;max-height:calc(var(--u)*44)}
+.pop .body.ill .istep svg{flex:1;min-height:0;width:80%;max-height:calc(var(--u)*62)}
 .pop .body.ill .istep p{font-size:calc(var(--u)*3.6);line-height:1.6;text-align:center;font-weight:600;color:var(--p-ink)}
 .pop .body.ill .iarw{align-self:center;font-size:calc(var(--u)*5);color:var(--p-accent2)}
 .pop .body.ill.ip .istory{gap:calc(var(--u)*1.4)}.pop .body.ill.ip .imid{flex:.55}.pop .body.ill.ip .iprod{width:calc(var(--u)*20);height:calc(var(--u)*20)}.pop .body.ill.ip .iarr{width:calc(var(--u)*14)}.pop .body.ill.ip .ibub{font-size:calc(var(--u)*2.8);padding:calc(var(--u)*1.2) calc(var(--u)*2.4)}.pop .body.ill.ip .ilbl{font-size:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*2.4)}.pop .body.ill.ip .ifig svg{max-width:70%}.pop .body.ill.ip .ibub.b1{top:4%}.pop .body.ill.ip .ibub.b2{top:auto;bottom:34%;right:0}.pop .body.ill.ip .ibub.b3{bottom:2%}
@@ -2817,6 +2817,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .qtitle{text-align:center;font-weight:900}
 .pop .qguide{font-size:calc(var(--u)*3.8);line-height:1.7;font-weight:700;letter-spacing:.04em}
 .pop .qmid{display:flex;justify-content:center}
+.pop .qcard.solo .qmid.q1 .qr .qi{width:calc(var(--u)*74);height:calc(var(--u)*74)}
+.pop .qw .qcard.solo .qmid.q1 .qr .qi{width:calc(var(--u)*62);height:calc(var(--u)*62)}
+.pop .qhint{font-size:calc(var(--u)*3.4);color:var(--p-sub);letter-spacing:.06em}
+.pop .qp .qcard.solo .qtitle{font-size:calc(var(--u)*11)}
 .pop .qmid .qrs{gap:calc(var(--u)*5)}
 .pop .qmid .qr .qi{background:#fff;border:calc(var(--u)*.5) solid var(--p-ink);width:calc(var(--u)*58);height:calc(var(--u)*58);padding:calc(var(--u)*3)}
 .pop .qmid.q2 .qr .qi{width:calc(var(--u)*44);height:calc(var(--u)*44)}
@@ -3268,7 +3272,101 @@ function applyNeedTheme(i){ const th=NEED_THEMES[i]; if(!th) return; readForm();
   showMsg(kept?`「${th[0]}」の下書きを入れました。自分で書いた${kept}か所はそのまま残しています。`:`「${th[0]}」の下書きを入れました。文は自由に直せます。`); }
 // LINE公式アカウント用の文：POPの表面と同じ中身を、そのまま送れる文にします
 const PRESET_FIELDS = ['needSub','needChecks','needQ','needReasons','needClose','needNote','qrEye','qrGuide','qrTicket','qrBonus','guideDate','guideBody','guideInfoHd','guideInfo','guideCta','guideFoot','appeal','name','worry','want','nick','num','sub','benefits','checks','options','action','menuItems'];
-function preset(v){ return PRESETS[v.purpose] || PRESETS['メニュー紹介']; }
+// メニュー名・商品名から、ジャンルに合った言葉を自動で入れます（名前を入れるだけで、打ち出し・特徴・おすすめの人が入る）
+// 断定・効能に見える言い方は避け、「目指します」「〜しやすく」で書いています
+const CATS=[
+ {key:'gray', re:/白髪|グレイ|グレー/, worry:'白髪・根元・色ムラ…', want:'白髪をなじませた、やわらかな色', num:'1か月', feel:'やわらか', good:'なじむ・明るい・やわらか',
+  sub:'白髪を「隠す」から「なじませる」へ。明るさも楽しめるカラーです。',
+  benefits:'白髪をなじませる、やわらかな色に\n明るさも楽しめる色えらび\n根元の伸びが目立ちにくいデザインに',
+  checks:'根元の白髪が気になってきた\n暗い色ばかりで、印象が重く見える\n染めてもすぐ根元が目立つ\n白髪を活かしたカラーにも興味がある',
+  steps:'カウンセリングで、なりたい色をお聞きします\n白髪の量や場所に合わせて色をつくります\n伸びてきたときのことまで考えて仕上げます',
+  copy:{'悩み共感型':'根元の【白髪】、気になっていませんか？','なりたい姿型':'白髪を、【なじませる】という選択。','ビフォーアフター型':'暗く隠すより、【明るくなじませる】。','問いかけ型':'その白髪、【隠す】しかないと思っていませんか？','数字型':'【{num}】たっても、根元が目立ちにくい色に。','ネーミング型':'白髪が気になる方へ。【「{name}」】','五感型':'光にとける、【やわらかな色】。','正直型':'白髪の量によって、【できる色はご相談】です。','危機感型':'暗い色ばかりだと、【印象が重く】見えることも。','タイミング型':'白髪が増えてきた【今こそ】、色えらびを見直して。','必要性型':'白髪は増えるもの。だから【つき合い方】を変えましょう。'},
+  calls:['<b>白髪が気になってきた方へ</b>','<b>暗い色に飽きてきた方へ</b>','<b>はじめての方にもおすすめです</b>','<b>根元が気になる方へ</b>'], mcap:'白髪を【なじませる】色に'},
+ {key:'color', re:/カラー|ハイライト|ブリーチ|マニキュア|インナー|イルミナ|アディクシー|ケアブリーチ/, worry:'色落ち・パサつき・くすみ…', want:'ツヤのある、きれいな色', num:'2週間', feel:'うるツヤ', good:'ツヤ・色もち・なめらか',
+  sub:'色と手ざわりを、どちらもあきらめないカラーです。',
+  benefits:'光にあたると、ツヤが出やすい色に\n似合う色をいっしょに見つけます\nカラーの日のケアもご相談ください',
+  checks:'カラーの色がすぐ抜けてしまう\n髪がパサついて、ツヤが出ない\nいつも同じ色になってしまう\n似合う色がわからない',
+  steps:'カウンセリングで、なりたい色をお聞きします\n髪の状態に合わせて、色を調合します\nおうちでの色もちケアもお伝えします',
+  copy:{'悩み共感型':'すぐ抜ける【色落ち】、あきらめていませんか？','なりたい姿型':'光にあたるたび、【ツヤめく色】へ。','ビフォーアフター型':'いつもの色を、【ひとさじ変える】だけ。','問いかけ型':'あなたに【似合う色】、知っていますか？','数字型':'【{num}】後も、きれいな色を楽しみたい方へ。','ネーミング型':'色えらびに迷ったら。【「{name}」】','五感型':'光にとける、【{feel}】の色。','正直型':'似合う色は、【いっしょに】見つけましょう。','危機感型':'色落ちとパサつき、【重なる前に】ケアを。','タイミング型':'季節が変わる【今】、色も変えてみませんか？','必要性型':'色は、【印象の半分】を決めるもの。'},
+  calls:['<b>色落ちが気になる方へ</b>','<b>似合う色を知りたい方へ</b>','<b>はじめての方にもおすすめです</b>','<b>いつもと違う色を試したい方へ</b>'], mcap:'光にあたるたび【ツヤめく】色に'},
+ {key:'straight', re:/縮毛|ストレート|矯正/, worry:'うねり・広がり・クセ…', want:'朝、手ぐしでまとまる髪', num:'10分', feel:'するん', good:'まっすぐ・まとまる・やわらか',
+  sub:'クセをおさえて、自然でやわらかなストレートを目指します。',
+  benefits:'朝のスタイリングがラクに\nピンとしすぎない、自然な仕上がりに\n湿気の日も広がりにくい髪へ',
+  checks:'雨の日に髪が広がる\n毎朝アイロンに時間がかかる\nクセで前髪が決まらない\n不自然なまっすぐ感が苦手',
+  steps:'カウンセリングで、クセの強さを見きわめます\n髪の状態に合わせて、ていねいに伸ばします\nおうちでの乾かし方もお伝えします',
+  copy:{'悩み共感型':'雨の日の【うねり】、もうあきらめませんか？','なりたい姿型':'朝、【手ぐしでまとまる】髪へ。','ビフォーアフター型':'アイロンの時間を、【朝の余白】に。','問いかけ型':'毎朝のアイロン、【何分】かけていますか？','数字型':'朝のスタイリングを【{num}】で整えたい方へ。','ネーミング型':'クセが気になる方へ。【「{name}」】','五感型':'指どおり、【{feel}】。','正直型':'クセの強さによって、【仕上がりはご相談】です。','危機感型':'湿気の季節、【広がる前に】整えませんか？','タイミング型':'梅雨の前に、【クセのない朝】を。','必要性型':'クセは毎日のこと。だから【毎朝がラク】になる選択を。'},
+  calls:['<b>クセ・うねりが気になる方へ</b>','<b>朝のアイロンを短くしたい方へ</b>','<b>自然なストレートが好きな方へ</b>','<b>はじめての方にもおすすめです</b>'], mcap:'朝、【手ぐしで】まとまる髪に'},
+ {key:'perm', re:/パーマ|ウェーブ|カール/, worry:'ぺたんこ・ボリューム不足・スタイリングが大変…', want:'ふんわり動きのある髪', num:'5分', feel:'ふんわり', good:'ふんわり・動き・ラクちん',
+  sub:'乾かすだけで、動きが出やすい髪を目指します。',
+  benefits:'乾かすだけで、形がつくりやすく\nふんわりとした動きをプラス\n朝のスタイリングを短く',
+  checks:'トップがぺたんこになる\n巻いても夕方には取れてしまう\n朝のスタイリングを短くしたい\n雰囲気を変えてみたい',
+  steps:'カウンセリングで、なりたい動きをお聞きします\n髪の状態に合わせて、やさしくかけます\nおうちでのスタイリングもお伝えします',
+  copy:{'悩み共感型':'夕方の【ぺたんこ髪】、気になりませんか？','なりたい姿型':'乾かすだけで、【ふんわり】。','ビフォーアフター型':'毎朝のコテを、【乾かすだけ】に。','問いかけ型':'毎朝、【巻く時間】がありますか？','数字型':'朝のスタイリングを【{num}】に。','ネーミング型':'動きがほしい方へ。【「{name}」】','五感型':'ゆれるたびに、【{feel}】。','正直型':'髪の状態によって、【かかり方はご相談】です。','危機感型':'ぺたんこ髪は、【疲れて見える】ことも。','タイミング型':'季節の変わり目に、【雰囲気チェンジ】を。','必要性型':'ボリュームは、【若々しい印象】の近道。'},
+  calls:['<b>ボリュームが気になる方へ</b>','<b>朝のスタイリングを短くしたい方へ</b>','<b>雰囲気を変えたい方へ</b>','<b>はじめての方にもおすすめです</b>'], mcap:'乾かすだけで【ふんわり】'},
+ {key:'spa', re:/スパ|頭皮|スカルプ|地肌|頭ほぐし/, worry:'こり・疲れ・ベタつき…', want:'頭も気持ちも軽くなる', num:'10分', feel:'すっきり', good:'すっきり・軽やか・リラックス',
+  sub:'頭皮をすっきり整えて、心もほっとひと息。',
+  benefits:'頭皮をすっきり整えます\nこり固まった頭をほぐして、リラックス\nいつものメニューにプラスできます',
+  checks:'頭が重い・疲れやすい\n夕方、頭皮のベタつきが気になる\nスマホやパソコンを長時間使う\nゆっくりリラックスしたい',
+  steps:'頭皮の状態を、いっしょに見てみます\nやさしくほぐしながら、頭皮を洗います\n仕上げに、おうちでのケアもお伝えします',
+  copy:{'悩み共感型':'頭の【こりと疲れ】、ここで置いていきませんか？','なりたい姿型':'帰り道、【頭も気持ちも軽く】。','ビフォーアフター型':'帰りは、【すっきり軽い】頭で。','問いかけ型':'最近、【頭がガチガチ】になっていませんか？','数字型':'いつものメニューに【+{num}】。','ネーミング型':'がんばる頭に。【「{name}」】','五感型':'頭の芯まで、【{feel}】。','正直型':'寝てしまっても、【大丈夫】です。','危機感型':'こりと疲れ、【ためこむ前に】リセット。','タイミング型':'がんばった【今週の終わり】に。','必要性型':'顔とつながる頭皮。【だからケア】を。'},
+  calls:['<b>頭の疲れが気になる方へ</b>','<b>いつものメニューに、ひとつ足すだけ</b>','<b>はじめての方にもおすすめです</b>','<b>リラックスしたい方へ</b>'], mcap:'頭も気持ちも【すっきり】'},
+ {key:'cut', re:/カット/, worry:'まとまらない・伸びかけ・似合う形がわからない…', want:'乾かすだけで決まる髪', num:'5分', feel:'すとん', good:'まとまる・似合う・ラクちん',
+  sub:'骨格や髪のクセに合わせて、乾かすだけでまとまる形をつくります。',
+  benefits:'乾かすだけで、まとまりやすい形に\n骨格や髪のクセに合わせてカット\n伸びてきても、形がくずれにくく',
+  checks:'朝、髪がまとまらない\n伸びてくると形がくずれる\n自分に似合う髪型がわからない\nスタイリングが苦手',
+  steps:'カウンセリングで、なりたい髪型をお聞きします\n骨格とクセを見ながら、ていねいにカットします\nおうちでの乾かし方もお伝えします',
+  copy:{'悩み共感型':'伸びかけの【まとまらない髪】、気になりませんか？','なりたい姿型':'乾かすだけで、【決まる髪】へ。','ビフォーアフター型':'朝のスタイリングを、【乾かすだけ】に。','問いかけ型':'あなたに【似合う形】、知っていますか？','数字型':'朝の支度を【{num}】短く。','ネーミング型':'似合う形を見つけたい方へ。【「{name}」】','五感型':'手ぐしで、【{feel}】とまとまる。','正直型':'なりたい形は、【いっしょに】考えましょう。','危機感型':'伸びかけの髪は、【疲れた印象】に見えることも。','タイミング型':'季節の変わり目に、【印象チェンジ】を。','必要性型':'髪型は、【第一印象】の大きな部分。'},
+  calls:['<b>まとまらない髪が気になる方へ</b>','<b>似合う髪型を知りたい方へ</b>','<b>はじめての方にもおすすめです</b>','<b>朝をラクにしたい方へ</b>'], mcap:'乾かすだけで【まとまる】形に'},
+ {key:'shampoo', re:/シャンプー/, worry:'きしみ・パサつき・ベタつき…', want:'洗うたびに、手ざわりのいい髪', num:'毎日', feel:'やわらか', good:'しっとり・すっきり・やわらか',
+  sub:'毎日使うものだから、髪と頭皮にやさしいものを。',
+  benefits:'洗い上がりの手ざわりを大切に\n頭皮をすっきり洗いあげます\nサロンでも使っているシャンプーです',
+  checks:'洗ったあと、髪がきしむ\n乾かすと広がる・パサつく\n頭皮のベタつきが気になる\nシャンプー選びに迷っている',
+  steps:'お湯で、髪と頭皮をしっかりぬらします\n手で泡立ててから、頭皮をやさしく洗います\nすすぎ残しがないよう、ていねいに流します',
+  copy:{'悩み共感型':'洗ったあとの【きしみ】、気になりませんか？','なりたい姿型':'洗うたびに、【手ざわりのいい髪】へ。','ビフォーアフター型':'いつものシャンプーを、【変えるだけ】。','問いかけ型':'そのシャンプー、【髪に合って】いますか？','数字型':'【{num}】使うものだから、選びたい。','ネーミング型':'サロンで使っています。【「{name}」】','五感型':'泡の中で、髪が【{feel}】に。','正直型':'迷ったら、まず【サロンで手ざわり】を試してください。','危機感型':'合わないシャンプーは、【パサつき】のもとになることも。','タイミング型':'乾燥の季節こそ、【シャンプーの見直し】を。','必要性型':'毎日洗う髪だから、【シャンプーがいちばん大事】。'},
+  calls:['<b>きしみ・パサつきが気になる方へ</b>','<b>サロンで使っているシャンプーです</b>','<b>シャンプー選びに迷ったら</b>','<b>ご自宅用にどうぞ</b>'], mcap:'洗うたびに【手ざわり】を'},
+ {key:'oil', re:/オイル/, worry:'パサつき・広がり・まとまらない…', want:'サロン帰りの手ざわり', num:'1プッシュ', feel:'さらさら', good:'ツヤ・まとまる・さらさら',
+  sub:'乾かす前にひとつ。サロン帰りの手ざわりをおうちでも。',
+  benefits:'ドライヤーの前に、ツヤを仕込む\n毛先のパサつきをおさえて、まとまりやすく\nサロンで使っているオイルです',
+  checks:'毛先がパサついて広がる\n乾かすと髪がかたくなる\nツヤがほしい\nサロン帰りの手ざわりを続けたい',
+  steps:'タオルで、髪の水分をとります\n手のひらにのばし、毛先を中心になじませます\nいつもどおり乾かすだけ',
+  copy:{'悩み共感型':'毛先の【パサつき】、まだガマンしていますか？','なりたい姿型':'【サロン帰りの手ざわり】を、明日も。','ビフォーアフター型':'乾かす前にひとつ。【翌朝の手ざわり】を。','問いかけ型':'なぜ、【サロンで毎回これを使う】のか？','数字型':'乾かす前に【{num}】だけ。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手のひらで、【{feel}】とのびる。','正直型':'迷ったら、まず【手ざわり】で選んでください。','危機感型':'サロンで整えた髪を、【お家のケア】でも大切に。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
+  calls:['<b>パサつきが気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'乾かすだけで【ツヤ】を仕込む'},
+ {key:'outbath', re:/ミルク|ミスト|バーム|クリーム|エッセンス|セラム|美容液|ヘアウォーター|洗い流さない/, worry:'パサつき・広がり・ごわつき…', want:'やわらかく、まとまる髪', num:'1プッシュ', feel:'しっとり', good:'しっとり・まとまる・やわらか',
+  sub:'洗い流さないケアで、毎日の乾かす時間を、うるおいの時間に。',
+  benefits:'乾かす前になじませるだけ\nうるおいを与えて、まとまりやすい髪へ\nサロンで使っているアイテムです',
+  checks:'乾かすと髪がかたくなる\n毛先がパサついて広がる\nアイロンやコテを毎日使う\nサロン帰りの手ざわりを続けたい',
+  steps:'タオルで、髪の水分をとります\n手のひらに取り、毛先を中心になじませます\nいつもどおり乾かすだけ',
+  copy:{'悩み共感型':'乾かすたびの【ごわつき】、気になりませんか？','なりたい姿型':'毎日の手ざわりを、【やわらかく】。','ビフォーアフター型':'乾かす前に、【なじませるだけ】。','問いかけ型':'乾かす前、【何か】つけていますか？','数字型':'乾かす前に【{num}】だけ。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手ざわりが、【{feel}】。','正直型':'迷ったら、まず【サロンで手ざわり】を試してください。','危機感型':'毎日の熱から、【髪を守る】ひと手間を。','タイミング型':'乾燥の季節の前に、【ひとつお家に】。','必要性型':'髪は毎日乾かすもの。だから【毎日のケア】を。'},
+  calls:['<b>パサつき・広がりが気になる方へ</b>','<b>今日の仕上がりを、明日も</b>','<b>サロンで使っているアイテムです</b>','<b>ご自宅用にどうぞ</b>'], mcap:'乾かす前に【なじませるだけ】'},
+ {key:'style', re:/ワックス|スプレー|ジェル|スタイリング|ポマード/, worry:'すぐくずれる・ベタつく・決まらない…', want:'自然にキープできる髪', num:'1分', feel:'さらっと', good:'キープ・自然・ラクちん',
+  sub:'サロンの仕上がりを、おうちでも再現しやすく。',
+  benefits:'自然な束感と動きをつくります\nベタつきにくい、軽い仕上がり\nスタッフが使い方をお伝えします',
+  checks:'スタイリングがすぐくずれる\nベタつく仕上がりが苦手\nサロンの仕上がりを再現したい\nつけ方がわからない',
+  steps:'手のひらに少量をとり、よくのばします\n髪の内側から、もみこむようになじませます\n毛先をつまんで、形を整えます',
+  copy:{'悩み共感型':'朝つくった髪、【夕方くずれて】いませんか？','なりたい姿型':'サロンの仕上がりを、【おうちでも】。','ビフォーアフター型':'つけ方を変えるだけで、【仕上がりが変わる】。','問いかけ型':'スタイリング剤、【どうつけて】いますか？','数字型':'朝の仕上げを【{num}】で。','ネーミング型':'迷ったら、【「{name}」】。','五感型':'手ざわり【{feel}】、なのに決まる。','正直型':'つけ方は、【スタッフが】お伝えします。','危機感型':'つけすぎは、【ベタつき】のもとになることも。','タイミング型':'お出かけ前の【1分】に。','必要性型':'仕上げで、【印象はぐっと】変わります。'},
+  calls:['<b>スタイリングが決まらない方へ</b>','<b>サロンの仕上がりを再現したい方へ</b>','<b>サロンで使っているアイテムです</b>','<b>つけ方もお伝えします</b>'], mcap:'サロンの仕上がりを【おうちでも】'},
+ {key:'treat', re:/トリートメント|髪質改善|ケアメニュー|補修/, worry:'広がり・パサつき・うねり…', want:'くしがスッと通る髪', num:'10分', feel:'するん', good:'しっとり・まとまる・やわらか',
+  sub:'うるおいを与えて、手ざわりを整えるトリートメントです。',
+  benefits:'スタイリングしやすい髪を目指します\nやわらかな手ざわりを目指します\nカラー・ストレートの日も一緒にOK',
+  checks:'髪がパサついて、まとまらない\n湿気や乾燥で広がる・うねる\nツヤがなくなってきた\nカラーを楽しみたいけど傷みが心配',
+  steps:'カウンセリングで、髪の悩みをお聞きします\n髪の状態に合わせて、ていねいにケアします\nおうちでのケアもお伝えします',
+  copy:null, calls:null, mcap:null},
+];
+function catOf(v){ const n=String(v&&v.name||''); if(!n.trim()) return null; return CATS.find(c=>c.re.test(n))||null; }
+const PRESET_CAT={'メニュー紹介':'treat','商品紹介':'oil','キャンペーン':'spa'};
+const CAT_FIELDS=['worry','want','num','sub','benefits','checks'];
+function preset(v){ const b=PRESETS[v.purpose] || PRESETS['メニュー紹介']; const c=catOf(v);
+  if(!c || PRESET_CAT[v.purpose]===c.key || SPECIAL.includes(v.purpose) || v.purpose===NEED || v.purpose==='メニュー表') return b;
+  const o={...b, name:v.name, nick:'', nicks:[]}; const T=PRESETS['メニュー紹介'];
+  ['worry','want','num','feel','sub','benefits','checks','good','steps'].forEach(f=>{ if(c[f]!=null) o[f]=c[f]; });
+  ['copy','calls','mcap'].forEach(f=>{ o[f]= c[f]!=null ? c[f] : (c.key==='treat'?T[f]:b[f]); });
+  return o; }
+function applyCat(){ const v=state.v, b=PRESETS[v.purpose]||{}, pc=preset(v), prev=v._catPrev||{}, nx={};
+  CAT_FIELDS.forEach(f=>{ const cur=String(v[f]??''), q=allFields().find(x=>x.id===f); const nv=String(pc[f]??'');
+    if(cur===''||cur===String(b[f]??'')||cur===String(prev[f]??'')||(q&&q.def!==undefined&&cur===String(q.def))){ if(nv && cur!==nv){ v[f]=nv; const el=$('#f_'+f); if(el) el.value=nv; } }
+    nx[f]=nv; });
+  if(catOf(v) && String(v.nick||'')===String(b.nick||'')) v.nick='';
+  v._catPrev=nx; }
 // 案ごとの呼びかけ（{worry}=お悩み、{name}=メニュー名）
 const CALLS = [
   '<b>{worry}</b><br>そのお悩み、あきらめていませんか？',
@@ -3567,10 +3665,11 @@ function baseMoodObj(v){ const p=v.basePal; if(!(v.base==='ある'&&state.imgs.b
 function isBaseMood(v){ return v.mood==='ベースに合わせる'||v.mood==='おまかせ'; }
 function moodOf(v,i){ return isBaseMood(v) ? (baseMoodObj(v)?'ベースに合わせる':'上品') : v.mood; }
 // 見本の文（プリセット）が、自分で書いた名前・打ち出しと食い違わないように：名前か打ち出しを変えたら、見本専用の文は使わない
-const SAMPLE_ONLY=['nick','worry','want','qrEye','qrTicket','qrBonus','guideInfo','guideInfoHd'];
-function cleanSample(v){ const p=preset(v); const nm=String(v.name||'').trim(), ap=String(v.appeal||'').trim();
+const SAMPLE_GENERIC={guideBody:'いつもご来店いただき、ありがとうございます。\nくわしくは、スタッフまでお気軽にお声がけください。'};
+const SAMPLE_ONLY=['guideBody','nick','worry','want','qrEye','qrTicket','qrBonus','guideInfo','guideInfoHd'];
+function cleanSample(v){ const p=PRESETS[v.purpose]||PRESETS['メニュー紹介'], pc=preset(v); const nm=String(v.name||'').trim(), ap=String(v.appeal||'').trim();
   const changed=(nm&&p.name&&nm!==p.name)||(ap&&p.appeal&&ap!==p.appeal); if(!changed) return v;
-  const o={...v}; SAMPLE_ONLY.forEach(f=>{ if(p[f]!==undefined && String(o[f]||'')===String(p[f]||'')) o[f]=''; }); return o; }
+  const o={...v}; SAMPLE_ONLY.forEach(f=>{ if(p[f]!==undefined && String(o[f]||'')===String(p[f]||'')) o[f]= pc!==p && pc[f]!==undefined ? String(pc[f]) : (SAMPLE_GENERIC[f]||''); }); return o; }
 function popHTML(v, vt, withPrice){
   v=cleanSample(v);
   const si=vt.sidx!=null?vt.sidx:vt.idx;
@@ -3794,9 +3893,10 @@ function qrcPOP(v, vt, t, vs, k, P){
   const cnt=(qr.match(/class="qr"/g)||[]).length;
   const tk=has(v.qrTicket)?`<div class="qt"><span class="ln"></span><span class="tk">${ed(k+'tk',esc(v.qrTicket),'span','')}</span><span class="ln"></span></div>`:'';
   const bonus=has(v.qrBonus)?`${ed(k+'qb', nl(v.qrBonus.trim()),'p','qbonus')}<div class="ln full"></div>`:'';
-  const mid=`<div class="qmid q${Math.min(cnt,3)}">${qr}</div>`;
-  const rec=recBlock(v,k+'q'); const inner = P ? `${eye}${title}${guide}${mid}${tk}${bonus}${rec}` : `<div class="qtxt">${eye}${title}${guide}${tk}${bonus}${rec}</div>${mid}`;
-  return wrap(v, vt, t, vs, P?9.2:7.4, `<div class="body qrc ${P?'qp':'qw'}"><div class="qcard">${inner}</div></div>`, 'SCAN', '');
+  const solo=!tk&&!bonus; const hint=solo?ed(k+'qh','スマホのカメラをかざすだけで読み取れます','p','qhint'):'';
+  const mid=`<div class="qmid q${Math.min(cnt,3)}">${qr}</div>${P?hint:''}`;
+  const rec=recBlock(v,k+'q'); const inner = P ? `${eye}${title}${guide}${mid}${tk}${bonus}${rec}` : `<div class="qtxt">${eye}${title}${guide}${tk}${bonus}${hint}${rec}</div>${mid}`;
+  return wrap(v, vt, t, vs, P?9.2:7.4, `<div class="body qrc ${P?'qp':'qw'}"><div class="qcard${solo?' solo':''}">${inner}</div></div>`, 'SCAN', '');
 }
 // 必要性型（表裏POPの表面）：見出し（【】の数字を大きく）→説明→理由3つ（アイコン付き）→締め＋サロンロゴ枠→出典
 const NEED_ICONS={
@@ -3846,8 +3946,9 @@ const ILL_STEP={
  comb:`<path d="M22 40h76v14H22z"/><path d="M28 54v26M36 54v26M44 54v26M52 54v26M60 54v26M68 54v26M76 54v26M84 54v26M92 54v26"/>`,
  spray:`<path d="M44 40h24v52H44z"/><path d="M48 40V28h16v12M64 30h10"/><path d="M82 24l14-6M82 32h16M82 40l14 6" stroke="var(--p-accent)"/>`,
  sparkle:`<path d="M60 16l7 22 22 7-22 7-7 22-7-22-22-7 22-7z"/><path d="M92 68l3 9 9 3-9 3-3 9-3-9-9-3 9-3zM28 70l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" stroke="#D9A43A"/>`,
+ shower:`<path d="M30 20h30c8 0 12 4 12 10v6"/><path d="M56 36h32l-4 10H60z"/><path d="M64 56l-3 8M74 56v9M84 56l3 8M66 72l-3 8M76 72v9M86 72l3 8" stroke="#4A9AD8"/><path d="M30 20v70"/>`,
  clock:`<circle cx="60" cy="52" r="32"/><path d="M60 32v20l14 10"/>`};
-function illStepIcon(t,i){ t=String(t||''); const k=/タオル|水分/.test(t)?'towel':/乾か|ドライ|ブロー/.test(t)?'dryer':/手のひら|手に|なじま|つけ|塗/.test(t)?'hand':/シャンプー|洗/.test(t)?'wash':/カウンセリング|相談|話/.test(t)?'talk':/とか|ブラシ|コーム/.test(t)?'comb':/スプレー|吹き|ミスト/.test(t)?'spray':/分|時間/.test(t)?'clock':/仕上|完成|ツヤ/.test(t)?'sparkle':['hand','dryer','sparkle'][i%3];
+function illStepIcon(t,i){ t=String(t||''); const k=/タオル|水分/.test(t)?'towel':/お湯|ぬら|濡ら|すすぎ|すす|流し|流します/.test(t)?'shower':/乾か|ドライ|ブロー/.test(t)?'dryer':/手のひら|手に|なじま|つけ|塗/.test(t)?'hand':/シャンプー|洗/.test(t)?'wash':/カウンセリング|相談|話/.test(t)?'talk':/とか|ブラシ|コーム/.test(t)?'comb':/スプレー|吹き|ミスト/.test(t)?'spray':/分|時間/.test(t)?'clock':/仕上|完成|ツヤ/.test(t)?'sparkle':['hand','dryer','sparkle'][i%3];
   return `<svg viewBox="0 0 120 100" class="ink">${ILL_STEP[k]}</svg>`; }
 function illPOP(v, vt, t, vs, k, P, withPrice, pc){
   const has=x=>String(x||'').trim()!=='', sp=x=>String(x||'').split(/[・、,，\/／]/).map(y=>y.replace(/[…。.]+$/,'').trim()).filter(Boolean).slice(0,3);
@@ -3859,7 +3960,7 @@ function illPOP(v, vt, t, vs, k, P, withPrice, pc){
   let mid='';
   if(vt.type==='ilba'){
     const wr=sp(v.ilWorry).length?sp(v.ilWorry):sp(v.worry).length>=2?sp(v.worry):['パサパサ','うねり','ごわつき'];
-    const gd=sp(v.ilGood).length?sp(v.ilGood):['しっとり','まとまる','やわらか'];
+    const gd=sp(v.ilGood).length?sp(v.ilGood):sp(preset(v).good).length?sp(preset(v).good):['しっとり','まとまる','やわらか'];
     const pos=['b1','b2','b3'];
     const bub=(arr,cls,p)=>arr.map((w,i)=>ed(k+p+i, esc(w), 'span', 'ibub '+pos[i]+' '+cls)).join('');
     const img=state.imgs.imgMain&&v.photo!=='使わない'?`<img src="${state.imgs.imgMain}" alt="">`:`<span>商品・メニューの<br>写真</span>`;
@@ -3868,7 +3969,7 @@ function illPOP(v, vt, t, vs, k, P, withPrice, pc){
       <div class="iside">${ed(k+'ila', esc(String(v.ilAfter||'').trim()||'続けると…'), 'div', 'ilbl after')}<div class="ifig"><svg viewBox="0 0 120 120" class="ink">${ILL_FIG.after}</svg>${bub(gd,'good','ig')}</div></div></div>`;
     return wrap(v, vt, t, vs, cs, `<div class="body ill iba ${P?'ip':'iw'}">${head}${mid}${cards}<div class="bot one">${pc}</div></div>`, '', '');
   }
-  const st=lines(v.ilSteps).slice(0,3); const steps=st.length?st:(v.purpose==='メニュー紹介'||v.purpose==='その他'?['カウンセリングで、髪の悩みをお聞きします','髪の状態に合わせて施術します','仕上げに、おうちでのケアもお伝えします']:['シャンプーのあと、タオルで水分をとります','手のひらに取り、毛先を中心になじませます','いつもどおり乾かすだけ']);
+  const st=lines(v.ilSteps).slice(0,3), pst=lines(preset(v).steps||'').slice(0,3); const steps=st.length?st:pst.length?pst:(v.purpose==='メニュー紹介'||v.purpose==='その他'?['カウンセリングで、髪の悩みをお聞きします','髪の状態に合わせて施術します','仕上げに、おうちでのケアもお伝えします']:['シャンプーのあと、タオルで水分をとります','手のひらに取り、毛先を中心になじませます','いつもどおり乾かすだけ']);
   mid=`<div class="isteps n${steps.length}">${steps.map((x,i)=>`${i?'<div class="iarw">▶</div>':''}<div class="istep"><div class="isn">STEP ${i+1}</div>${illStepIcon(x,i)}${ed(k+'ist'+i, esc(x), 'p', '')}</div>`).join('')}</div>`;
   return wrap(v, vt, t, vs, cs, `<div class="body ill istp ${P?'ip':'iw'}">${head}${mid}<div class="bot one">${pc}</div></div>`, '', '');
 }
@@ -4448,7 +4549,7 @@ function init(){
     if(GEN_SRC.includes(e.target.name)) maybeGen();
     syncVisibility(); save(); render(); });
   form.addEventListener('input',e=>{ if(e.target.name==='purposeOther'){ const nm=$('#f_name'), t=e.target.value.trim(); if(t && (!nm.value || nm.value===state._po || nm.value===PRESETS['その他'].name)){ nm.value=t; } state._po=t; }
-    if(e.target.matches('input[type=text],textarea')){ readForm(); if(GEN_SRC.includes(e.target.name)) maybeGen(); save(); render(); } });
+    if(e.target.matches('input[type=text],textarea')){ readForm(); if(e.target.name==='name') applyCat(); if(GEN_SRC.includes(e.target.name)) maybeGen(); save(); render(); } });
   form.addEventListener('click',e=>{
     const pc=e.target.closest('[data-pc]'); if(pc){ const fld=pc.dataset.pf||'color'; state.v[fld]=pc.dataset.pc; state.v[onKey(fld)]=true; writeForm(); save(); render(); return; }
     const pm=e.target.closest('[data-pm]'); if(pm){ state.v.mood=pm.dataset.pm; unset('mood',false); writeForm(); save(); render(); return; }
