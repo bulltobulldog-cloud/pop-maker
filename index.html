@@ -3776,7 +3776,7 @@ function variantList(v){
   const n=SPECIAL.includes(v.purpose)?1:Math.max(1,Math.min(4,parseInt(v.count||'3',10)));
   let order=[...(TYPE_ORDER[v.purpose]||TYPE_ORDER['メニュー紹介'])];
   if(useReplica(v)) return state.replica.pages.map((pg,i)=>({type:'replica', appeal:'ベース'+(i+1), copyType:'', idx:i}));
-  if(isSol(v)) return [{type:'sol', appeal:(lines(v.appeal)[0]||''), copyType:'', idx:0}];
+  if(isSol(v)) return [{type:'sol', appeal:(lines(v.appeal)[0]||'').replace('その答えが、【髪質改善】。', String(v.name||'').trim()?`その答えが、【${String(v.name).trim()}】。`:'その答えが、【髪質改善】。'), copyType:'', idx:0}];
   if(v.purpose===NEED) return [{type:'need', appeal:(lines(v.appeal)[0]||'（いちばん大きく入る文を書いてください）'), copyType:'', idx:0}];
   if(SPECIAL.includes(v.purpose)) return [{type:v.purpose==='QR案内'?'qrc':'guide', appeal:(lines(v.appeal)[0]||v.name||'ご案内'), copyType:'', idx:0}];
   if(v.base==='ある' && v.baseType){ order=[v.baseType,...order.filter(t=>t!==v.baseType)]; }
