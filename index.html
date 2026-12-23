@@ -2708,6 +2708,15 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.need .ncatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.06em;height:.3em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
 .pop .body.need .nsub{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.5);line-height:1.6;color:var(--p-ink);font-weight:500}
 .pop .body.need .nck{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.pop .body.sol .suse{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*2)}
+.pop .body.sol .suse.n1{grid-template-columns:1fr}
+.pop .body.sol .su{background:#fff;border:1px solid color-mix(in srgb,var(--p-ink) 12%,transparent);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.6) calc(var(--u)*2.6);display:flex;flex-direction:column;gap:calc(var(--u)*.5)}
+.pop .body.sol .su .sut{align-self:flex-start;background:var(--p-accent);color:var(--p-onaccent,#fff);font-size:calc(var(--u)*2.3);font-weight:700;padding:calc(var(--u)*.3) calc(var(--u)*1.6);border-radius:999px}
+.pop .body.sol .su b{font-size:calc(var(--u)*3.2)}
+.pop .body.sol .su p{font-size:calc(var(--u)*2.6);line-height:1.5;color:var(--p-sub)}
+.pop .body.sol .stags{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.4)}
+.pop .body.sol .stags span{border:calc(var(--u)*.3) solid var(--p-accent);color:var(--p-accent);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2.4);font-size:calc(var(--u)*2.7);font-weight:700}
+#stage .pop .body.sol .stags span{border-radius:999px}
 .pop .body.sol .sperday{text-align:center;font-size:calc(var(--u)*3.4);font-weight:600}
 .pop .body.sol .sperday b{font-size:1.35em;color:var(--p-accent);background:linear-gradient(90deg,rgba(255,95,162,.55),rgba(255,95,162,.45) 80%,rgba(255,95,162,0)) no-repeat 0 92%/100% .3em;padding:0 .1em}
 .pop .body.sol .svoice{display:flex;gap:calc(var(--u)*2);align-items:stretch}
@@ -3090,6 +3099,8 @@ const QUESTIONS = [
         {id:'tax', label:'税の表示', type:'select', options:()=>[['税込','税込'],['税抜','税抜']], showIf:v=>v.price==='入れる'}]},
   {sec:'D', id:'solClose', label:'写真の下の締めのひとこと', type:'text', showIf:v=>isSol(v),
    help:'言い切りの一文にします。例：いい香りは、頭皮ケアから。／毎日のひと手間で、うるおいに満ちた髪へ。'},
+  {sec:'D', id:'solUse', label:'使い方カード（任意・2つまで・「いつ｜見出し｜説明」を1行ずつ。例：毎日｜乾かす前に｜タオルドライ後、毛先を中心になじませる）', type:'textarea', showIf:v=>isSol(v)},
+  {sec:'D', id:'solTags', label:'特徴の小さなタグ（任意・3つまで・「・」区切り。例：重くならない・芯からやわらかく・やさしい香り）', type:'text', showIf:v=>isSol(v)},
   {sec:'D', id:'solDays', label:'1つで何日くらい使えますか？（任意・数字。例：90）', type:'text', showIf:v=>isSol(v), help:'価格と日数が入っていると、金額の上に「1日あたり 約◯円」が入ります（価格を入れたときだけ）。'},
   {sec:'D', id:'solVoice', label:'お客様の声（任意・2つまで・1行ずつ。実際にいただいた声だけを入れてください）', type:'textarea', showIf:v=>isSol(v), help:'「周りの人も使っている」と伝わると、手に取ってもらいやすくなります。写真の下に「ご愛用者の声」として入ります。'},
   {sec:'D', id:'solNote', label:'金額の下の小さな案内（任意）', type:'text', showIf:v=>isSol(v),
@@ -4056,10 +4067,14 @@ function solPOP(v, vt, t, vs, k, P, withPrice){
   const perDay=(withPrice && v.price==='入れる' && pn>0 && dn>0) ? `<div class="sperday">${ed(k+'spd0', `${dn>=60?'1つで約'+Math.round(dn/30)+'か月分':'1つで約'+dn+'日分'}　<b><span class="bw">1日あたり 約${Math.max(1,Math.round(pn/dn)).toLocaleString()}円</span></b>`, 'div', '')}</div>` : '';
   const logo='';
   const note=has(v.solNote)?ed(k+'snote', esc(v.solNote.trim()), 'p', 'snote'):'';
-  const left=`<div class="sl"><div class="shd">${kick}${name}${lead}</div>${ptt}${plist}${target}</div>`;
+  const uses=lines(v.solUse).slice(0,2).map(l=>l.split(/[|｜]/).map(x=>x.trim()));
+  const useEl=uses.length?`<div class="suse n${uses.length}">${uses.map((u,i)=>`<div class="su">${u[0]?ed(k+'sut'+i, esc(u[0]), 'span', 'sut'):''}${ed(k+'suh'+i, esc(u[1]||''), 'b', '')}${u[2]?ed(k+'sud'+i, esc(u[2]), 'p', ''):''}</div>`).join('')}</div>`:'';
+  const tg=String(v.solTags||'').split(/[・、,，\/／]/).map(x=>x.trim()).filter(Boolean).slice(0,3);
+  const tagEl=tg.length?`<div class="stags">${tg.map((x,i)=>ed(k+'stg'+i, esc(x), 'span', '')).join('')}</div>`:'';
+  const left=`<div class="sl"><div class="shd">${kick}${name}${lead}</div>${useEl}${tagEl}${ptt}${plist}${target}</div>`;
   const vo=lines(v.solVoice).slice(0,2); const voice=vo.length?`<div class="svoice"><span class="svh">ご愛用者の声</span><div class="svq">${vo.map((q,i)=>ed(k+'svq'+i, '「'+esc(q.replace(/^[「『]|[」』]$/g,''))+'」', 'div', '')).join('')}</div></div>`:'';
   const right=`<div class="sr">${ph}${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`;
-  return wrap(v, vt, t, vs, P?8:7, `<div class="body sol ${P?'sp':'sw'}">${P?`<div class="sl">${`<div class="shd">${kick}${name}${lead}</div>`}</div><div class="smid">${ph}<div class="sl">${ptt}${plist}</div></div>${target}<div class="sr">${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`:left+right}</div>`, '', '');
+  return wrap(v, vt, t, vs, P?8:7, `<div class="body sol ${P?'sp':'sw'}">${P?`<div class="sl">${`<div class="shd">${kick}${name}${lead}</div>`}${useEl}${tagEl}</div><div class="smid">${ph}<div class="sl">${ptt}${plist}</div></div>${target}<div class="sr">${voice}${close}${perDay}<div class="sprow">${price}${logo}</div>${note}</div>`:left+right}</div>`, '', '');
 }
 function guidePOP(v, vt, t, vs, k, P){
   const img=state.imgs.imgMain, nl=x=>esc(x).replace(/\n/g,'<br>');
