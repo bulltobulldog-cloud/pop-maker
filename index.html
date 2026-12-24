@@ -2675,9 +2675,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.bold .br{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*4)}
 .pop .body.bold .br .grp{gap:calc(var(--u)*2.4)}
 .pop .body.bold .br .price{background:var(--p-card);padding:calc(var(--u)*2.4) calc(var(--u)*4);border-radius:calc(var(--u)*1)}
-.pop .body.bold.bw .bl{flex:0 0 calc(var(--w)*.44 - var(--u)*24)}
+.pop .body.bold.bw .bl{flex:0 0 calc(var(--w)*.44 - var(--u)*28)}.pop .body.bold.bw .br{margin-left:calc(var(--u)*22)} /* 色面と右の文字が近すぎて重なって見えたため、間をあける（SHOTA氏 2026/12/24） */
 .pop .body.bold.bp{flex-direction:column;gap:calc(var(--u)*7)}
-.pop .body.bold.bp .br{gap:calc(var(--u)*3)}
+.pop .body.bold .bn div{word-break:auto-phrase}
+.pop .body.bold.bp .br{gap:calc(var(--u)*3);margin-top:calc(var(--u)*10)}
 .pop .body.bold.bp .bl{flex:0 0 calc(var(--h)*.47 - var(--u)*28)}
 .pop .body.story{display:flex;flex-direction:column;gap:calc(var(--u)*3.2);flex:1;min-height:0;margin-top:calc(var(--u)*1)}
 .pop .body.story .shead{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*1.4)}
@@ -3135,6 +3136,7 @@ input[type=file]{font-size:12px;max-width:100%}
         <input type="file" id="loadFile" accept="application/json" hidden>
         <button type="button" class="btn ghost" id="btnClear">最初からやり直す</button>
       </div>
+      <p class="tip" style="margin-top:6px">答えは、この画面を開いている間だけ残ります。次に開くと見本の状態から始まります。続きから作りたいときは「回答をファイルに保存」してください。</p>
     </section>
   </div>
 </div>
@@ -3733,7 +3735,7 @@ function fieldHTML(f){
   const id='f_'+f.id;
   if(f.type==='radio') return `<div class="chips" role="radiogroup">${(typeof f.options==='function'?f.options():f.options).map((o,i)=>{ const m=f.id==='mood'&&MOODS[o]; const sw=f.id==='mood'&&o==='おまかせ'?'<i class="sw" style="background:conic-gradient(#A4505A 0 25%,#1A1A1A 0 50%,#557038 0 75%,#E4F24A 0)"></i>':m?`<i class="sw" style="background:${m.bg}"><i style="background:${m.accent}"></i></i>`:''; return `<input type="radio" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${sw}${esc(o)}</label>`; }).join('')}</div>`;
   if(f.type==='multi') return `<div class="chips multi">${f.options().map((o,i)=>`<input type="checkbox" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}" title="${esc(COPY_TYPE_NOTES[o]||'')}">${esc(o)}</label>`).join('')}</div><p class="help" style="margin-top:6px">${Object.entries(COPY_TYPE_NOTES).map(([k,n])=>`<span class="ct"><b>${esc(k)}</b>：${esc(n)}</span>`).join('')}</p>`;
-  if(f.type==='text') return `<input type="text" id="${id}" name="${f.id}"${f.ph?` placeholder="${esc(f.ph)}"`:''}>${f.suggest?`<div class="sugg" data-sugg="${f.id}"></div>`:''}`;
+  if(f.type==='text') return `<input type="text" id="${id}" name="${f.id}" autocomplete="off"${f.ph?` placeholder="${esc(f.ph)}"`:''}>${f.suggest?`<div class="sugg" data-sugg="${f.id}"></div>`:''}`;
   if(f.type==='textarea') return `<textarea id="${id}" name="${f.id}" rows="${f.gen?5:3}"${f.ph?` placeholder="${esc(f.ph)}"`:''}></textarea>${f.suggest?`<div class="sugg" data-sugg="${f.id}"></div>`:''}`;
   if(f.type==='select') return `<select id="${id}" name="${f.id}">${f.options().map(([k,l])=>`<option value="${esc(k)}">${esc(l)}</option>`).join('')}</select>`;
   if(f.type==='file') return `<input type="file" id="${id}" name="${f.id}" accept="image/*,application/pdf,.pdf"><div class="urlrow"><input type="text" class="imgurl" data-urlfor="${f.id}" placeholder="または画像を貼り付け／画像・PDFのURL" inputmode="url"><button type="button" class="btn ghost" data-urlgo="${f.id}">取り込む</button></div><div class="thumbs" id="th_${f.id}"></div>${f.id==='baseImg'?'<div class="basepal" id="pal_baseImg"></div>':''}`;
@@ -3846,13 +3848,14 @@ function syncVisibility(){ renderNeedThemes(); setTimeout(hideEmptySecs,0);
   renderNameBuilder();
   { let n=0; document.querySelectorAll('#form .q[data-q]').forEach(e=>{ const q=QUESTIONS.find(x=>x.id===e.dataset.q); if(!q||e.hidden) return; q.no=++n; const no=e.querySelector('.no'); if(no) no.textContent='Q'+n; }); }
 }
-function save(){ try{ const sv={...curF()}; delete sv.person; delete sv.personMsg; localStorage.setItem('popmaker.v1', JSON.stringify(sv)); const b=curB(); if(b){ const bv={...b}; delete bv.person; delete bv.personMsg; localStorage.setItem('popmaker.vb', JSON.stringify(bv)); } }catch(e){}
+function save(){ try{ const sv={...curF()}; delete sv.person; delete sv.personMsg; sessionStorage.setItem('popmaker.v1', JSON.stringify(sv)); const b=curB(); if(b){ const bv={...b}; delete bv.person; delete bv.personMsg; sessionStorage.setItem('popmaker.vb', JSON.stringify(bv)); } }catch(e){}
   try{ localStorage.setItem('popmaker.logos', JSON.stringify(keptImgs())); }catch(e){} }
 function keptImgs(){ const o={}; allFields().forEach(f=>{ if(f.keep && state.imgs[f.id]) o[f.id]=state.imgs[f.id]; }); return o; }
 function loadLogos(){ try{ return JSON.parse(localStorage.getItem('popmaker.logos')||'{}')||{}; }catch(e){ return {}; } }
 function showThumbs(){ setTimeout(renderBasePal,0); allFields().forEach(f=>{ if(f.type!=='file') return; const th=$('#th_'+f.id); if(th) th.innerHTML=state.imgs[f.id]?`<img src="${state.imgs[f.id]}" alt="" class="${state.cutSt&&state.cutSt[f.id]==='done'?'cutimg':''}"> <button type="button" class="btn ghost" data-rm="${f.id}" style="padding:2px 8px;font-size:12px">外す</button>${cutNote(f.id)}`:''; }); }
 const BASE_TEXT_KEYS=['name','appeal','options','callTxt','benefits','nick','sub','baseText','_gen'];
-function load(){ try{ const s=JSON.parse(localStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; if(s.base==='ある') s.base='ない'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
+/* 答えは、そのタブを開いている間だけ残します（再読み込みはそのまま）。次に開いたときは毎回まっさらな見本から始めるので、前に入れた商品名（他社商品など）が残り続けません（SHOTA氏 2026/12/24） */
+function load(){ try{ localStorage.removeItem('popmaker.v1'); localStorage.removeItem('popmaker.vb'); }catch(e){} try{ const s=JSON.parse(sessionStorage.getItem('popmaker.v1')||'null'); if(s){ if(s.size==='卓上（A6縦）') s.size='卓上（B5縦）'; if(s.mood==='ベースに合わせる'||s.mood==='おまかせ') s.mood='上品'; s.user='お店で使う'; s.extra='なし'; if(s.base==='ある') s.base='ない'; s.baseMode=''; s.baseType=''; delete s.person; delete s.personMsg; if(s.baseText){ BASE_TEXT_KEYS.forEach(k=>delete s[k]); } if(s.mood==='おまかせ') s.mood='上品'; return s; } }catch(e){} return null; }
 
 /* ---------- POPの組み立て ---------- */
 function onKey(id){ return id==='color'?'colorOn':id+'On'; }
@@ -3965,7 +3968,7 @@ function ctaTexts(v){
 function ctaBlock(v,k){
   const a=ctaTexts(v);
   const L=a[0].length, lc = L>21?' xl':L>15?' lg':'';
-  return ed(k+'cta'+'', `${esc(a[0])}${a[1]?`<small>${esc(a[1])}</small>`:''}`, 'div','cta'+lc);
+  return ed(k+'cta'+'', `${esc(a[0]).replace(/」(とひとこと)$/,'」<span style="white-space:nowrap">$1</span>')}${a[1]?`<small>${esc(a[1])}</small>`:''}`, 'div','cta'+lc);
 }
 function callText(v, i){
   if(String(v.callTxt||'').trim()) return `<b>${esc(v.callTxt.trim())}</b>`;
@@ -5303,16 +5306,12 @@ async function takeUrl(name, url){
 /* ---------- 起動 ---------- */
 function init(){
   buildForm();
-  { const ld=load(); state.v={...defaults(), ...(ld||{})}; if(ld && !ld._unset) state.v._unset=[]; if(ld && !ld._c1){ state.v.count='1'; state.v.look='おまかせ'; } state.v._c1=1; if(ld && !ld._m2 && state.v.maker==='入れる' && !String(state.v.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.v.maker='入れない'; state.v._m2=1; try{ const lb=JSON.parse(localStorage.getItem('popmaker.vb')||'null'); if(lb && state.v.backSide==='作る'){ state.vB={...defaults(),...lb,_isBack:true}; if(!lb._m2 && state.vB.maker==='入れる' && !String(state.vB.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.vB.maker='入れない'; state.vB._m2=1; } }catch(e){} }
+  { const ld=load(); state.v={...defaults(), ...(ld||{})}; if(ld && !ld._unset) state.v._unset=[]; if(ld && !ld._c1){ state.v.count='1'; state.v.look='おまかせ'; } state.v._c1=1; if(ld && !ld._m2 && state.v.maker==='入れる' && !String(state.v.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.v.maker='入れない'; state.v._m2=1; try{ const lb=JSON.parse(sessionStorage.getItem('popmaker.vb')||'null'); if(lb && state.v.backSide==='作る'){ state.vB={...defaults(),...lb,_isBack:true}; if(!lb._m2 && state.vB.maker==='入れる' && !String(state.vB.makerName||'').trim() && !(loadLogos()||{}).makerLogo) state.vB.maker='入れない'; state.vB._m2=1; } }catch(e){} }
   Object.assign(state.imgs, loadLogos());
   allFields().forEach(f=>{ if(f.type==='radio'){ const o=typeof f.options==='function'?f.options():f.options; if(!o.includes(state.v[f.id])) state.v[f.id]=f.def; } });
   const OLD={nick:['艶髪チャージ','朝ワンプッシュ艶オイル','ご褒美リセットスパ','髪の健康診断','ほめ髪トリートメント','ほめ髪オイル','とろける頭スパ','髪のトリセツ'], want:['朝、手ぐしでまとまる髪','サロン帰りの手ざわりが続く髪','頭も気持ちも軽くなる帰り道','自分の髪の扱い方がわかる毎日','さわりたくなる髪','頭も心も軽くなる','自分の髪に、もう迷わない毎日'], num:['プラス20分','1日ワンプッシュ','+10分','+20分','5秒']};
   Object.entries(OLD).forEach(([f,list])=>{ if(list.includes(state.v[f])) state.v[f]=preset(state.v)[f]; });
   state.pulse=true; writeForm(); maybeGen(); showThumbs();
-  { const ld0=load(); const nb=document.querySelector('#form .q[data-q="name"]'); if(ld0 && String(ld0.name||'').trim() && nb && !nb.querySelector('.restored')){ /* 前の答えが残っていることを知らせます（ほかの人が使った名前が入ったままにならないように） */
-    const p=document.createElement('p'); p.className='help restored'; p.style.cssText='margin:6px 0 0;padding:6px 10px;background:#fff6e5;border-radius:8px;font-size:12.5px';
-    p.innerHTML='この端末で前回入れた名前を残しています。新しく作るときは、名前を書き換えるか <button type="button" class="btn ghost" style="padding:2px 10px;font-size:12px">最初からやり直す</button>'; p.querySelector('button').onclick=()=>$('#btnClear').click(); nb.appendChild(p);
-    nb.querySelector('input[name="name"]')?.addEventListener('input',()=>p.remove(),{once:true}); } }
   $('#form').addEventListener('click',e=>{ const cb=e.target.closest('[data-cut]'); if(cb){ const nm=cb.dataset.cutfor||'imgMain', k=cb.dataset.cut; k==='raw'?undoCut(nm):k==='frame'?doFrame(nm):k==='studio'?doStudio(nm):k==='cutonly'?(state.imgs[nm]=state.cutImg[nm],state.cutSt[nm]='done',showThumbs(),render()):doCut(nm); return; } const b=e.target.closest('[data-rm]'); if(!b) return; if(state.raw) delete state.raw[b.dataset.rm]; if(state.cutSt) delete state.cutSt[b.dataset.rm]; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
   const form=$('#form');
   form.addEventListener('input',e=>{ const tm=/^f_(\w+)_txt$/.exec(e.target.id||''); if(tm&&(tm[1]==='color'||tm[1]==='bgColor')){ const c=parseColor(e.target.value); if(c){ state.v[tm[1]]=c; state.v[onKey(tm[1])]=true; writeForm(); save(); render(); } } });
@@ -5358,7 +5357,7 @@ function init(){
   $('#btnPdf').onclick=exportPDF;
   $('#btnSave').onclick=()=>{ const blob=new Blob([JSON.stringify({answers:state.v,edits:state.edits,logos:keptImgs()},null,2)],{type:'application/json'}); saveBlob(`POP回答_${(state.v.name||'').replace(/[\\/:*?"<>|\s]/g,'')}.json`, blob); };
   $('#loadFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); { const an=d.answers||d; state.v={...defaults(),...an}; if(!an._unset) state.v._unset=[]; } state.edits=d.edits||{}; Object.assign(state.imgs,d.logos||{}); showThumbs(); writeForm(); save(); render(); }catch(err){ showMsg('このファイルは読み込めませんでした。「回答をファイルに保存」で作ったファイルを選んでください。'); } }; r.readAsText(f); };
-  $('#btnClear').onclick=()=>{ document.querySelectorAll('#form .restored').forEach(e=>e.remove()); state.v=defaults(); state.other=null; state._bInit=false; state.vB=null; state.vF=null; state.side='F'; try{ localStorage.removeItem('popmaker.vb'); }catch(e){} state.imgs={}; state.replica=null; state.rgeo={}; state.rsel=''; state.edits={}; document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=''); document.querySelectorAll('input[type=file]').forEach(i=>i.value=''); writeForm(); save(); render(); };
+  $('#btnClear').onclick=()=>{ state.v=defaults(); state.other=null; state._bInit=false; state.vB=null; state.vF=null; state.side='F'; try{ sessionStorage.removeItem('popmaker.vb'); }catch(e){} state.imgs={}; state.replica=null; state.rgeo={}; state.rsel=''; state.edits={}; document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=''); document.querySelectorAll('input[type=file]').forEach(i=>i.value=''); writeForm(); save(); render(); };
   window.addEventListener('resize',fitStage);
   render();
   if(document.fonts) document.fonts.ready.then(()=>render());
