@@ -2613,6 +2613,15 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .cmp.c3 .c{padding:calc(var(--u)*3) calc(var(--u)*3.6)}
 .pop .cmp.c3 .c p{font-size:calc(var(--u)*3);line-height:1.55}
 .pop .cmp.c3 .c .pr{font-size:calc(var(--u)*5.6)}
+/* 比較型：カードを中身の高さにして、紙面全体の文字を大きくして埋めます（カードの中だけが空くのを防ぐ。SHOTA氏 2026/12/24） */
+.pop .body.cmpb:not(.fmeas) .cmp .c .pr{margin-top:auto}
+.pop.P .body.cmpb .mid{flex:0 0 auto}.pop.P .body.cmpb .cmp{flex:none;grid-auto-rows:auto}
+.pop .body.cmpb .cmp .c{justify-content:flex-start}
+.pop .body.cmpb .cmp .c h4{font-size:calc(var(--u)*7.4)}.pop .body.cmpb .cmp .c p{font-size:calc(var(--u)*4.6);line-height:1.6;color:var(--p-ink)}
+.pop .body.cmpb .cmp .c .k{font-size:calc(var(--u)*3.8)}.pop .body.cmpb .cmp .c .pr{font-size:calc(var(--u)*6.4);padding-top:0}
+.pop .body.cmpb .cmp.c3 .c h4{font-size:calc(var(--u)*6)}.pop .body.cmpb .cmp.c3 .c p{font-size:calc(var(--u)*3.8)}
+.pop.P .body.cmpb .cmp .c{display:grid;grid-template-columns:1fr auto;column-gap:calc(var(--u)*5);row-gap:calc(var(--u)*1.2);align-items:end}
+.pop.P .body.cmpb .bot{grid-template-columns:1fr;gap:calc(var(--u)*4)}.pop.P .body.cmpb .cmp .c>*{grid-column:1}.pop.P .body.cmpb .cmp .c .pr{grid-column:2;grid-row:1 / span 3;align-self:end;margin:0}
 .pop .cmp .c .pr{margin-top:auto;font-family:var(--p-latin);font-size:calc(var(--u)*7);color:var(--p-accent);text-align:right;padding-top:calc(var(--u)*1)}
 .pop .foot{display:flex;justify-content:space-between;align-items:flex-end;margin-top:calc(var(--u)*4);font-size:calc(var(--u)*2.4);color:var(--p-sub);letter-spacing:.12em;position:relative;z-index:1;gap:4mm}
 .pop.L.mirror .vert{right:auto;left:calc(var(--u)*4.2);transform:translate(-50%,-50%) rotate(-90deg)}
@@ -2789,12 +2798,13 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.perk .pstep i{font-style:normal;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3)}
 .pop .body.perk .pplus{text-align:center;color:var(--p-accent);font-size:calc(var(--u)*4.4);font-weight:800;line-height:1}
 .pop .body.perk .pgift{flex:1.1;min-width:0;position:relative;background:var(--p-accent);color:var(--p-onaccent,#fff);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*4) calc(var(--u)*3.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);text-align:center}
+.pop.L .body.perk .pgift{padding-left:calc(var(--u)*5);padding-right:calc(var(--u)*5)}
 .pop .body.perk .pgift svg{width:calc(var(--u)*11);height:calc(var(--u)*11);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 .pop .body.perk .pgl{font-size:calc(var(--u)*3);font-weight:800;letter-spacing:.3em;border:1px solid currentColor;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*2.6)}
 .pop .body.perk .pgt{font-family:var(--p-display);font-size:calc(var(--u)*5.2);font-weight:800;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
 .pop .body.perk .pgt em{font-style:normal;background:none;color:inherit;border-bottom:calc(var(--u)*.5) solid rgba(255,255,255,.6)}
 .pop .body.perk .pterm{display:flex;align-items:center;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*4.4)}
-.pop .body.perk .pstep>div{word-break:auto-phrase}
+.pop.L .body.perk .psteps{flex:1.6}.pop .body.perk .pstep>div{word-break:normal;line-break:strict} /* auto-phrase だと「白｜髪ぼかし…」のように切れたため（2026/12/24） */
 .pop .body.perk .pterm>span{flex:none;background:var(--p-ink);color:#fff;font-size:calc(var(--u)*2.8);font-weight:700;letter-spacing:.2em;padding:calc(var(--u)*.6) calc(var(--u)*1.8);border-radius:calc(var(--u)*.6)}
 .pop .body.perk .pterm b{font-weight:800;white-space:nowrap}
 .pop .body.perk .pterm .blank.s{width:calc(var(--u)*7);height:calc(var(--u)*4.6);margin:0 calc(var(--u)*.6)}.pop .body.perk .pterm .blank.xs{width:calc(var(--u)*4);height:calc(var(--u)*4.6)}
@@ -2837,11 +2847,11 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.ill .istep{flex:1;min-width:0;background:var(--p-card);border-radius:calc(var(--u)*2.6);display:flex;flex-direction:column;align-items:center;padding:calc(var(--u)*3);gap:calc(var(--u)*2);box-shadow:0 1px 4px rgba(0,0,0,.06)}
 .pop .body.ill .isn{align-self:flex-start;font-family:var(--p-latin);font-weight:700;font-size:calc(var(--u)*4.4);letter-spacing:.08em;color:var(--p-accent)}
 .pop .body.ill .istep svg{flex:1;min-height:0;width:80%;max-height:calc(var(--u)*62)}
-.pop .body.ill .istep p{font-size:calc(var(--u)*3.6);line-height:1.6;text-align:center;font-weight:600;color:var(--p-ink)}
+.pop .body.ill .istep p{font-size:calc(var(--u)*4.6);line-height:1.6;text-align:center;font-weight:600;color:var(--p-ink)}
 .pop .body.ill .iarw{align-self:center;font-size:calc(var(--u)*5);color:var(--p-accent2)}
 .pop .body.ill.ip .istory{gap:calc(var(--u)*1.4)}.pop .body.ill.ip .imid{flex:.55}.pop .body.ill.ip .iprod{width:calc(var(--u)*20);height:calc(var(--u)*20)}.pop .body.ill.ip .iarr{width:calc(var(--u)*14)}.pop .body.ill.ip .ibub{font-size:calc(var(--u)*2.8);padding:calc(var(--u)*1.2) calc(var(--u)*2.4)}.pop .body.ill.ip .ilbl{font-size:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*2.4)}.pop .body.ill.ip .ifig svg{max-width:70%}.pop .body.ill.ip .ibub.b1{top:4%}.pop .body.ill.ip .ibub.b2{top:auto;bottom:34%;right:0}.pop .body.ill.ip .ibub.b3{bottom:2%}
 .pop .body.ill.ip .icards{grid-template-columns:1fr}
-.pop .body.ill.ip .isteps{flex-direction:column}.pop .body.ill.ip .istep{display:grid;grid-template-columns:calc(var(--u)*40) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--u)*4);align-items:center;padding:calc(var(--u)*2.4) calc(var(--u)*4)}.pop .body.ill.ip .isn{grid-column:1/3}.pop .body.ill.ip .istep svg{width:100%;height:100%;max-height:calc(var(--u)*30)}.pop .body.ill.ip .istep p{text-align:left;font-size:calc(var(--u)*4.2)}.pop .body.ill.ip .iarw{transform:rotate(90deg);font-size:calc(var(--u)*3.6)}
+.pop .body.ill.ip .isteps{flex-direction:column}.pop .body.ill.ip .istep{display:grid;grid-template-columns:calc(var(--u)*40) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--u)*4);align-items:center;padding:calc(var(--u)*2.4) calc(var(--u)*4)}.pop .body.ill.ip .isn{grid-column:1/3}.pop .body.ill.ip .istep svg{width:100%;height:100%;max-height:calc(var(--u)*30)}.pop .body.ill.ip .istep p{text-align:left;font-size:calc(var(--u)*5.4);line-height:1.6}.pop .body.ill.ip .iarw{transform:rotate(90deg);font-size:calc(var(--u)*3.6)}
 .pop[data-type="ilba"] .deco,.pop[data-type="ilstep"] .deco{display:none}
 #stage .pop .body.ill .ibub,.pop .body.ill .ibub{border-radius:999px}
 .pop .body.ill .bot.one .grp{display:grid;grid-template-columns:1.2fr 1fr;gap:calc(var(--u)*3);align-items:stretch}
@@ -4083,7 +4093,7 @@ function popHTML(v, vt, withPrice){
       const cards=`<div class="cmp${opts.length>2?' c3':''}${v.baseText&&v.base==='ある'?' grow':''}">${opts.map((o,i)=>`<div class="c"><span class="k">${esc(o[3]||'Course '+String.fromCharCode(65+i))}</span>${ed(k+'on'+i,esc(o[0]||''),'h4','')}${ed(k+'od'+i,esc(o[1]||''),'p','')}<div class="pr">¥${withPrice&&o[2]?esc(o[2]):'<span class="blank"></span>'}</div></div>`).join('')}</div>`;
       body = P ? `${top}<div class="mid">${cards}</div>${bn?`<div class="bot"><div class="grp">${bn}</div><div class="grp">${cta}</div></div>`:`<div class="bot one">${cta}</div>`}`
                : `${top}${cards}<div class="bot" style="align-items:center"><div>${nickEl&&ben.length>2?bn.replace(/<div class="b"><div class="n">03[\s\S]*$/,'</div>'):bn}</div>${cta}</div>`;
-      return wrap(v, vt, t, vs, cs, `<div class="body ${P?'':'full'}">${body}</div>`, eyeTxt, orb);
+      return wrap(v, vt, t, vs, cs, `<div class="body ${P?'':'full'} cmpb">${body}</div>`, eyeTxt, orb);
     }
   }
   return wrap(v, vt, t, vs, cs, `<div class="body">${body}</div>`, eyeTxt, orb);
@@ -4568,7 +4578,7 @@ function menuPOP(v, vt, withPrice, t, vs, k, P, eyeTxt){
 function fitFill(root){
   /* 空きが大きい所は文字を大きく、はみ出す所は小さくして、紙面いっぱいに収めます（[対象, 最大倍率]） */
   const T=[['.pop .body.sol.nop.sw .sl',1.45],['.pop .body.sol.nop.sw .nreason',1.2],['.pop .body.story.noimg .ssolt',1.3],
-    ['.pop .body.bold.bw .br',1.35],['.pop .body.story.qa .qmain',1.5],['.pop .body.story.perk .pmain',1.7],['.pop .body.bold.bp .br',1.25],['.pop.L .colB.chkB',1.8],['.pop.L .colB.prodB',1.3],['.pop.L .colA',1],['.pop.L .colB',1]];
+    ['.pop .body.bold.bw .br',1.35],['.pop .body.story.qa .qmain',1.5],['.pop .body.story.perk .pmain',1.7],['.pop .body.bold.bp .br',1.25],['.pop.L .colB.chkB',1.8],['.pop.L .colB.prodB',1.3],['.pop .body.cmpb',1.6],['.pop.P[data-type="check"] .mid > .grp:only-child',1.45],['.pop.L .colA',1],['.pop.L .colB',1]];
   const done=new Set();
   T.forEach(([sel,mx])=>root.querySelectorAll(sel).forEach(el=>{ if(done.has(el)) return; done.add(el);
   el.style.removeProperty('--u'); el.classList.add('fmeas');
