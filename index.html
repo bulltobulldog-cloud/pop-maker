@@ -2783,7 +2783,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.qa .qa1 p em{font-style:normal;font-weight:800;color:var(--p-accent);background:none}
 .pop .body.qa i{font-style:normal;flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--p-latin);font-size:calc(var(--u)*3.2);font-weight:700;line-height:1}
 .pop .body.qa .qq i{background:var(--p-ink);color:#fff}.pop .body.qa .qa1 i{background:var(--p-accent);color:var(--p-onaccent,#fff)}
-.pop .body.qa.sw.ph .qrow{flex-direction:column;gap:calc(var(--u)*1.6)}.pop .body.qa.sw.ph .qcard{flex:none;flex-direction:row;gap:calc(var(--u)*2)}.pop .body.qa.sw.ph .qq{flex:0 0 40%}.pop .body.qa.sw.ph .qa1{flex:1;min-width:0}
+.pop .body.qa.sw.wph .qrow{flex-direction:column;gap:calc(var(--u)*1.6)}.pop .body.qa.sw.wph .qcard{flex:none;flex-direction:row;gap:calc(var(--u)*2)}.pop .body.qa.sw.wph .qq{flex:0 0 40%}.pop .body.qa.sw.wph .qa1{flex:1;min-width:0}
 .pop .body.qa.sp .qcard{flex:none;flex-direction:row;gap:calc(var(--u)*2)}.pop .body.qa.sp .qq{flex:0 0 44%}.pop .body.qa.sp .qa1{flex:1;min-width:0}
 /* 特典の流れ型 */
 .pop .body.perk .pin{display:flex;gap:calc(var(--u)*3.2);align-items:stretch}
@@ -2802,7 +2802,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop.L .body.perk .pgift{padding-left:calc(var(--u)*5);padding-right:calc(var(--u)*5)}
 .pop .body.perk .pgift svg{width:calc(var(--u)*11);height:calc(var(--u)*11);fill:none;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 .pop .body.perk .pgl{font-size:calc(var(--u)*3);font-weight:800;letter-spacing:.3em;border:1px solid currentColor;border-radius:99px;padding:calc(var(--u)*.4) calc(var(--u)*2.6)}
-.pop .body.perk .pgt{font-family:var(--p-display);font-size:calc(var(--u)*5.2);font-weight:800;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
+.pop .body.perk .pgift{container-type:inline-size}.pop .body.perk .pgt{font-family:var(--p-display);font-size:min(calc(var(--u)*5.2),11cqi);font-weight:800;line-height:1.4;text-wrap:balance;word-break:auto-phrase}
 .pop .body.perk .pgt em{font-style:normal;background:none;color:inherit;border-bottom:calc(var(--u)*.5) solid rgba(255,255,255,.6)}
 .pop .body.perk .pterm{display:flex;align-items:center;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*4.4)}
 .pop.L .body.perk .psteps{flex:1.6}.pop .body.perk .pstep>div{word-break:normal;line-break:strict} /* auto-phrase だと「白｜髪ぼかし…」のように切れたため（2026/12/24） */
@@ -4445,7 +4445,7 @@ function qaPOP(v, vt, t, vs, k, P, withPrice, price, cta){
   const lead=`<div class="qlead"><span>お客様から、よくいただく質問です</span></div>`;
   const main=`<div class="qmain">${P?`${img||nm?`<div class="qtop">${img}${nm}</div>`:''}${lead}${cards}`:`<div class="qin">${img?`<div class="qside">${img}${nm}</div>`:''}<div class="qbody">${img?'':nm}${lead}${cards}</div></div>`}</div>`;
   const foot=`<div class="sfoot">${price}${cta}${qrBlock(v)}</div>`;
-  return wrap(v, vt, t, vs, cs, `<div class="body story qa ${P?'sp':'sw'}${img?' ph':''}">${head}${main}${foot}</div>`, '', '');
+  return wrap(v, vt, t, vs, cs, `<div class="body story qa ${P?'sp':'sw'}${img?' wph':''}">${head}${main}${foot}</div>`, '', '');
 }
 // 特典の流れ型（メーカーPOPのキャンペーンから）：「これをすると → これがもらえる」を矢印で見せ、期間をはっきり書きます
 function perkPOP(v, vt, t, vs, k, P, withPrice, price, cta){
@@ -4464,7 +4464,7 @@ function perkPOP(v, vt, t, vs, k, P, withPrice, price, cta){
   const arw=`<div class="sarw">${P?'▼':'▶'}</div>`;
   const main=`<div class="pmain"><div class="pin">${img||nmEl?`<div class="pside">${img}${nmEl}</div>`:''}<div class="pflow">${steps}${arw}${gv}</div></div></div>`;
   const foot=`<div class="sfoot">${tm}<div class="grp">${price}${cta}</div>${qrBlock(v)}</div>`;
-  return wrap(v, vt, t, vs, cs, `<div class="body story perk ${P?'sp':'sw'}${img?' ph':''}">${head}${main}${foot}</div>`, '', '');
+  return wrap(v, vt, t, vs, cs, `<div class="body story perk ${P?'sp':'sw'}${img?' wph':''}">${head}${main}${foot}</div>`, '', '');
 }
 // 商品写真がないときの「商品のイラスト」：名前から容器の形を選び、ラベルに商品名を入れます（人の顔より、何の商品かが伝わるため）
 function prodIll(v){
@@ -4586,7 +4586,10 @@ function fitFill(root){
   const done=new Set();
   T.forEach(([sel,mx])=>root.querySelectorAll(sel).forEach(el=>{ if(done.has(el)) return; done.add(el);
   el.style.removeProperty('--u'); el.classList.add('fmeas');
-  const need=()=>{ const cs=getComputedStyle(el), g=parseFloat(cs.rowGap)||0, kids=[...el.children].filter(c=>c.offsetParent!==null||c.offsetHeight); return kids.reduce((a,c)=>a+c.offsetHeight,0)+g*Math.max(0,kids.length-1); };
+  /* 文字を大きくしたとき、言葉が箱の横幅に収まらず端にくっつく（はみ出す）なら、そこで止めます（2026/12/24 特典の箱で見つかった） */
+  const wideSet=()=>new Set([...el.querySelectorAll('*')].filter(x=>{ if(!(x.clientWidth>0)) return false; if(x.scrollWidth>x.clientWidth+1) return true; const pa=x.parentElement; if(!pa||pa===el.parentElement) return false; const pc=getComputedStyle(pa); const inner=pa.clientWidth-(parseFloat(pc.paddingLeft)||0)-(parseFloat(pc.paddingRight)||0); return getComputedStyle(x).position!=='absolute' && x.offsetWidth>inner+1; }));
+  const wide0=wideSet();
+  const need=()=>{ const cs=getComputedStyle(el), g=parseFloat(cs.rowGap)||0, kids=[...el.children].filter(c=>c.offsetParent!==null||c.offsetHeight); const h=kids.reduce((a,c)=>a+c.offsetHeight,0)+g*Math.max(0,kids.length-1); for(const x of wideSet()) if(!wide0.has(x)) return 1e9; return h; };
   const room=el.clientHeight-1; let f=1;
   const setF=x=>el.style.setProperty('--u',`calc(var(--short) / 180 * ${x})`);
   if(room>20 && need()<=room){ while(f+.03<=mx){ const nf=+(f+.03).toFixed(2); setF(nf); if(need()>room){ break; } f=nf; } }
