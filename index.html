@@ -2738,6 +2738,11 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .sico svg{width:calc(var(--u)*20);height:calc(var(--u)*20)}
 .pop .body.story.sp .sico{display:none}
 .pop .body.story.sw .s-cause{flex:.85}
+.pop .body.story.sw .s-worry ul{gap:calc(var(--u)*2.2)}.pop .body.story.sw .s-worry li{font-size:calc(var(--u)*4.2)}
+.pop .body.story.sw .sfig svg{max-height:calc(var(--u)*60);max-width:92%}
+.pop .body.story.sw .szh{font-size:calc(var(--u)*5)}.pop .body.story.sw .szd{font-size:calc(var(--u)*3.8)}
+.pop .body.story.sw .sico svg{width:calc(var(--u)*34);height:calc(var(--u)*34)}
+/* 横向き：①②の空きを、文字と絵を大きくして埋めます（SHOTA氏 2026/12/24） */
 .pop .body.story.aft .ssolt{justify-content:center;gap:calc(var(--u)*2.4)}
 .pop .body.story.aft .snm{font-size:calc(var(--u)*7.2)}.pop .body.story.aft .snm.l1{font-size:calc(var(--u)*6.4)}.pop .body.story.aft .snm.l2{font-size:calc(var(--u)*5.4)}
 .pop .body.story.aft .ssub{font-size:calc(var(--u)*3.4)}
@@ -5294,6 +5299,10 @@ function init(){
   const OLD={nick:['艶髪チャージ','朝ワンプッシュ艶オイル','ご褒美リセットスパ','髪の健康診断','ほめ髪トリートメント','ほめ髪オイル','とろける頭スパ','髪のトリセツ'], want:['朝、手ぐしでまとまる髪','サロン帰りの手ざわりが続く髪','頭も気持ちも軽くなる帰り道','自分の髪の扱い方がわかる毎日','さわりたくなる髪','頭も心も軽くなる','自分の髪に、もう迷わない毎日'], num:['プラス20分','1日ワンプッシュ','+10分','+20分','5秒']};
   Object.entries(OLD).forEach(([f,list])=>{ if(list.includes(state.v[f])) state.v[f]=preset(state.v)[f]; });
   state.pulse=true; writeForm(); maybeGen(); showThumbs();
+  { const ld0=load(); const nb=document.querySelector('#form .q[data-q="name"]'); if(ld0 && String(ld0.name||'').trim() && nb && !nb.querySelector('.restored')){ /* 前の答えが残っていることを知らせます（ほかの人が使った名前が入ったままにならないように） */
+    const p=document.createElement('p'); p.className='help restored'; p.style.cssText='margin:6px 0 0;padding:6px 10px;background:#fff6e5;border-radius:8px;font-size:12.5px';
+    p.innerHTML='この端末で前回入れた名前を残しています。新しく作るときは、名前を書き換えるか <button type="button" class="btn ghost" style="padding:2px 10px;font-size:12px">最初からやり直す</button>'; p.querySelector('button').onclick=()=>$('#btnClear').click(); nb.appendChild(p);
+    nb.querySelector('input[name="name"]')?.addEventListener('input',()=>p.remove(),{once:true}); } }
   $('#form').addEventListener('click',e=>{ const cb=e.target.closest('[data-cut]'); if(cb){ const nm=cb.dataset.cutfor||'imgMain', k=cb.dataset.cut; k==='raw'?undoCut(nm):k==='frame'?doFrame(nm):k==='studio'?doStudio(nm):k==='cutonly'?(state.imgs[nm]=state.cutImg[nm],state.cutSt[nm]='done',showThumbs(),render()):doCut(nm); return; } const b=e.target.closest('[data-rm]'); if(!b) return; if(state.raw) delete state.raw[b.dataset.rm]; if(state.cutSt) delete state.cutSt[b.dataset.rm]; delete state.imgs[b.dataset.rm]; const inp=$('#f_'+b.dataset.rm); if(inp) inp.value=''; showThumbs(); save(); render(); });
   const form=$('#form');
   form.addEventListener('input',e=>{ const tm=/^f_(\w+)_txt$/.exec(e.target.id||''); if(tm&&(tm[1]==='color'||tm[1]==='bgColor')){ const c=parseColor(e.target.value); if(c){ state.v[tm[1]]=c; state.v[onKey(tm[1])]=true; writeForm(); save(); render(); } } });
@@ -5339,7 +5348,7 @@ function init(){
   $('#btnPdf').onclick=exportPDF;
   $('#btnSave').onclick=()=>{ const blob=new Blob([JSON.stringify({answers:state.v,edits:state.edits,logos:keptImgs()},null,2)],{type:'application/json'}); saveBlob(`POP回答_${(state.v.name||'').replace(/[\\/:*?"<>|\s]/g,'')}.json`, blob); };
   $('#loadFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); { const an=d.answers||d; state.v={...defaults(),...an}; if(!an._unset) state.v._unset=[]; } state.edits=d.edits||{}; Object.assign(state.imgs,d.logos||{}); showThumbs(); writeForm(); save(); render(); }catch(err){ showMsg('このファイルは読み込めませんでした。「回答をファイルに保存」で作ったファイルを選んでください。'); } }; r.readAsText(f); };
-  $('#btnClear').onclick=()=>{ state.v=defaults(); state.other=null; state._bInit=false; state.vB=null; state.vF=null; state.side='F'; try{ localStorage.removeItem('popmaker.vb'); }catch(e){} state.imgs={}; state.replica=null; state.rgeo={}; state.rsel=''; state.edits={}; document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=''); document.querySelectorAll('input[type=file]').forEach(i=>i.value=''); writeForm(); save(); render(); };
+  $('#btnClear').onclick=()=>{ document.querySelectorAll('#form .restored').forEach(e=>e.remove()); state.v=defaults(); state.other=null; state._bInit=false; state.vB=null; state.vF=null; state.side='F'; try{ localStorage.removeItem('popmaker.vb'); }catch(e){} state.imgs={}; state.replica=null; state.rgeo={}; state.rsel=''; state.edits={}; document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=''); document.querySelectorAll('input[type=file]').forEach(i=>i.value=''); writeForm(); save(); render(); };
   window.addEventListener('resize',fitStage);
   render();
   if(document.fonts) document.fonts.ready.then(()=>render());
