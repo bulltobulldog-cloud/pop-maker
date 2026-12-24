@@ -4614,6 +4614,11 @@ function noOrphan(root){
       { const n=end.n; let ps=n.previousSibling; while(ps&&ps.nodeName==='WBR') ps=ps.previousSibling; if(last[0].n===n && last[0].i===0 && ps && ps.nodeType===1 && ps.textContent.length<=12 && !(ps.classList&&ps.classList.contains('nwr'))){ /* 強調（線つき）の言葉と、そのあとの短い行をいっしょに次の行へ */ const after=n.splitText(end.i+1); const sp=document.createElement('span'); sp.className='nwr'; sp.style.whiteSpace='nowrap'; ps.replaceWith(sp); sp.append(ps, n); continue; } }
       if(el.classList.contains('catch')){ const cs=parseFloat(getComputedStyle(el).getPropertyValue('--cs'))||10; el.style.setProperty('--cs',(cs*.96).toFixed(2)); continue; }
       return; } })();
+    if(el.classList.contains('catch') && SEG_JA){ /* 見出しが言葉の途中（例：「目｜立つ」）で改行されたら、その言葉ごと次の行へ送ります（2026/12/24） */
+      for(let t=0;t<3;t++){ const lines=lineInfo(el); if(!lines||lines.length<2) break; let fixed=false;
+        for(let k=1;k<lines.length && !fixed;k++){ const A=lines[k-1].c[lines[k-1].c.length-1], B=lines[k].c[0]; if(A.n!==B.n) continue; const txt=A.n.data;
+          for(const g of SEG_JA.segment(txt)){ const st=g.index, en=g.index+g.segment.length; if(st<=A.i && en>B.i){ if(g.isWordLike && en-st<=8 && /^[\p{Script=Han}\p{Script=Katakana}\p{Script=Hiragana}ー]+$/u.test(g.segment)){ const mid=A.n.splitText(st); mid.splitText(en-st); const sp=document.createElement('span'); sp.className='nwr'; sp.style.whiteSpace='nowrap'; mid.replaceWith(sp); sp.appendChild(mid); fixed=true; } break; } } }
+        if(!fixed) break; } }
     if(el.classList.contains('catch') && el.querySelector('span.nwr')){ let n=0; while(n++<30 && el.scrollWidth>el.clientWidth+1){ const cs=parseFloat(getComputedStyle(el).getPropertyValue('--cs'))||10; el.style.setProperty('--cs',(cs*.96).toFixed(2)); } } /* 包んだ言葉がはみ出すときは、見出しを少し小さくします */
   }); }
 function fitCatch(root){ root.querySelectorAll('.pop .catch').forEach(el=>{ el.style.removeProperty('--cs'); el.style.overflowWrap=''; el.classList.remove('wrapok');
