@@ -3881,7 +3881,7 @@ function useReplica(v){ return v.base==='ある' && v.baseMode!=='型だけ' && 
 function curF(){ return state.side==='B' ? (state.vF||state.v) : state.v; }
 function curB(){ return state.side==='B' ? state.v : state.vB; }
 function hasBack(F){ return F.backSide==='作る'; }
-function newBack(F){ return {...defaults(), size:F.size, mood:F.mood, user:F.user, maker:F.maker, shopLogo:F.shopLogo, brand:F.brand, color:F.color, colorOn:F.colorOn, base:'ない', backSide:'作らない', _isBack:true, _c1:1}; }
+function newBack(F){ const o={...defaults(), size:F.size, photo:F.photo, mood:F.mood, user:F.user, maker:F.maker, shopLogo:F.shopLogo, brand:F.brand, color:F.color, colorOn:F.colorOn, base:'ない', backSide:'作らない', _isBack:true, _c1:1}; /* 写真を使うかは表の答えを引き継ぎます（表で「使わない」なら裏も写真なしの形から） */ if(!(F._unset||[]).includes('photo')) o._unset=(o._unset||[]).filter(k=>k!=='photo'); return o; }
 const SIDEKEYS=['imgs','replica','pdfText','rgeo'];
 function sideOther(){ return state.other||(state.other={imgs:{},replica:null,pdfText:{},rgeo:{}}); }
 // 表面・裏面で、画像やベースの読み込み結果を別々に持ちます。もう片面のものを一時的に差し替えて実行します
@@ -5360,8 +5360,8 @@ function init(){
   if(inViewer()){ $('#btnPdf').textContent='PDFで保存'; const tp=$('#tipTxt'); if(tp) tp.textContent='POPの文字はクリックするとその場で直せます。PDF・PNGは保存ボタンから端末に保存できます（インターネット接続が必要です）。'; }
   $('#btnPng').onclick=exportPNG;
   $('#btnPdf').onclick=exportPDF;
-  $('#btnSave').onclick=()=>{ const blob=new Blob([JSON.stringify({answers:state.v,edits:state.edits,logos:keptImgs()},null,2)],{type:'application/json'}); saveBlob(`POP回答_${(state.v.name||'').replace(/[\\/:*?"<>|\s]/g,'')}.json`, blob); };
-  $('#loadFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); { const an=d.answers||d; state.v={...defaults(),...an}; if(!an._unset) state.v._unset=[]; } state.edits=d.edits||{}; Object.assign(state.imgs,d.logos||{}); showThumbs(); writeForm(); save(); render(); }catch(err){ showMsg('このファイルは読み込めませんでした。「回答をファイルに保存」で作ったファイルを選んでください。'); } }; r.readAsText(f); };
+  $('#btnSave').onclick=()=>{ const fr=curF(), bk=curB(); const blob=new Blob([JSON.stringify({answers:fr,back:bk||null,edits:state.side==='B'?{}:state.edits,logos:keptImgs()},null,2)],{type:'application/json'}); /* 表面と裏面の答えを両方保存します（次に開いたときの続きはこのファイルから） */ saveBlob(`POP回答_${(fr.name||'').replace(/[\\/:*?"<>|\s]/g,'')}.json`, blob); };
+  $('#loadFile').onchange=e=>{ const f=e.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(state.side==='B') switchSide('F'); { const an=d.answers||d; state.v={...defaults(),...an}; delete state.v._isBack; if(!an._unset) state.v._unset=[]; } state.vF=null; state.vB=d.back?{...defaults(),...d.back,_isBack:true}:null; if(state.vB) state._bInit=true; state.edits=d.edits||{}; Object.assign(state.imgs,d.logos||{}); showThumbs(); writeForm(); save(); render(); }catch(err){ showMsg('このファイルは読み込めませんでした。「回答をファイルに保存」で作ったファイルを選んでください。'); } }; r.readAsText(f); };
   $('#btnClear').onclick=()=>{ state.v=defaults(); state.other=null; state._bInit=false; state.vB=null; state.vF=null; state.side='F'; try{ sessionStorage.removeItem('popmaker.vb'); }catch(e){} state.imgs={}; state.replica=null; state.rgeo={}; state.rsel=''; state.edits={}; document.querySelectorAll('.thumbs').forEach(t=>t.innerHTML=''); document.querySelectorAll('input[type=file]').forEach(i=>i.value=''); writeForm(); save(); render(); };
   window.addEventListener('resize',fitStage);
   render();
