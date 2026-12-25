@@ -3181,9 +3181,9 @@ const QUESTIONS = [
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>!baseOn(v),
-   help:'選ぶと、合った案を作ります。「必要性を伝える」は、なぜケアが必要かを伝えるPOPです。',
-   options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], def:'メニュー紹介',
-   sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内）タイトルに入ります', type:'text', showIf:v=>v.purpose==='その他'}]},
+   help:'選ぶと、合った案を作ります。「必要性を伝える」は、なぜケアが必要かを伝えるPOPです。どれにも当てはまらないとき（スタッフのおすすめ・季節のご案内・ご相談受付中など）は「自由に作る」を選び、どんなPOPかを書いてください。',
+   options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], optLabel:{'その他':'自由に作る'}, def:'メニュー紹介',
+   sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内、ご相談受付中）書いた言葉がPOPのタイトルになります。空欄なら「おすすめのご案内」で作ります', type:'text', showIf:v=>v.purpose==='その他'}]},
   {sec:'A', id:'user', label:'お店として使いますか？個人で使いますか？', type:'radio', showIf:v=>false,
    help:'個人で使う場合は「〇〇のおすすめ」として、お名前や顔写真を入れられます。',
    options:['お店で使う','個人で使う'], def:'お店で使う',
@@ -3517,6 +3517,8 @@ PRESETS['必要性を伝える'] = {
 PRESETS['その他'] = {
     badges:['スタッフのおすすめ','お気軽にどうぞ','この季節のおすすめ'],
     appeal:'', name:'おすすめのご案内', worry:'', want:'', nick:'', num:'', feel:'', nicks:[],
+    qas:'どんな内容ですか？｜{name}は、スタッフがていねいにご案内します。くわしくはお気軽にお声がけください\nはじめてでも大丈夫？｜もちろんです。はじめての方も、お気軽にどうぞ\n相談だけでもいいですか？｜はい、ご相談だけでもOKです。気になることを、何でもお聞きください',
+    cause:'気になっていても、【聞くきっかけがない】｜「聞いていいのかな」と迷って、そのままになりがちです。気軽に声をかけてください', /* 「自由に作る」は髪の悩みに決めつけない（2026/12/25） */
     copy:{'悩み共感型':'気になっていたこと、【ご相談ください】。','なりたい姿型':'毎日が、【ちょっと楽しくなる】。','問いかけ型':'【{name}】、もうご存じですか？','ネーミング型':'スタッフのおすすめ、【「{name}」】。','危機感型':'知らないままだと、【もったいない】かも。','タイミング型':'【この季節】に、ぜひ。','必要性型':'毎日のことだから、【いいもの】を。','正直型':'まずは、【聞くだけ】でも大丈夫です。'},
     sub:'', benefits:'スタッフがていねいにご案内します\nはじめての方もお気軽に\nご相談だけでもOKです',
     checks:'はじめての方\nもっと詳しく知りたい方\nスタッフに相談したい方', options:'コースA｜おすすめの内容をひとこと｜\nコースB｜おすすめの内容をひとこと｜',
@@ -3736,7 +3738,7 @@ function parseColor(t){ t=String(t||'').trim(); if(!t) return ''; let m=t.match(
   const k=Object.keys(COLOR_ALIAS).sort((a,b)=>b.length-a.length).find(a=>t.includes(a)); return k ? COLOR_SW.find(x=>x[0]===COLOR_ALIAS[k])[1] : ''; }
 function fieldHTML(f){
   const id='f_'+f.id;
-  if(f.type==='radio') return `<div class="chips" role="radiogroup">${(typeof f.options==='function'?f.options():f.options).map((o,i)=>{ const m=f.id==='mood'&&MOODS[o]; const sw=f.id==='mood'&&o==='おまかせ'?'<i class="sw" style="background:conic-gradient(#A4505A 0 25%,#1A1A1A 0 50%,#557038 0 75%,#E4F24A 0)"></i>':m?`<i class="sw" style="background:${m.bg}"><i style="background:${m.accent}"></i></i>`:''; return `<input type="radio" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${sw}${esc(o)}</label>`; }).join('')}</div>`;
+  if(f.type==='radio') return `<div class="chips" role="radiogroup">${(typeof f.options==='function'?f.options():f.options).map((o,i)=>{ const m=f.id==='mood'&&MOODS[o]; const sw=f.id==='mood'&&o==='おまかせ'?'<i class="sw" style="background:conic-gradient(#A4505A 0 25%,#1A1A1A 0 50%,#557038 0 75%,#E4F24A 0)"></i>':m?`<i class="sw" style="background:${m.bg}"><i style="background:${m.accent}"></i></i>`:''; return `<input type="radio" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}">${sw}${esc((f.optLabel&&f.optLabel[o])||o)}</label>`; /* 中の値はそのまま（前に保存した回答ファイルも読めるように）、画面の名前だけ変えます */ }).join('')}</div>`;
   if(f.type==='multi') return `<div class="chips multi">${f.options().map((o,i)=>`<input type="checkbox" name="${f.id}" id="${id}_${i}" value="${esc(o)}"><label for="${id}_${i}" title="${esc(COPY_TYPE_NOTES[o]||'')}">${esc(o)}</label>`).join('')}</div><p class="help" style="margin-top:6px">${Object.entries(COPY_TYPE_NOTES).map(([k,n])=>`<span class="ct"><b>${esc(k)}</b>：${esc(n)}</span>`).join('')}</p>`;
   if(f.type==='text') return `<input type="text" id="${id}" name="${f.id}" autocomplete="off"${f.ph?` placeholder="${esc(f.ph)}"`:''}>${f.suggest?`<div class="sugg" data-sugg="${f.id}"></div>`:''}`;
   if(f.type==='textarea') return `<textarea id="${id}" name="${f.id}" rows="${f.gen?5:3}"${f.ph?` placeholder="${esc(f.ph)}"`:''}></textarea>${f.suggest?`<div class="sugg" data-sugg="${f.id}"></div>`:''}`;
@@ -4439,7 +4441,9 @@ function qaList(v){
   const chk=lines(v.checks).filter(Boolean), cz=String(v.cause||p.cause||'').split(/[|｜]/).map(x=>x.replace(/【|】/g,'').trim()).filter(Boolean);
   const ben=lines(v.benefits).map(l=>l.split(/[|｜]/)[0].trim().replace(/[。]+$/,'')).filter(Boolean);
   const out=[];
-  if(chk[0]) out.push([`${chk[0].replace(/[。…]+$/,'')}のは、なぜ？`, (cz[0]?cz[0].replace(/[。]+$/,'')+'。':'')+(ben[0]?(/[にへ]$/.test(ben[0])?`${who}で、${ben[0]}。`:/(ます|です)$/.test(ben[0])||(/([ぁ-ゖ]|OK)$/.test(ben[0])&&!/さ$/.test(ben[0]))?`${who}は、${ben[0]}。`:`${who}は、${ben[0]}を目指します。`):'')]);
+  if(p.qas && !own.length){ const pq=lines(p.qas).map(l=>l.split(/[|｜]/).map(x=>x.trim().replace(/\{name\}/g,nm||'こちら'))).filter(a=>a[0]&&a[1]).slice(0,3); if(pq.length) return pq; }
+  /* 「〜のは、なぜ？」は悩みが動きや様子の言葉で終わるときだけ（「はじめての方のは、なぜ？」のような変な質問を作らない） */
+  if(chk[0] && /[うくぐすつぬぶむるいた]$/.test(chk[0].replace(/[。…]+$/,''))) out.push([`${chk[0].replace(/[。…]+$/,'')}のは、なぜ？`, (cz[0]?cz[0].replace(/[。]+$/,'')+'。':'')+(ben[0]?(/[にへ]$/.test(ben[0])?`${who}で、${ben[0]}。`:/(ます|です)$/.test(ben[0])||(/([ぁ-ゖ]|OK)$/.test(ben[0])&&!/さ$/.test(ben[0]))?`${who}は、${ben[0]}。`:`${who}は、${ben[0]}を目指します。`):'')]);
   if(ben.length>1) out.push(['いつものケアと、何がちがうの？', ben.slice(1,3).map(b=>b+'。').join('')]);
   const fw=chk.slice(1,3);
   if(fw.length) out.push(['どんな人に向いていますか？', fw.map(c=>`「${c.replace(/[。…]+$/,'')}」`).join('')+'という方に、とくにおすすめです。']);
