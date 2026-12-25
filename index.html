@@ -2547,8 +2547,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop{line-break:strict}
 .pop .catch{text-wrap:balance}.pop .bn .t,.pop .body.bold .bn div,.pop .chk li{text-wrap:pretty}
 .pop .catch em,.pop .em{font-style:normal;color:var(--p-accent)}
-/* ピンクの筆の線（売れる土台。どの型・どのテイストでも共通） */
-.pop .body:not(.need):not(.sol):not(.ill):not(.guide) .catch em,.pop .body.qrc .catch em{background:linear-gradient(90deg,rgba(255,95,162,.55) 0%,rgba(255,95,162,.5) 75%,rgba(255,95,162,.18) 94%,rgba(255,95,162,0) 100%) no-repeat 0 92%/100% .32em;padding:0 .08em}
+/* 白い箱（Q&Aのカード・吹き出し・声・QRの枠など）の中は、背景が暗いテイストでも暗い文字で読めるようにします（--pp-*は themeVars で計算。2026/12/25） */
+.pop .body.story .sst.s-sol,.pop .body.story .svq div,.pop .body.qa .qcard,.pop .body.ill .ibub,.pop .body.ill .iprod,.pop .body.sol .su,.pop .body.sol .svq div,.pop .body.sol.nop .spt,.pop .body.story .sph.empty,.pop .qr .qi:not(.none),.pop .qmid .qr .qi:not(.none),.pop .body.need .nbub{--p-ink:var(--pp-ink);--p-sub:var(--pp-sub);--p-accent:var(--pp-accent);--p-onaccent:var(--pp-on);--p-card:var(--pp-card);--p-panel:var(--pp-ink);--p-onpanel:#fff;--p-onpanel-rgb:255,255,255;color:var(--pp-ink)}
+/* 筆の線（売れる土台。どの型でも入れる。色はテイストごと＝--p-mark。2026/12/25 SHOTA氏「黄色と黒の配色にピンクの線は違和感。テイストに合った色に」） */
+.pop .body:not(.need):not(.sol):not(.ill):not(.guide) .catch em,.pop .body.qrc .catch em{background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.55) 0%,rgba(var(--p-mark,255,95,162),.5) 75%,rgba(var(--p-mark,255,95,162),.18) 94%,rgba(var(--p-mark,255,95,162),0) 100%) no-repeat 0 92%/100% .32em;padding:0 .08em}
 .pop .nick{align-self:flex-start;font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*5);color:var(--p-accent);letter-spacing:.1em;line-height:1.3;border-top:calc(var(--u)*.3) solid var(--p-accent);border-bottom:calc(var(--u)*.3) solid var(--p-accent);padding:calc(var(--u)*1.1) calc(var(--u)*1.5)}
 .pop .nick .nq{font-family:var(--p-latin);font-style:italic;opacity:.7;margin:0 .1em}
 .pop .subcopy{font-size:calc(var(--u)*3.9);color:var(--p-sub);line-height:1.85;letter-spacing:.06em}
@@ -2660,18 +2662,18 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.need .ncatch em{font-size:1.9em;line-height:1.2;display:inline-block;position:relative;margin:0 .04em;letter-spacing:.01em;padding:0 .1em}
 .pop .body.need .ncatch em .bw{position:relative;z-index:1}
 .pop .catch em{white-space:nowrap}.pop .body.story .sph.prod{display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--p-accent) 10%,#fff);border-radius:calc(var(--u)*1.6)}.pop .body.story .sph.prod svg{width:92%;height:auto;max-height:100%}.pop .catch.wrapok em{white-space:normal}
-.pop .bhero-bg{position:absolute;left:0;top:0;bottom:0;width:44%;background:var(--p-ink);z-index:0}
+.pop .bhero-bg{position:absolute;left:0;top:0;bottom:0;width:44%;background:var(--p-panel,var(--p-ink));z-index:0}
 .pop.P .bhero-bg{width:auto;right:0;bottom:auto;height:47%}
 .pop[data-type="bold"] .deco,.pop[data-type="bold"] .vert{display:none}
-.pop[data-type="bold"]:not(.P) .foot .fl span{color:rgba(255,255,255,.72)}
+.pop[data-type="bold"]:not(.P) .foot .fl span{color:rgba(var(--p-onpanel-rgb,255,255,255),.72)}
 .pop .body.bold{display:flex;gap:calc(var(--u)*12)}
-.pop .body.bold .bl{--p-ink:#fff;--p-sub:rgba(255,255,255,.82);color:#fff;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3.2);min-width:0}
+.pop .body.bold .bl{--p-ink:var(--p-onpanel,#fff);--p-sub:rgba(var(--p-onpanel-rgb,255,255,255),.82);color:var(--p-onpanel,#fff);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*3.2);min-width:0}
 .pop .body.bold .bl .eye{color:var(--p-accent2)}
-.pop .body.bold .bl .catch em{color:#fff}
-.pop.pop.pop .body.bold.bold .bl .catch em{background:linear-gradient(90deg,rgba(255,95,162,.95) 0%,rgba(255,95,162,.9) 75%,rgba(255,95,162,.35) 94%,rgba(255,95,162,0) 100%) no-repeat 0 92%/100% .26em}
-.pop.P[data-type="bold"] .head{color:rgba(255,255,255,.7)}
-.pop .body.bold .bl .subcopy{color:rgba(255,255,255,.86)}
-.pop .body.bold .bnm{font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*4.6);letter-spacing:.08em;border-bottom:calc(var(--u)*.3) solid rgba(255,255,255,.5);padding-bottom:calc(var(--u)*1.4);align-self:flex-start}
+.pop .body.bold .bl .catch em{color:var(--p-onpanel,#fff)}
+.pop.pop.pop .body.bold.bold .bl .catch em{background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.95) 0%,rgba(var(--p-mark,255,95,162),.9) 75%,rgba(var(--p-mark,255,95,162),.35) 94%,rgba(var(--p-mark,255,95,162),0) 100%) no-repeat 0 92%/100% .26em}
+.pop.P[data-type="bold"] .head{color:rgba(var(--p-onpanel-rgb,255,255,255),.7)}
+.pop .body.bold .bl .subcopy{color:rgba(var(--p-onpanel-rgb,255,255,255),.86)}
+.pop .body.bold .bnm{font-family:var(--p-display);font-weight:700;font-size:calc(var(--u)*4.6);letter-spacing:.08em;border-bottom:calc(var(--u)*.3) solid rgba(var(--p-onpanel-rgb,255,255,255),.5);padding-bottom:calc(var(--u)*1.4);align-self:flex-start}
 .pop .body.bold .br{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*4)}
 .pop .body.bold .br .grp{gap:calc(var(--u)*2.4)}
 .pop .body.bold .br .price{background:var(--p-card);padding:calc(var(--u)*2.4) calc(var(--u)*4);border-radius:calc(var(--u)*1)}
@@ -2686,7 +2688,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .scatch{line-height:1.25}
 .pop .body.story .scatch em{display:inline-block;position:relative;margin:0 .04em;padding:0 .08em;background:none}
 .pop .body.story .scatch em .bw{position:relative;z-index:1}
-.pop .body.story .scatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.04em;height:.36em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9),rgba(255,95,162,.85) 75%,rgba(255,95,162,.35))}
+.pop .body.story .scatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.04em;height:.36em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.9),rgba(var(--p-mark,255,95,162),.85) 75%,rgba(var(--p-mark,255,95,162),.35))}
 .pop .body.story .sflow{flex:1;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*1.6)}
 .pop .body.story.sp .sflow{flex-direction:column}
 .pop .body.story .sarw{align-self:center;color:var(--p-accent);font-size:calc(var(--u)*4.4);opacity:.85;line-height:1}
@@ -2694,7 +2696,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.story .sst.s-sol{flex:1.55;background:#fff;border:calc(var(--u)*.4) solid var(--p-accent);box-shadow:0 2px 10px rgba(0,0,0,.06)}
 .pop .body.story.sp .sst{flex:none}.pop .body.story.sp .sst.s-sol{flex:1}
 .pop .body.story .slab{display:flex;align-items:center;gap:calc(var(--u)*1.4);font-size:calc(var(--u)*3.3);font-weight:800;color:var(--p-ink);line-height:1.3}
-.pop .body.story .slab i{font-style:normal;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3)}
+.pop .body.story .slab i{font-style:normal;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3)}
 .pop .body.story .s-sol .slab i{background:var(--p-accent);color:var(--p-onaccent,#fff)}
 .pop .body.story .s-worry ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
 .pop .body.story .s-worry li{position:relative;padding-left:1.4em;font-size:calc(var(--u)*3.7);font-weight:600;line-height:1.45}
@@ -2782,7 +2784,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.qa .qa1 p{font-size:calc(var(--u)*3.1);line-height:1.65;color:var(--p-ink)}
 .pop .body.qa .qa1 p em{font-style:normal;font-weight:800;color:var(--p-accent);background:none}
 .pop .body.qa i{font-style:normal;flex:none;width:calc(var(--u)*5.6);height:calc(var(--u)*5.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--p-latin);font-size:calc(var(--u)*3.2);font-weight:700;line-height:1}
-.pop .body.qa .qq i{background:var(--p-ink);color:#fff}.pop .body.qa .qa1 i{background:var(--p-accent);color:var(--p-onaccent,#fff)}
+.pop .body.qa .qq i{background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff)}.pop .body.qa .qa1 i{background:var(--p-accent);color:var(--p-onaccent,#fff)}
 .pop .body.qa.sw.wph .qrow{flex-direction:column;gap:calc(var(--u)*1.6)}.pop .body.qa.sw.wph .qcard{flex:none;flex-direction:row;gap:calc(var(--u)*2)}.pop .body.qa.sw.wph .qq{flex:0 0 40%}.pop .body.qa.sw.wph .qa1{flex:1;min-width:0}
 .pop .body.qa.sp .qcard{flex:none;flex-direction:row;gap:calc(var(--u)*2)}.pop .body.qa.sp .qq{flex:0 0 44%}.pop .body.qa.sp .qa1{flex:1;min-width:0}
 /* 特典の流れ型 */
@@ -2796,7 +2798,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.perk.sp .pflow{flex-direction:column;align-items:stretch}
 .pop .body.perk .psteps{flex:1.15;min-width:0;display:flex;flex-direction:column;align-items:stretch;gap:calc(var(--u)*1)}
 .pop .body.perk .pstep{display:flex;gap:calc(var(--u)*1.8);align-items:center;background:var(--p-card);border-radius:calc(var(--u)*2);padding:calc(var(--u)*2.4) calc(var(--u)*2.8);font-size:calc(var(--u)*3.6);font-weight:700;line-height:1.45}
-.pop .body.perk .pstep i{font-style:normal;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3)}
+.pop .body.perk .pstep i{font-style:normal;flex:none;width:calc(var(--u)*6);height:calc(var(--u)*6);border-radius:50%;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);display:flex;align-items:center;justify-content:center;font-size:calc(var(--u)*3)}
 .pop .body.perk .pplus{text-align:center;color:var(--p-accent);font-size:calc(var(--u)*4.4);font-weight:800;line-height:1}
 .pop .body.perk .pgift{flex:1.1;min-width:0;position:relative;background:var(--p-accent);color:var(--p-onaccent,#fff);border-radius:calc(var(--u)*2.6);padding:calc(var(--u)*4) calc(var(--u)*3.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);text-align:center}
 .pop.L .body.perk .pgift{padding-left:calc(var(--u)*5);padding-right:calc(var(--u)*5)}
@@ -2806,7 +2808,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.perk .pgt em{font-style:normal;background:none;color:inherit;border-bottom:calc(var(--u)*.5) solid rgba(255,255,255,.6)}
 .pop .body.perk .pterm{display:flex;align-items:center;gap:calc(var(--u)*1.6);font-size:calc(var(--u)*4.4)}
 .pop.L .body.perk .psteps{flex:1.6}.pop .body.perk .pstep>div{word-break:normal;line-break:strict} /* auto-phrase だと「白｜髪ぼかし…」のように切れたため（2026/12/24） */
-.pop .body.perk .pterm>span{flex:none;background:var(--p-ink);color:#fff;font-size:calc(var(--u)*2.8);font-weight:700;letter-spacing:.2em;padding:calc(var(--u)*.6) calc(var(--u)*1.8);border-radius:calc(var(--u)*.6)}
+.pop .body.perk .pterm>span{flex:none;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);font-size:calc(var(--u)*2.8);font-weight:700;letter-spacing:.2em;padding:calc(var(--u)*.6) calc(var(--u)*1.8);border-radius:calc(var(--u)*.6)}
 .pop .body.perk .pterm b{font-weight:800;white-space:nowrap}
 .pop .body.perk .pterm .blank.s{width:calc(var(--u)*7);height:calc(var(--u)*4.6);margin:0 calc(var(--u)*.6)}.pop .body.perk .pterm .blank.xs{width:calc(var(--u)*4);height:calc(var(--u)*4.6)}
 .pop .catch .nw{white-space:nowrap}
@@ -2820,7 +2822,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.ill .icatch{line-height:1.25}
 .pop .body.ill .icatch em{display:inline-block;position:relative;margin:0 .04em;padding:0 .08em}
 .pop .body.ill .icatch em .bw{position:relative;z-index:1}
-.pop .body.ill .icatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.04em;height:.36em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
+.pop .body.ill .icatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.04em;height:.36em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.9) 0%,rgba(var(--p-mark,255,95,162),.88) 70%,rgba(var(--p-mark,255,95,162),.55) 86%,rgba(var(--p-mark,255,95,162),.25) 95%,rgba(var(--p-mark,255,95,162),0) 100%)}
 .pop .body.ill .isub{font-size:calc(var(--u)*3.4);line-height:1.6;color:var(--p-ink)}
 .pop .body.ill svg.ink{fill:none;stroke:var(--p-ink);color:var(--p-ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pop .body.ill .istory{flex:1;min-height:0;display:flex;align-items:stretch;gap:calc(var(--u)*3)}
@@ -2849,7 +2851,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.ill .isn{align-self:flex-start;font-family:var(--p-latin);font-weight:700;font-size:calc(var(--u)*4.4);letter-spacing:.08em;color:var(--p-accent)}
 .pop .body.ill .istep svg{flex:1;min-height:0;width:80%;max-height:calc(var(--u)*62)}
 .pop .body.ill .istep p{font-size:calc(var(--u)*4.6);line-height:1.6;text-align:center;font-weight:600;color:var(--p-ink)}
-.pop .body.ill .iarw{align-self:center;font-size:calc(var(--u)*5);color:var(--p-accent2)}
+.pop .body.ill .iarw{align-self:center;font-size:calc(var(--u)*5);color:var(--p-accent)}
 .pop .body.ill.ip .istory{gap:calc(var(--u)*1.4)}.pop .body.ill.ip .imid{flex:.55}.pop .body.ill.ip .iprod{width:calc(var(--u)*20);height:calc(var(--u)*20)}.pop .body.ill.ip .iarr{width:calc(var(--u)*14)}.pop .body.ill.ip .ibub{font-size:calc(var(--u)*2.8);padding:calc(var(--u)*1.2) calc(var(--u)*2.4)}.pop .body.ill.ip .ilbl{font-size:calc(var(--u)*3);padding:calc(var(--u)*.8) calc(var(--u)*2.4)}.pop .body.ill.ip .ifig svg{max-width:70%}.pop .body.ill.ip .ibub.b1{top:4%}.pop .body.ill.ip .ibub.b2{top:auto;bottom:34%;right:0}.pop .body.ill.ip .ibub.b3{bottom:2%}
 .pop .body.ill.ip .icards{grid-template-columns:1fr}
 .pop .body.ill.ip .isteps{flex-direction:column}.pop .body.ill.ip .istep{display:grid;grid-template-columns:calc(var(--u)*40) 1fr;grid-template-rows:auto 1fr;column-gap:calc(var(--u)*4);align-items:center;padding:calc(var(--u)*2.4) calc(var(--u)*4)}.pop .body.ill.ip .isn{grid-column:1/3}.pop .body.ill.ip .istep svg{width:100%;height:100%;max-height:calc(var(--u)*30)}.pop .body.ill.ip .istep p{text-align:left;font-size:calc(var(--u)*5.4);line-height:1.6}.pop .body.ill.ip .iarw{transform:rotate(90deg);font-size:calc(var(--u)*3.6)}
@@ -2862,7 +2864,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.ill .bot.one,.pop .body.ill .bot.one .grp{width:100%}
 .pop.P .body.ill .bot.one{grid-template-columns:1fr}
 .pop .body.ill.ip .ifig svg{max-width:100%;max-height:calc(var(--u)*70)}
-.pop .body.need .ncatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.06em;height:.3em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
+.pop .body.need .ncatch em .brush{position:absolute;left:-.02em;right:-.06em;bottom:.06em;height:.3em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.9) 0%,rgba(var(--p-mark,255,95,162),.88) 70%,rgba(var(--p-mark,255,95,162),.55) 86%,rgba(var(--p-mark,255,95,162),.25) 95%,rgba(var(--p-mark,255,95,162),0) 100%)}
 .pop .body.need .nsub{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.5);line-height:1.6;color:var(--p-ink);font-weight:500}
 .pop .body.need .nck{display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
 .pop .body.sol .suse{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*2)}
@@ -2876,7 +2878,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol .stags span{border:calc(var(--u)*.3) solid var(--p-accent);color:var(--p-accent);border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*2.4);font-size:calc(var(--u)*2.7);font-weight:700}
 #stage .pop .body.sol .stags span{border-radius:999px}
 .pop .body.sol .sperday{text-align:center;font-size:calc(var(--u)*3.4);font-weight:600}
-.pop .body.sol .sperday b{font-size:1.35em;color:var(--p-accent);background:linear-gradient(90deg,rgba(255,95,162,.55),rgba(255,95,162,.45) 80%,rgba(255,95,162,0)) no-repeat 0 92%/100% .3em;padding:0 .1em}
+.pop .body.sol .sperday b{font-size:1.35em;color:var(--p-accent);background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.55),rgba(var(--p-mark,255,95,162),.45) 80%,rgba(var(--p-mark,255,95,162),0)) no-repeat 0 92%/100% .3em;padding:0 .1em}
 .pop .body.sol .svoice{display:flex;gap:calc(var(--u)*2);align-items:stretch}
 .pop .body.sol .svh{writing-mode:vertical-rl;background:var(--p-accent);color:var(--p-onaccent,#fff);font-size:calc(var(--u)*2.4);font-weight:700;letter-spacing:.2em;padding:calc(var(--u)*1.2) calc(var(--u)*.8);border-radius:calc(var(--u)*.6);text-align:center}
 .pop .body.sol .svq{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
@@ -2937,7 +2939,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol.nop.sp .spts{gap:calc(var(--u)*2.4)}
 .pop .body.sol.nop.sp .spt{padding:calc(var(--u)*3.4) calc(var(--u)*4)}
 .pop .body.sol.nop .nreason{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*2.2);min-height:0}
-.pop .body.sol.nop .sptt{align-self:flex-start;background:var(--p-ink);color:#fff;border:0;border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*4);font-size:calc(var(--u)*3.6)}
+.pop .body.sol.nop .sptt{align-self:flex-start;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);border:0;border-radius:999px;padding:calc(var(--u)*1.2) calc(var(--u)*4);font-size:calc(var(--u)*3.6)}
 .pop .body.sol.nop .spts{gap:calc(var(--u)*2);justify-content:stretch}
 .pop .body.sol.nop .spt{flex:1;background:#fff;border:1px solid color-mix(in srgb,var(--p-ink) 10%,transparent);border-left:calc(var(--u)*.8) solid var(--p-accent);border-bottom-width:1px;border-radius:calc(var(--u)*1.4);padding:calc(var(--u)*2.6) calc(var(--u)*3.4);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*2) rgba(0,0,0,.05)}
 .pop .body.sol.nop .sph{font-size:calc(var(--u)*4.4)}
@@ -2954,7 +2956,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol .skick{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.4);letter-spacing:.06em;color:var(--p-ink);line-height:1.4}
 .pop .body.sol .skick em{font-style:normal;position:relative;display:inline-block;padding:0 .05em}
 .pop .body.sol .skick em .bw{position:relative;z-index:1}
-.pop .body.sol .skick em .brush{position:absolute;left:-.04em;right:-.1em;bottom:.02em;height:.42em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(255,95,162,.9) 0%,rgba(255,95,162,.88) 70%,rgba(255,95,162,.55) 86%,rgba(255,95,162,.25) 95%,rgba(255,95,162,0) 100%)}
+.pop .body.sol .skick em .brush{position:absolute;left:-.04em;right:-.1em;bottom:.02em;height:.42em;z-index:0;border-radius:.2em .05em .12em .22em;transform:rotate(-1.2deg);background:linear-gradient(90deg,rgba(var(--p-mark,255,95,162),.9) 0%,rgba(var(--p-mark,255,95,162),.88) 70%,rgba(var(--p-mark,255,95,162),.55) 86%,rgba(var(--p-mark,255,95,162),.25) 95%,rgba(var(--p-mark,255,95,162),0) 100%)}
 .pop .body.sol .sname{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*11);line-height:1.18;letter-spacing:.04em;color:var(--p-ink);margin:0;word-break:keep-all;overflow-wrap:anywhere}
 .pop .body.sol .sname.lg{font-size:calc(var(--u)*9)}
 .pop .body.sol .sname.xl{font-size:calc(var(--u)*7.4)}
@@ -2962,7 +2964,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol .sptt{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.2);letter-spacing:.05em;color:var(--p-accent);padding-bottom:calc(var(--u)*1.4);border-bottom:calc(var(--u)*.25) solid var(--p-accent2)}
 .pop .body.sol .spts{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;min-height:0}
 .pop .body.sol .spt{flex:0 0 auto;display:flex;align-items:center;gap:calc(var(--u)*4);border-bottom:calc(var(--u)*.2) solid var(--p-accent2);padding:calc(var(--u)*3) 0}
-.pop .body.sol .sn{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--p-latin);font-style:italic;font-weight:700;font-size:calc(var(--u)*3.6)}
+.pop .body.sol .sn{flex:none;width:calc(var(--u)*9);height:calc(var(--u)*9);border-radius:50%;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);display:flex;align-items:center;justify-content:center;font-family:var(--p-latin);font-style:italic;font-weight:700;font-size:calc(var(--u)*3.6)}
 .pop .body.sol .sb{min-width:0;display:flex;flex-direction:column;gap:calc(var(--u)*.7)}
 .pop .body.sol .sph{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.1);letter-spacing:.03em;line-height:1.35;color:var(--p-ink)}
 .pop .body.sol .spd{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.1);line-height:1.5;color:var(--p-ink)}
@@ -2985,11 +2987,11 @@ input[type=file]{font-size:12px;max-width:100%}
  background:radial-gradient(circle at 16% 20%,rgba(255,255,255,.85) 0 calc(var(--u)*3),transparent calc(var(--u)*3.3)),radial-gradient(circle at 86% 30%,rgba(255,255,255,.6) 0 calc(var(--u)*5),transparent calc(var(--u)*5.3)),radial-gradient(circle at 78% 84%,rgba(255,255,255,.7) 0 calc(var(--u)*2.2),transparent calc(var(--u)*2.5)),linear-gradient(165deg,color-mix(in srgb,var(--p-accent) 8%,#fff),color-mix(in srgb,var(--p-accent) 24%,#fff))}
 .pop .body.sol .sph-w.sill svg{width:96%;height:auto;max-height:calc(var(--u)*74)}
 .pop .body.sol .sph-w.sill.prod svg{width:auto;height:84%;max-height:calc(var(--u)*80);filter:drop-shadow(0 calc(var(--u)*1.2) calc(var(--u)*1.6) rgba(0,0,0,.12))}
-.pop .body.sol .sbub{position:absolute;left:calc(var(--u)*-2);top:calc(var(--u)*2);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--p-ink);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*2.7);line-height:1.5;padding:calc(var(--u)*1.6);word-break:keep-all;z-index:2}
+.pop .body.sol .sbub{position:absolute;left:calc(var(--u)*-2);top:calc(var(--u)*2);width:calc(var(--u)*25);height:calc(var(--u)*25);border-radius:50%;background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);display:flex;align-items:center;justify-content:center;text-align:center;font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*2.7);line-height:1.5;padding:calc(var(--u)*1.6);word-break:keep-all;z-index:2}
 .pop .body.sol .sbub::after{content:"";position:absolute;right:calc(var(--u)*1.6);bottom:calc(var(--u)*.6);border:calc(var(--u)*2.4) solid transparent;border-top-color:var(--p-ink);transform:rotate(-38deg)}
 .pop .body.sol .sclose{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.6);letter-spacing:.05em;text-align:center;color:var(--p-ink);line-height:1.4}
 .pop .body.sol .sprow{display:flex;gap:calc(var(--u)*2.4);align-items:stretch}
-.pop .body.sol .spr{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);background:var(--p-ink);color:#fff;border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6) calc(var(--u)*3)}
+.pop .body.sol .spr{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6) calc(var(--u)*3)}
 .pop .body.sol .sprl{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*3)}
 .pop .body.sol .sprv{font-family:"Noto Sans JP",sans-serif;font-weight:800;font-size:calc(var(--u)*5.8);letter-spacing:.02em}
 .pop .body.sol .sprv .blank{display:inline-block;width:5em;border-bottom:calc(var(--u)*.3) solid rgba(255,255,255,.7);height:.9em;vertical-align:baseline}
@@ -3022,10 +3024,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .gr{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:calc(var(--u)*3)}
 .pop .gh{position:relative;flex:1;min-height:calc(var(--u)*40);overflow:hidden;border-radius:calc(var(--u)*1);background:#2A2623}
 .pop .gh>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.pop .gh:has(.gh-ph.none) .gcatch em{background:#fff !important;color:var(--p-accent) !important}.pop .gh-ph.none{background:linear-gradient(160deg,var(--p-accent),color-mix(in srgb,var(--p-accent) 70%,#000))}.pop .gh-ph{text-align:center;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:calc(var(--u)*3);letter-spacing:.1em;background:repeating-linear-gradient(45deg,#3A332E,#3A332E calc(var(--u)*3),#2A2623 calc(var(--u)*3),#2A2623 calc(var(--u)*6))}
+.pop .gh:has(.gh-ph.none) .gcatch em{background:#fff !important;color:var(--pp-accent,var(--p-accent)) !important}.pop .gh-ph.none{background:linear-gradient(160deg,var(--p-accent),color-mix(in srgb,var(--p-accent) 70%,#000))}.pop .gh-ph{text-align:center;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:calc(var(--u)*3);letter-spacing:.1em;background:repeating-linear-gradient(45deg,#3A332E,#3A332E calc(var(--u)*3),#2A2623 calc(var(--u)*3),#2A2623 calc(var(--u)*6))}
 .pop .gh-sh{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.66),rgba(0,0,0,.05) 65%)}
 .pop .gh .gcatch{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*6);bottom:calc(var(--u)*5);color:#fff;text-shadow:0 calc(var(--u)*.4) calc(var(--u)*2.4) rgba(0,0,0,.55);line-height:1.45}
-.pop .gh .gcatch em{color:#fff;background:var(--p-accent);text-shadow:none;padding:0 .18em}
+.pop .gh .gcatch em{color:var(--p-onaccent,#fff);background:var(--p-accent);text-shadow:none;padding:0 .18em}
 .pop .gtitle{font-family:var(--p-display);font-weight:900;line-height:1.18;letter-spacing:.02em;word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .pop .gdate{margin-top:calc(var(--u)*1.2);font-family:var(--p-display);font-weight:800;color:var(--p-accent);letter-spacing:.04em;line-height:1.3}
 .pop .gbody{font-size:calc(var(--u)*3.3);line-height:1.85;letter-spacing:.03em}
@@ -3034,7 +3036,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .gi{flex:1;min-width:0}
 .pop .gi-h{display:flex;align-items:baseline;gap:calc(var(--u)*2.5);margin-bottom:calc(var(--u)*1.4)}
 .pop .gi-h b{font-family:var(--p-latin);font-style:italic;font-weight:800;font-size:calc(var(--u)*5.4);color:var(--p-accent);letter-spacing:.04em}
-.pop .gi-t{font-family:var(--p-display);font-weight:800;font-size:calc(var(--u)*4);background:linear-gradient(transparent 62%,var(--p-accent2) 62%);padding:0 calc(var(--u)*1)}
+.pop .gi-t{font-family:var(--p-display);font-weight:800;font-size:calc(var(--u)*4);background:linear-gradient(transparent 62%,rgba(var(--p-mark,255,95,162),.45) 62%);padding:0 calc(var(--u)*1)}
 .pop .gi-r{display:flex;align-items:baseline;gap:calc(var(--u)*2);font-size:calc(var(--u)*3.2);line-height:1.6;padding:calc(var(--u)*.7) 0;border-bottom:calc(var(--u)*.2) solid var(--p-accent2)}
 .pop .gi-r .l{font-weight:700;flex:none}.pop .gi-r i{font-style:normal;color:var(--p-accent);flex:none;font-size:.8em}
 .pop .gc{flex:none;width:calc(var(--u)*40);height:calc(var(--u)*40);border-radius:50%;background:var(--p-accent);color:var(--p-onaccent);display:flex;align-items:center;justify-content:center;text-align:center}
@@ -3191,7 +3193,7 @@ const QUESTIONS = [
 
   {sec:'C', id:'mood', label:'どんな雰囲気（テイスト）にしますか？', type:'radio', required:true,
    options:['高級感','ファミリー','ポップ','上品','ゴージャス','シンプル','ナチュラル','カラフル','クール','かわいい','モード','メンズ','エディトリアル','ストリート'], def:'上品',
-   help:'商品・メニューに合わせて選びます。どのテイストでも、並び順・文字の大きさ・ピンクの筆の線（売れる土台）は同じで、色と書体だけが変わります。迷ったら：上質なホームケア商品＝高級感、親子・家族向け＝ファミリー、若い方・気軽なメニュー＝ポップ。色の丸は背景と強調の色の目安です。強調色・背景色は下の欄で変えられます（読みにくい色の組み合わせのときは、プレビューの上に注意が出ます）。'},
+   help:'商品・メニューに合わせて選びます。どのテイストでも、並び順・文字の大きさ・大事な言葉の下の筆の線（売れる土台）は同じで、色と書体だけが変わります。筆の線の色も、テイストに合った色になります。迷ったら：上質なホームケア商品＝高級感、親子・家族向け＝ファミリー、若い方・気軽なメニュー＝ポップ。色の丸は背景と強調の色の目安です。強調色・背景色は下の欄で変えられます（読みにくい色の組み合わせのときは、プレビューの上に注意が出ます）。'},
   {sec:'C', id:'color', label:'強調の色を指定しますか？', type:'color',
    help:'価格・ボタン・強調の文字に使う色です。おまかせなら、雰囲気に合った色で作ります。'},
   {sec:'C', id:'bgColor', label:'背景の色を指定しますか？', type:'color',
@@ -3345,7 +3347,7 @@ QUESTIONS.forEach(q=>(q.sub||[]).forEach(f=>{ if(['sub','options','count','look'
 ['eyeTxt','badge','action'].forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id)||allSub(id); if(!q) return; const old=q.showIf; q.showIf=v=>!isSol(v) && (old?old(v):true); });
 function allSub(id){ for(const q of QUESTIONS){ const f=(q.sub||[]).find(x=>x.id===id); if(f) return f; } return null; }
 // 解決策型のときだけ、質問の名前と説明を言い換えます
-const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で）','強みの言葉を【】で囲むと、ピンクの筆の線が入ります（表面と同じ印）。例：その答えが、【商品名】。　24文字以内が目安です。'],
+const SOL_LABEL={appeal:['いちばん上の問いかけ（強みをひと言で）','強みの言葉を【】で囲むと、筆の線が入ります（表面と同じ印。色はテイストに合わせます）。例：その答えが、【商品名】。　24文字以内が目安です。'],
   name:['商品名・メニュー名（大きく入ります）',''],
   callTxt:['吹き出しのひとこと（任意・写真の左上）','空欄なら吹き出しは出ません。「周りも選んでいる」をやわらかく伝えたいときに使います。例：髪を大切にする人が／選んでいる（「／」で改行）。根拠のない数字や「みんな」は使いません。'],
   benefits:['特徴3つ（1行ずつ「見出し｜説明｜小さな補足」）','番号つきで並びます。補足は省略できます（例：主な成分：〇〇／所要時間：約30分）。成分は確認できた資料にあるものだけ書きます。例：ツヤを与える｜手ざわりのいい、まとまる髪へ｜所要時間：約30分'],
@@ -3360,7 +3362,7 @@ const BASIC_Q = ['size','base','purpose','photo','backSide','name','checks','cau
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
-<div class="solintro" hidden><p class="help" style="margin:0 0 6px">表面が「必要性を伝える」なので、裏面は<b>解決策型</b>で作ります。読む順に並びます（横向き：左の列→右の列）。</p><ol class="gorder"><li>問いかけ（強みをひと言で。ピンクの筆の線）</li><li>商品名・メニュー名と説明</li><li>特徴3つ（番号・説明・主な成分）</li><li>こんな方におすすめ</li><li>右の列：写真と吹き出し → 締めのひとこと → 金額・サロンロゴ</li></ol></div>
+<div class="solintro" hidden><p class="help" style="margin:0 0 6px">表面が「必要性を伝える」なので、裏面は<b>解決策型</b>で作ります。読む順に並びます（横向き：左の列→右の列）。</p><ol class="gorder"><li>問いかけ（強みをひと言で。筆の線）</li><li>商品名・メニュー名と説明</li><li>特徴3つ（番号・説明・主な成分）</li><li>こんな方におすすめ</li><li>右の列：写真と吹き出し → 締めのひとこと → 金額・サロンロゴ</li></ol></div>
 <div class="slotmap" aria-label="POPの場所と番号">
   <div class="sm-l"><span class="s1">① タイトル</span><div class="sm-row"><span class="s8">⑧ シール</span><span class="s2">② 呼びかけ</span></div><span class="s3">③ 打ち出し（いちばん大きく）</span>
   <div class="sm-row"><span class="s4">④ おすすめの人</span><span class="sm-ar">▶</span><span class="s5">⑤ 特徴</span></div>
@@ -3412,20 +3414,20 @@ const TYPE_ORDER = {
 };
 // 雰囲気（色・書体）
 const MOODS = {
-  '高級感':   {bg:'linear-gradient(135deg,#FBFAF7,#EFEBE5)', ink:'#1C1A17', sub:'#5C554D', accent:'#7D6840', accent2:'#CFC3A8', card:'rgba(255,255,255,.9)', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none', note:'白×黒×シャンパンゴールド。上質なホームケア商品に'},
-  'ファミリー':{bg:'linear-gradient(160deg,#FFFFFF,#FFF4E6)', ink:'#3A2A1E', sub:'#6B584A', accent:'#B84A12', accent2:'#F3C79A', card:'rgba(255,255,255,.92)', on:'#fff', display:'"Zen Maru Gothic",sans-serif', dw:900, body:'"Zen Maru Gothic",sans-serif', latin:'"Zen Maru Gothic",sans-serif', frame:'none', note:'白×あたたかいオレンジ、丸い書体。親子・家族向けに'},
-  'ポップ':   {bg:'linear-gradient(160deg,#FFFFFF,#F4F8FF)', ink:'#16182B', sub:'#45485F', accent:'#1559C9', accent2:'#FFD23F', card:'#FFFFFF', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'白×はっきりした青と黄、太い書体。若い方・気軽なメニューに'},
-  '上品':     {bg:'linear-gradient(135deg,#FFFFFF,#F5EDE8)', ink:'#241D1A', sub:'#4F433B', accent:'#9E3F4C', accent2:'#D8BFB8', card:'#F7EEEA', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Shippori Mincho",serif', latin:'"Cormorant Garamond",serif', frame:'none'},
-  'ゴージャス':{bg:'radial-gradient(circle at 70% 20%,#2E2924,#151210)', ink:'#F4EBDD', sub:'#C9B8A0', accent:'#D2AC62', accent2:'#8C7448', card:'rgba(255,255,255,.07)', on:'#1A1612', display:'"Shippori Mincho",serif', dw:800, body:'"Shippori Mincho",serif', latin:'"Cormorant Garamond",serif', frame:'1px solid rgba(210,172,98,.7)'},
-  'シンプル': {inv:{accent:'#FFFFFF', on:'#1F1F1F', accent2:'#777777'}, bg:'#FFFFFF', ink:'#1F1F1F', sub:'#505050', accent:'#1F1F1F', accent2:'#9A9A9A', card:'#F3F3F1', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Noto Sans JP",sans-serif', frame:'none'},
-  'ナチュラル':{bg:'linear-gradient(160deg,#F4F1E8,#E6E2D3)', ink:'#262A20', sub:'#50553F', accent:'#557038', accent2:'#A9B48F', card:'rgba(255,255,255,.75)', on:'#fff', display:'"Shippori Mincho",serif', dw:700, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none'},
-  'カラフル': {bg:'linear-gradient(135deg,#FFF6D8,#FFE3EC 55%,#DFF3FF)', ink:'#2A2340', sub:'#5B5470', accent:'#F0507A', accent2:'#2DB3C8', card:'rgba(255,255,255,.85)', on:'#fff', display:'"M PLUS Rounded 1c",sans-serif', dw:800, body:'"M PLUS Rounded 1c",sans-serif', latin:'"M PLUS Rounded 1c",sans-serif', frame:'none'},
-  'クール':{bg:'linear-gradient(135deg,#EAF3FB,#D3E5F5)', ink:'#10304F', sub:'#42627F', accent:'#1F6FD1', accent2:'#8FB7E0', card:'rgba(255,255,255,.8)', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'氷のような淡い青×ブルー。すっきり清潔に'},
-  'モード':{bg:'#0B0B0B', ink:'#FFFFFF', sub:'#B9B9B9', accent:'#FFFFFF', accent2:'#6A6A6A', card:'rgba(255,255,255,.06)', on:'#0B0B0B', display:'"Shippori Mincho","Cormorant Garamond",serif', dw:700, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'1px solid rgba(255,255,255,.55)', note:'漆黒×白。細い枠線と明朝で、ファッション誌のように'},
-  'メンズ':{bg:'linear-gradient(160deg,#1E2A3A,#101722)', ink:'#F3F1EC', sub:'#B7BFCB', accent:'#D08A45', accent2:'#5B6778', card:'rgba(255,255,255,.07)', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'ネイビー×銅色。落ち着いた大人の男性向け'},
-  'エディトリアル':{bg:'#F6F3EC', ink:'#1C1C1C', sub:'#4F4F4F', accent:'#2E4A6E', accent2:'#B9B2A6', card:'#FFFFFF', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none', note:'生成り×ネイビー。雑誌のような明朝と細い線', inv:{accent:'#A9C2E2', on:'#111111'}},
-  'ストリート':{bg:'#FFD400', ink:'#111111', sub:'#3A3300', accent:'#111111', accent2:'#8A7400', card:'rgba(255,255,255,.55)', on:'#FFD400', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'ビビッドな黄色×黒。強いコントラストで目立たせる', inv:{accent:'#FFD400', on:'#111111', accent2:'#BDBDBD'}},
-  'かわいい':{bg:'linear-gradient(160deg,#F3ECFF,#E1D5FA)', ink:'#2F2150', sub:'#5E4F85', accent:'#8A5BD6', accent2:'#C5AEF0', card:'rgba(255,255,255,.85)', on:'#fff', display:'"Zen Maru Gothic",sans-serif', dw:900, body:'"Zen Maru Gothic",sans-serif', latin:'"Zen Maru Gothic",sans-serif', frame:'2px dashed rgba(138,91,214,.45)', note:'やさしいラベンダー×パープル。丸い書体で'},
+  '高級感':   {mark:'255,95,162', bg:'linear-gradient(135deg,#FBFAF7,#EFEBE5)', ink:'#1C1A17', sub:'#5C554D', accent:'#7D6840', accent2:'#CFC3A8', card:'rgba(255,255,255,.9)', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none', note:'白×黒×シャンパンゴールド。上質なホームケア商品に'},
+  'ファミリー':{mark:'255,165,70', bg:'linear-gradient(160deg,#FFFFFF,#FFF4E6)', ink:'#3A2A1E', sub:'#6B584A', accent:'#B84A12', accent2:'#F3C79A', card:'rgba(255,255,255,.92)', on:'#fff', display:'"Zen Maru Gothic",sans-serif', dw:900, body:'"Zen Maru Gothic",sans-serif', latin:'"Zen Maru Gothic",sans-serif', frame:'none', note:'白×あたたかいオレンジ、丸い書体。親子・家族向けに'},
+  'ポップ':   {mark:'255,210,63', bg:'linear-gradient(160deg,#FFFFFF,#F4F8FF)', ink:'#16182B', sub:'#45485F', accent:'#1559C9', accent2:'#FFD23F', card:'#FFFFFF', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'白×はっきりした青と黄、太い書体。若い方・気軽なメニューに'},
+  '上品':     {mark:'255,95,162', bg:'linear-gradient(135deg,#FFFFFF,#F5EDE8)', ink:'#241D1A', sub:'#4F433B', accent:'#9E3F4C', accent2:'#D8BFB8', card:'#F7EEEA', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Shippori Mincho",serif', latin:'"Cormorant Garamond",serif', frame:'none'},
+  'ゴージャス':{mark:'210,172,98', bg:'radial-gradient(circle at 70% 20%,#2E2924,#151210)', ink:'#F4EBDD', sub:'#C9B8A0', accent:'#D2AC62', accent2:'#8C7448', card:'rgba(255,255,255,.07)', on:'#1A1612', display:'"Shippori Mincho",serif', dw:800, body:'"Shippori Mincho",serif', latin:'"Cormorant Garamond",serif', frame:'1px solid rgba(210,172,98,.7)'},
+  'シンプル': {mark:'185,185,185', inv:{accent:'#FFFFFF', on:'#1F1F1F', accent2:'#777777'}, bg:'#FFFFFF', ink:'#1F1F1F', sub:'#505050', accent:'#1F1F1F', accent2:'#9A9A9A', card:'#F3F3F1', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Noto Sans JP",sans-serif', frame:'none'},
+  'ナチュラル':{mark:'165,192,110', bg:'linear-gradient(160deg,#F4F1E8,#E6E2D3)', ink:'#262A20', sub:'#50553F', accent:'#557038', accent2:'#A9B48F', card:'rgba(255,255,255,.75)', on:'#fff', display:'"Shippori Mincho",serif', dw:700, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none'},
+  'カラフル': {mark:'45,179,200', bg:'linear-gradient(135deg,#FFF6D8,#FFE3EC 55%,#DFF3FF)', ink:'#2A2340', sub:'#5B5470', accent:'#D63A66', accent2:'#2DB3C8', card:'rgba(255,255,255,.85)', on:'#fff', display:'"M PLUS Rounded 1c",sans-serif', dw:800, body:'"M PLUS Rounded 1c",sans-serif', latin:'"M PLUS Rounded 1c",sans-serif', frame:'none'},
+  'クール':{mark:'110,175,240', bg:'linear-gradient(135deg,#EAF3FB,#D3E5F5)', ink:'#10304F', sub:'#42627F', accent:'#1F6FD1', accent2:'#8FB7E0', card:'rgba(255,255,255,.8)', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'氷のような淡い青×ブルー。すっきり清潔に'},
+  'モード':{mark:'140,140,140', bg:'#0B0B0B', ink:'#FFFFFF', sub:'#B9B9B9', accent:'#FFFFFF', accent2:'#6A6A6A', card:'rgba(255,255,255,.06)', on:'#0B0B0B', display:'"Shippori Mincho","Cormorant Garamond",serif', dw:700, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'1px solid rgba(255,255,255,.55)', note:'漆黒×白。細い枠線と明朝で、ファッション誌のように'},
+  'メンズ':{mark:'208,138,69', bg:'linear-gradient(160deg,#1E2A3A,#101722)', ink:'#F3F1EC', sub:'#B7BFCB', accent:'#D08A45', accent2:'#5B6778', card:'rgba(255,255,255,.07)', on:'#fff', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'ネイビー×銅色。落ち着いた大人の男性向け'},
+  'エディトリアル':{mark:'140,170,210', bg:'#F6F3EC', ink:'#1C1C1C', sub:'#4F4F4F', accent:'#2E4A6E', accent2:'#B9B2A6', card:'#FFFFFF', on:'#fff', display:'"Shippori Mincho",serif', dw:800, body:'"Noto Sans JP",sans-serif', latin:'"Cormorant Garamond",serif', frame:'none', note:'生成り×ネイビー。雑誌のような明朝と細い線', inv:{accent:'#A9C2E2', on:'#111111'}},
+  'ストリート':{mark:'255,255,255', bg:'#FFD400', ink:'#111111', sub:'#3A3300', accent:'#111111', accent2:'#8A7400', card:'rgba(255,255,255,.55)', on:'#FFD400', display:'"Noto Sans JP",sans-serif', dw:900, body:'"Noto Sans JP",sans-serif', latin:'"Montserrat",sans-serif', frame:'none', note:'ビビッドな黄色×黒。強いコントラストで目立たせる', inv:{mark:'255,212,0', accent:'#FFD400', on:'#111111', accent2:'#BDBDBD'}},
+  'かわいい':{mark:'185,140,245', bg:'linear-gradient(160deg,#F3ECFF,#E1D5FA)', ink:'#2F2150', sub:'#5E4F85', accent:'#8A5BD6', accent2:'#C5AEF0', card:'rgba(255,255,255,.85)', on:'#fff', display:'"Zen Maru Gothic",sans-serif', dw:900, body:'"Zen Maru Gothic",sans-serif', latin:'"Zen Maru Gothic",sans-serif', frame:'2px dashed rgba(138,91,214,.45)', note:'やさしいラベンダー×パープル。丸い書体で'},
 };
 // 案ごとの作り分け（毛色を変える）。1案目から順に使います
 const VARIANT_STYLES = [
@@ -3870,9 +3872,20 @@ function themeVars(v, vs){
     if(m.inv && !(v.colorOn && v.color)) Object.assign(m, m.inv);
   }
   if(v.bgColorOn && v.bgColor){ const x=rgbOf(v.bgColor); if(x){ const dk=(.299*x[0]+.587*x[1]+.114*x[2])/255<.5; m.bg=v.bgColor; m.ink=dk?'#F6F1EA':'#2A2520'; m.sub=dk?'rgba(255,255,255,.75)':'#5A5148'; m.card=dk?'rgba(255,255,255,.08)':'rgba(255,255,255,.72)'; } }
+  /* 強調色の上の文字（ボタン・番号の丸など）が読みにくい組み合わせなら、白か暗い色の読みやすい方にします */
+  if(lumOf(m.accent)!=null && lumOf(m.on)!=null && contrastOf(m.on,m.accent)<4.5){ const dk2=(String(m.bg).match(/#[0-9a-f]{6}/i)||['#1C1A17'])[0]; const cands=['#ffffff',lumOf(dk2)<.2?dk2:'#1C1A17','#111111']; m.on=cands.reduce((x,y)=>contrastOf(y,m.accent)>contrastOf(x,m.accent)?y:x); }
+  /* 色面（色面ヒーロー型の大きな帯など）：文字の色が暗いテイストは文字の色の帯に白い文字、明るい文字のテイスト（メンズ・ゴージャス・モードなど暗い背景）は明るい帯に背景の暗い色の文字にして、どちらでも読めるようにします（2026/12/25 SHOTA氏「メンズで白い背景に白い文字で見えない」） */
+  { const L=lumOf(m.ink); const darkOf=String(m.bg).match(/#[0-9a-f]{6}/i); const dk=darkOf?darkOf[0]:'#1C1A17';
+    if(L!=null && L>.4){ m.panel=m.ink; m.onpanel=(contrastOf(dk,m.ink)>=4.5?dk:'#111111'); } else { m.panel=m.ink; m.onpanel='#ffffff'; }
+    const c=rgbOf(m.onpanel)||[255,255,255]; m.onpanelRgb=c.join(','); }
+  /* 白い箱の中で使う色：文字が明るいテイストは暗い文字に、強調色が白地で読めなければ暗い色にします */
+  { const L=lumOf(m.ink); const darkOf=String(m.bg).match(/#[0-9a-f]{6}/i); const dk=darkOf?darkOf[0]:'#1C1A17'; const light=L!=null&&L>.4;
+    m.ppInk=light?(contrastOf(dk,'#ffffff')>=7?dk:'#1C1A17'):m.ink; m.ppSub=light?'#5A5148':m.sub;
+    const ac=lumOf(m.accent)!=null?m.accent:null; const accOk=ac&&contrastOf(ac,'#ffffff')>=3.6;
+    m.ppAccent=accOk?m.accent:m.ppInk; m.ppOn=accOk?m.on:'#ffffff'; m.ppCard=light?'rgba(0,0,0,.05)':m.card; }
   const [w,h]=SIZES[v.size]||SIZES['A4横'];
   return {w,h,orient:w>=h?'L':'P',
-    style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame}`.replace(/"/g,"'")}; // 書体名の " が style="…" を途中で閉じて、書体・太さ・枠が全部効かなくなっていたため ' にそろえます
+    style:`--w:${w}mm;--h:${h}mm;--short:${Math.min(w,h)}mm;--p-bg:${m.bg};--p-ink:${m.ink};--p-sub:${m.sub};--p-accent:${m.accent};--p-accent2:${m.accent2};--p-card:${m.card};--p-onaccent:${m.on};--p-display:${m.display};--p-dw:${m.dw};--p-body:${m.body};--p-latin:${m.latin};--p-frame:${m.frame};--p-mark:${m.mark||'255,95,162'};--p-panel:${m.panel};--p-onpanel:${m.onpanel};--p-onpanel-rgb:${m.onpanelRgb};--pp-ink:${m.ppInk};--pp-sub:${m.ppSub};--pp-accent:${m.ppAccent};--pp-on:${m.ppOn};--pp-card:${m.ppCard}`.replace(/"/g,"'")}; // 書体名の " が style="…" を途中で閉じて、書体・太さ・枠が全部効かなくなっていたため ' にそろえます
 }
 function hideForReplica(){ QUESTIONS.forEach(q=>{ if(q.sec==='C'||q.sec==='D'){ const old=q.showIf; q.showIf=v=>!baseOn(v) && (old?old(v):true); } }); }
 // ベースのPOPは、画像を入れたときだけ効かせます（前に保存した答えで質問が消えないように）
