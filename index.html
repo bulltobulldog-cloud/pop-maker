@@ -4727,7 +4727,7 @@ function lintPro(pop, hd){ const out=[], v=curF()&&state.side==='B'?state.v:stat
   const els=[...pop.querySelectorAll('[data-edit]')].filter(e=>!/cta|pn|nm|snm|ttl|eye|badge|bnm|price/.test(e.dataset.edit)&&!e.closest('.price,.cta')).map(e=>norm(e.innerText).replace(norm(nm),'｜'));
   let rep=''; if(STORY_P.includes(v.purpose)||v.purpose===NEED) for(let i=0;i<els.length&&!rep;i++) for(let j=i+1;j<els.length&&!rep;j++){ const a=els[i], b=els[j]; for(let L=Math.min(a.length,9);L>=7&&!rep;L--) for(let x=0;x+L<=a.length;x++){ const sub=a.substr(x,L); if(!sub.includes('｜')&&b.includes(sub)){ rep=sub; break; } } }
   if(rep) out.push(`<b>同じ言葉「${esc(rep)}」が2か所に出ています。</b>場所ごとに役割を分ける（上＝何がいいか、下＝なぜ必要か など）と、くどくなりません。`);
-  if(hd && (STORY_P.includes(v.purpose)||v.purpose===NEED) && !GENRE_W.test(hd.innerText||'') && !(nm && (hd.innerText||'').includes(nm))) out.push('<b>見出しだけでは、何のケアか分かりにくいかもしれません。</b>「髪」「頭皮」「カラー」など、ジャンルが分かる言葉を入れると伝わります。');
+  if(hd && ((STORY_P.includes(v.purpose)&&v.purpose!=='その他')||v.purpose===NEED) && !GENRE_W.test(hd.innerText||'') && !(nm && (hd.innerText||'').includes(nm))) out.push('<b>見出しだけでは、何のケアか分かりにくいかもしれません。</b>「髪」「頭皮」「カラー」など、ジャンルが分かる言葉を入れると伝わります。');
   const t=pop.innerText||''; if(/\d+(\.\d+)?\s*(%|％|割)(?!\s*(OFF|off|オフ|引))/.test(t) && !/出典|調べ|調査/.test(t)) out.push('<b>数字には出典を入れてください。</b>出典がない数字は、数字ごと外すのが安全です。');
   return out; }
 function updEditHint(){ const n=Object.keys(state.edits||{}).length, sub=$('#edithintSub'); if(!sub) return;
