@@ -5408,7 +5408,11 @@ init();
 <script>/* iPhone・iPadのPDF：印刷を使わず、POPだけを用紙ぴったりのPDFにする */
 (function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios)return;
 function set(){var b=document.getElementById('btnPdf');if(!b||typeof exportPDFImage!=='function')return false;b.onclick=function(){return exportPDFImage();};return true;}
-if(!set())addEventListener('load',set);else addEventListener('load',set);})();
+if(!set())addEventListener('load',set);else addEventListener('load',set);
+/* ボタンと案内の文も、印刷ではなく保存ボタンで保存する説明にそろえる */
+function lab(){var b=document.getElementById('btnPdf');if(b)b.textContent=b.textContent.replace('（印刷）','');var t=document.getElementById('tipTxt');if(t)t.textContent=t.textContent.replace('PDFは印刷画面で「PDFとして保存」を選んでください（用紙サイズは自動で合わせます）。','PDF・PNGは保存ボタンから端末に保存できます（インターネット接続が必要です）。');}
+if(typeof updSaveLabels==='function'){var o=updSaveLabels;updSaveLabels=function(){var r=o.apply(this,arguments);lab();return r;};}
+lab();addEventListener('load',lab);})();
 </script>
 <script>/* アプリ版だけの見た目の直し（2026/12/30）
    1) 一番下の注意書き（※効果・仕上がり…）と、その上の文字・ボタンが近すぎる／重なるときは、本文をほんの少しだけ小さくして間をあける
