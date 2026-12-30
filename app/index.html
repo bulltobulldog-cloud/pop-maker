@@ -5403,5 +5403,12 @@ function init(){
 }
 init();
 </script>
+<style>/* 印刷（パソコンのPDF）に画面の部品を入れない・最後に白紙のページを作らない */
+@media print{#mtabs,#exportStage,#toast,#memo{display:none!important}#printArea .pop:last-child{break-after:auto!important;page-break-after:auto!important}html:has(#printArea>.pop:only-child),html:has(#printArea>.pop:only-child) body{height:100vh!important;max-height:100vh!important;overflow:hidden!important}}</style>
+<script>/* iPhone・iPadのPDF：印刷を使わず、POPだけを用紙ぴったりのPDFにする */
+(function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios)return;
+function set(){var b=document.getElementById('btnPdf');if(!b||typeof exportPDFImage!=='function')return false;b.onclick=function(){return exportPDFImage();};return true;}
+if(!set())addEventListener('load',set);else addEventListener('load',set);})();
+</script>
 </body>
 </html>
