@@ -5410,5 +5410,50 @@ init();
 function set(){var b=document.getElementById('btnPdf');if(!b||typeof exportPDFImage!=='function')return false;b.onclick=function(){return exportPDFImage();};return true;}
 if(!set())addEventListener('load',set);else addEventListener('load',set);})();
 </script>
+<script>/* アプリ版だけの見た目の直し（2026/12/30）
+   1) 一番下の注意書き（※効果・仕上がり…）と、その上の文字・ボタンが近すぎる／重なるときは、本文をほんの少しだけ小さくして間をあける
+   2) QR案内の大きな見出しが長くて枠からはみ出すときは、見出しの文字を少しだけ小さくして枠に収める */
+(function(){
+  if(typeof noOrphan!=='function') return;
+  var orig=noOrphan; /* 見出しの改行の直し（noOrphan）のあとに測る。先に測ると、そのあとの改行の直しで行が長くなりはみ出すため */
+  function rects(el){ var out=[]; var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); var n;
+    while((n=w.nextNode())){ if(!n.data.trim()) continue; var cs=getComputedStyle(n.parentElement); if(cs.visibility==='hidden'||cs.opacity==='0') continue;
+      var r=document.createRange(); r.selectNodeContents(n); var l=r.getClientRects(); for(var i=0;i<l.length;i++) if(l[i].height>0) out.push(l[i]); }
+    return out; }
+  function gapU(pop,body,foot,ur){
+    var fr=rects(foot); foot.querySelectorAll('img,.shop-ph,.logo-img').forEach(function(e){ var r=e.getBoundingClientRect(); if(r.height) fr.push(r); });
+    if(!fr.length) return null; var fTop=Math.min.apply(null,fr.map(function(r){return r.top;}));
+    var bb=rects(body); var bh=body.getBoundingClientRect().height;
+    body.querySelectorAll('*').forEach(function(e){ if(e.closest('.deco,.vert')) return; var cs=getComputedStyle(e); var bg=cs.backgroundColor;
+      var hasBg=bg&&bg!=='transparent'&&!/,\s*0\)$/.test(bg); var hasB=parseFloat(cs.borderBottomWidth)>0&&cs.borderBottomStyle!=='none';
+      if(!(hasBg||hasB||e.tagName==='IMG')) return; var r=e.getBoundingClientRect(); if(r.height<=2||r.width<=2) return;
+      if(cs.position==='absolute'&&r.height>bh*.5) return; bb.push(r); });
+    if(!bb.length) return null; var bBot=Math.max.apply(null,bb.map(function(r){return r.bottom;}));
+    return (fTop-bBot)/ur; }
+  function fixFoot(pop){
+    var body=pop.querySelector('.body'), foot=pop.querySelector('.foot'); if(!body||!foot) return;
+    var ow=pop.offsetWidth, oh=pop.offsetHeight; if(!ow||!oh) return;
+    var sc=pop.getBoundingClientRect().width/ow; var ur=Math.min(ow,oh)/180*sc;
+    var g=gapU(pop,body,foot,ur); if(g===null||g>=2.5) return;
+    var S=getComputedStyle(pop).getPropertyValue('--short').trim(); if(!S) return;
+    for(var k=.97;k>=.849;k-=.03){ var kk=k.toFixed(2);
+      body.style.setProperty('--short','calc(('+S+') * '+kk+')'); body.style.setProperty('--u','calc(var(--short) / 180)'); body.style.setProperty('--u0','calc(var(--short) / 180)');
+      g=gapU(pop,body,foot,ur); if(g!==null&&g>=2.5) break; }
+  }
+  function fixQr(pop){
+    pop.querySelectorAll('.qrc .catch').forEach(function(c){
+      var box=c.closest('.qcard')||c.parentElement; if(!box) return; var sc=pop.getBoundingClientRect().width/(pop.offsetWidth||1); if(!sc) return;
+      var fits=function(){ var b=box.getBoundingClientRect(), cs=getComputedStyle(box); var L=b.left+(parseFloat(cs.paddingLeft||0)+parseFloat(cs.borderLeftWidth||0))*sc-1, R=b.right-(parseFloat(cs.paddingRight||0)+parseFloat(cs.borderRightWidth||0))*sc+1;
+        var rs=rects(c); for(var i=0;i<rs.length;i++){ if(rs[i].left<L||rs[i].right>R) return false; } return c.scrollWidth<=c.clientWidth+1; };
+      if(fits()) return; var fs=parseFloat(getComputedStyle(c).fontSize); var f0=fs;
+      while(!fits()&&fs>f0*.4){ fs=fs*.96; c.style.fontSize=fs+'px'; }
+    });
+  }
+  noOrphan=function(root){ orig(root); try{ (root.querySelectorAll?root:document).querySelectorAll('.pop').forEach(function(p){ if(p.closest('#printArea')) return; fixQr(p); fixFoot(p); }); }catch(e){} };
+  /* パソコンの印刷（PDF）では、画面のPOPで直した大きさをそのまま写す */
+  addEventListener('beforeprint',function(){ try{ var sb=document.querySelector('#stage .pop .body'); if(!sb) return;
+    document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
+})();
+</script>
 </body>
 </html>
