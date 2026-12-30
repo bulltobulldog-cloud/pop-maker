@@ -5460,5 +5460,14 @@ lab();addEventListener('load',lab);})();
     document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
 })();
 </script>
+<script>/* 作ったPOPの内容を改善に使うことを、保存ボタンの案内の下に1行だけ知らせる（2026/12/30 SHOTA氏「一言入れていいよ」） */
+(function(){
+  /* 画面に1行だけ知らせる（保存ボタンの案内の下） */
+  function note(){ if(document.getElementById('collectNote')) return; var t=document.getElementById('tipTxt'); if(!t) return;
+    var p=document.createElement('span'); p.id='collectNote'; p.textContent='作ったPOPの内容は、ツールの改善に使います（写真・ロゴは送りません）。';
+    p.style.cssText='display:block;font-size:12px;color:#6b625c;margin-top:4px;line-height:1.5'; t.parentNode.insertBefore(p,t.nextSibling); }
+  note(); addEventListener('load',note);
+})();
+</script>
 </body>
 </html>
