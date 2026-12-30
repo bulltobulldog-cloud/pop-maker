@@ -5412,7 +5412,7 @@ if(!set())addEventListener('load',set);else addEventListener('load',set);})();
 </script>
 <script>/* アプリ版だけの見た目の直し（2026/12/30）
    1) 一番下の注意書き（※効果・仕上がり…）と、その上の文字・ボタンが近すぎる／重なるときは、本文をほんの少しだけ小さくして間をあける
-   2) QR案内の大きな見出しが長くて枠からはみ出すときは、見出しの文字を少しだけ小さくして枠に収める */
+   2) 大きな見出し（QR案内など）が長くて枠や紙の端からはみ出すときは、見出しの文字を少しだけ小さくして枠に収める */
 (function(){
   if(typeof noOrphan!=='function') return;
   var orig=noOrphan; /* 見出しの改行の直し（noOrphan）のあとに測る。先に測ると、そのあとの改行の直しで行が長くなりはみ出すため */
@@ -5441,9 +5441,10 @@ if(!set())addEventListener('load',set);else addEventListener('load',set);})();
       g=gapU(pop,body,foot,ur); if(g!==null&&g>=2.5) break; }
   }
   function fixQr(pop){
-    pop.querySelectorAll('.qrc .catch').forEach(function(c){
+    pop.querySelectorAll('.catch').forEach(function(c){
       var box=c.closest('.qcard')||c.parentElement; if(!box) return; var sc=pop.getBoundingClientRect().width/(pop.offsetWidth||1); if(!sc) return;
       var fits=function(){ var b=box.getBoundingClientRect(), cs=getComputedStyle(box); var L=b.left+(parseFloat(cs.paddingLeft||0)+parseFloat(cs.borderLeftWidth||0))*sc-1, R=b.right-(parseFloat(cs.paddingRight||0)+parseFloat(cs.borderRightWidth||0))*sc+1;
+        var pb=pop.getBoundingClientRect(), pc=getComputedStyle(pop); L=Math.max(L,pb.left+parseFloat(pc.paddingLeft||0)*sc-1); R=Math.min(R,pb.right-parseFloat(pc.paddingRight||0)*sc+1);
         var rs=rects(c); for(var i=0;i<rs.length;i++){ if(rs[i].left<L||rs[i].right>R) return false; } return c.scrollWidth<=c.clientWidth+1; };
       if(fits()) return; var fs=parseFloat(getComputedStyle(c).fontSize); var f0=fs;
       while(!fits()&&fs>f0*.4){ fs=fs*.96; c.style.fontSize=fs+'px'; }
