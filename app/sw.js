@@ -1,6 +1,6 @@
-// POPメーカー（アプリ版）：いつも最新を出すための仕組み。版 20261231113812
+// POPメーカー（アプリ版）：いつも最新を出すための仕組み。版 20261231143657
 // 方針：ネットにつながる時は必ずネットから最新を読む。つながらない時だけ前回の分を出す。
-const C='popmaker-20261231113812';
+const C='popmaker-20261231143657';
 self.addEventListener('install',e=>{ self.skipWaiting(); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{ for(const k of await caches.keys()) if(k!==C) await caches.delete(k); await self.clients.claim(); })()); });
 self.addEventListener('fetch',e=>{

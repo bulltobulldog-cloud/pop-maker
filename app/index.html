@@ -5459,6 +5459,44 @@ lab();addEventListener('load',lab);})();
     document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
 })();
 </script>
+<style>/* POPの細かい説明文を見やすく（2026/12/31 SHOTA氏）。字体・太さ・色だけ。大きさは popread.js */
+.pop :is(.spd,.szd,.ssub,.nrd,.su p,.c p,.sben p){font-family:"Noto Sans JP",var(--p-body)!important;font-weight:500!important;color:var(--p-ink)!important;letter-spacing:.02em}
+</style>
+<script>/* POPの細かい説明文を見やすく（2026/12/31 SHOTA氏「特徴の下などの細かい説明文とかは、見やすくしてあげた方がいい」「飾りの部分はいい」）
+   説明文だけを、読みやすいゴシック・少し太く・少し大きく・濃い色にする。見出し・タイトル・飾りの英字は触らない。
+   大きさは紙の大きさの単位（--u）のまま12%上げるので、そのあとの「はみ出したら縮める」直し（fitFill など）がそのまま効く */
+(function(){
+  if(typeof fitMenus!=='function') return;
+  var SEL='.pop :is(.spd,.szd,.ssub,.nrd,.su p,.c p,.sben p)';
+  function up(root){ root.querySelectorAll(SEL).forEach(function(el){ if(el.dataset.ru) return; el.dataset.ru='1';
+    var pr=document.createElement('span'); pr.style.cssText='position:absolute;visibility:hidden;width:calc(var(--u) * 100);height:0';
+    el.appendChild(pr); var u=pr.getBoundingClientRect().width/100; var sc=el.getBoundingClientRect().width/(el.offsetWidth||1)||1; u=u/sc; pr.remove();
+    var fs=parseFloat(getComputedStyle(el).fontSize); if(!(u>0)||!(fs>0)) return;
+    el.style.fontSize='calc(var(--u) * '+(fs/u*1.12).toFixed(3)+')'; }); }
+  var orig=fitMenus; fitMenus=function(root){ try{ up(root||document); }catch(e){} return orig.apply(this,arguments); };
+})();
+</script>
+<script>/* POPの字体の使い分け（2026/12/31 SHOTA氏が見本Eを選択「このぐらいでいいんじゃないかな」）
+   ・大きい見出し（紙の長い辺の2.4%以上（縦でも横でも同じ基準）の文字）だけ明朝のまま。ゴシックに負けないよう、ほんの少しだけ太く（ふち0.014em）して、字の間を詰める
+   ・それ以外の明朝の文字（説明・STEP・小見出しなど）は、読みやすいゴシック（Noto Sans JP）に
+   ・丸ゴシック（ファミリー・ポップの雰囲気）と、飾りの英字（Cormorant Garamond・Montserrat）は変えない
+   見出しのはみ出し直し（fitCatch など）より前に動かすため、fitMenus の前で行う */
+(function(){
+  if(typeof fitMenus!=='function') return;
+  var MIN=/Shippori|Mincho|serif/i, KEEP=/Cormorant|Montserrat|Zen Maru|M PLUS Rounded/i;
+  function apply(root){ root.querySelectorAll('.pop, .pop *').forEach(function(el){
+    var cs=getComputedStyle(el), f0=cs.fontFamily.split(',')[0]; if(!MIN.test(f0)||KEEP.test(f0)) return;
+    var pop=el.closest('.pop')||el, W=Math.max(pop.offsetWidth,pop.offsetHeight); if(!(W>0)) return;
+    var fs=parseFloat(cs.fontSize);
+    if(fs/W*1000>=24){
+      el.style.fontWeight='800'; el.style.webkitTextStroke=(fs*0.014).toFixed(2)+'px currentColor';
+      el.style.letterSpacing='0'; el.style.fontFeatureSettings="'palt' 1";
+      el.querySelectorAll('*').forEach(function(c){ c.style.letterSpacing='.01em'; c.style.fontFeatureSettings="'palt' 1"; });
+    } else el.style.fontFamily='"Noto Sans JP","Hiragino Sans",sans-serif';
+  }); }
+  var orig=fitMenus; fitMenus=function(root){ try{ apply(root||document); }catch(e){} return orig.apply(this,arguments); };
+})();
+</script>
 <style>/* アプリ画面の文字を読みやすく（2026/12/31 SHOTA氏「選ぶときの文字…細いのかな」）。POP（.pop）の中は触らない */
 .hero-eye{font-family:"Montserrat",var(--ui);font-style:normal;font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
 .hero-ja{font-family:var(--ui);font-weight:700;letter-spacing:.04em}
