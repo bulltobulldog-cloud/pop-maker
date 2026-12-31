@@ -1,6 +1,6 @@
 {
-  "name": "POPメーカー",
-  "short_name": "POPメーカー",
+  "name": "POP MAKER",
+  "short_name": "POP MAKER",
   "description": "質問に答えるだけで、サロンのPOPが作れます",
   "lang": "ja",
   "start_url": "./",
@@ -8,7 +8,7 @@
   "id": "./",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#9E3F4C",
+  "theme_color": "#FFFFFF",
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

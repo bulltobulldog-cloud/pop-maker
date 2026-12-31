@@ -3,12 +3,12 @@
 <head>
 <script>window.POP_LIB="lib/";</script>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#9E3F4C">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="POPメーカー">
+<meta name="apple-mobile-web-app-title" content="POP MAKER">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>/* 更新をすぐ反映：画面は毎回ネットから最新を読む（電波がない時だけ前回の分） */
 if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
@@ -16,7 +16,7 @@ if('serviceWorker' in navigator){addEventListener('load',function(){navigator.se
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>POPメーカー</title>
+<title>POP MAKER</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=M+PLUS+Rounded+1c:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:ital,wght@0,500;0,700;0,800;1,500&display=swap">
@@ -5459,6 +5459,37 @@ lab();addEventListener('load',lab);})();
     document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
 })();
 </script>
+<style>/* アプリ画面のデザイン：C ギャラリー（白×黒・余白多め）。2026/12/31 SHOTA氏が3案から選んだ。
+   POPの見た目（.pop の中）は変えない。端末が暗い表示でもこの白×黒のまま（html:not(#z) で暗い表示用の色より強くしている） */
+html:not(#z){--bg:#FFFFFF;--panel:#FFFFFF;--line:#E5E5E5;--fg:#111111;--muted:#555555;--accent:#111111;--accent-ink:#FFFFFF;--chip:#F6F6F6;color-scheme:light}
+html:not(#z) .hero{background:#fff;color:#111;border-radius:0;padding:40px 4px 26px;margin-bottom:26px;border-bottom:0}
+html:not(#z) .hero-eye{color:#111;font-style:normal;font-family:"Montserrat",var(--ui);font-weight:500;font-size:12px;letter-spacing:.4em;text-transform:uppercase}
+html:not(#z) .hero-en{font-family:"Montserrat",var(--ui);font-weight:900;letter-spacing:.02em;font-size:clamp(44px,8vw,92px)}
+html:not(#z) .hero-ja{font-family:var(--ui);font-weight:500;color:#333;font-size:clamp(14px,1.8vw,18px)}
+html:not(#z) .hero-steps li{border-color:#111;background:#fff;border-radius:0;color:#111;font-weight:500}
+html:not(#z) .hero-steps b{background:#111;color:#fff;border-radius:0}
+html:not(#z) .hero-note{color:#555}
+html:not(#z) .hero-deco{display:none}
+html:not(#z) .sec{border-radius:0;border:0;border-top:1px solid #111;box-shadow:none}
+html:not(#z) .sec>summary{padding:16px 2px;font-size:15px;letter-spacing:.04em}
+html:not(#z) .qs{padding:0 2px 18px}
+html:not(#z) .sec>summary .letter{border-radius:0;background:#111;color:#fff}
+html:not(#z) .chips label{background:#fff;border-color:#CFCFCF;border-radius:2px;padding:6px 14px}
+html:not(#z) .chips input:checked+label{background:#111;border-color:#111;color:#fff}
+html:not(#z) input[type=text],html:not(#z) textarea,html:not(#z) select{background:#fff;border-radius:2px;border-color:#CFCFCF;padding:9px 12px}
+html:not(#z) .btn{border-radius:2px;letter-spacing:.1em}
+html:not(#z) #btnMake{background:#111;box-shadow:none;border:0}
+html:not(#z) .vcard{border-radius:2px;border-width:1px}
+html:not(#z) .vcard[aria-pressed="true"]{border-color:#111;border-width:2px}
+html:not(#z) .stagewrap{border-radius:0;border-color:#E5E5E5;background:#FAFAFA}
+html:not(#z) .more{border-radius:0;border-style:solid}
+html:not(#z) .mtabs button{border-radius:2px;border-color:#111}
+html:not(#z) .edithint{background:#FFFFFF;border:1px solid #111;border-radius:0;color:#111}
+html:not(#z) .lint{background:#F6F6F6;border:0;border-left:3px solid #111;border-radius:0;color:#222}
+html:not(#z) .edithint .pen{background:#111;border-radius:0}
+html:not(#z) .edithint small{color:#555}
+html:not(#z) .lint b{color:#9A3B00}
+</style>
 <script>/* 作ったPOPの内容を改善に使うことを、保存ボタンの案内の下に1行だけ知らせる（2026/12/30 SHOTA氏「一言入れていいよ」） */
 (function(){
   /* 画面に1行だけ知らせる（保存ボタンの案内の下） */
