@@ -5519,6 +5519,263 @@ input[type=text],textarea,select{font-weight:500}
   note(); addEventListener('load',note);
 })();
 </script>
+<script>/* 見本から選んで始める入口（アプリ版だけ）。2026/12/31 SHOTA氏「ボタン、こう選び方みたいなのは、ポップキットのいいところ」
+   POPKITの「完成見本を見て選ぶ」考え方を借りる：何のPOPかを文字でなく、出来上がりの絵で選べるようにする。
+   押すと、その見本の答えで最初から作る（ロゴ・お店の設定は残す）。見本の絵は scripts/make_samples.js で作る */
+(function(){
+  if(typeof state==='undefined') return;
+  var S=[
+    {t:'メニューを紹介',d:'施術の良さを順番に',a:{purpose:'メニュー紹介',mood:'上品'}},
+    {t:'商品を紹介',d:'写真を入れると背景を自動で消します',a:{purpose:'商品紹介',mood:'ナチュラル',photo:'使う'}},
+    {t:'必要性を伝える（表裏）',d:'表で必要性、裏で解決する商品',a:{purpose:'必要性を伝える',mood:'高級感',backSide:'作る'}},
+    {t:'キャンペーン',d:'期間限定・特典のお知らせ',a:{purpose:'キャンペーン',mood:'カラフル'}},
+    {t:'お悩み診断',d:'当てはまる人に気づかせる',a:{purpose:'お悩み診断',mood:'シンプル'}},
+    {t:'メニュー表',d:'料金と内容を一覧に',a:{purpose:'メニュー表',mood:'高級感'}},
+    {t:'口コミ・QR案内',d:'URLを入れるとQRコードを自動で作ります',a:{purpose:'QR案内',mood:'ファミリー'}},
+    {t:'お知らせ・案内書',d:'感謝祭・休業日などのご案内',a:{purpose:'案内書',mood:'ゴージャス'}},
+    {t:'自由に作る',d:'スタッフのおすすめ・季節のご案内',a:{purpose:'その他',mood:'ポップ'}}
+  ];
+  function radio(name,val){ var r=document.querySelector('#form [name="'+name+'"][value="'+val+'"]'); if(!r) return false; if(r.checked) return true; r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); return true; }
+  function apply(i){ var s=S[i]; if(!s) return;
+    if(state.side==='B') switchSide('F');
+    if(window.POPMY){ POPMY.setCur(null); POPMY.pause(); }
+    var keep=keptImgs(), dv=defaults(), old=state.v;
+    ['shopLogo','maker','makerName','size'].forEach(function(k){ if(old[k]!==undefined) dv[k]=old[k]; });
+    state.v=dv; state.vB=null; state.vF=null; state._bInit=false; state.other=null; state.edits={}; state.imgs=keep; state.sel=0; state.replica=null; state.rgeo={}; state.raw={}; state.cutSt={};
+    document.querySelectorAll('#form input[type=file]').forEach(function(x){ x.value=''; });
+    writeForm(); showThumbs();
+    radio('purpose',s.a.purpose); radio('backSide',s.a.backSide||'作らない'); if(s.a.mood) radio('mood',s.a.mood); radio('photo',s.a.photo||'使わない');
+    readForm(); save(); render();
+    var mk=document.getElementById('btnMake'); if(mk) mk.click();
+    if(window.POPMY) setTimeout(function(){ POPMY.baseline(); },1600);
+    showMsg('「'+s.t+'」の見本で始めました。あとは質問の答えやPOPの文字を、お店に合わせて直すだけです。');
+  }
+  var css=document.createElement('style'); css.textContent=
+  '#startBar{margin:0 0 18px}#startBar .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px}'+
+  '#startBar h2{font:700 16px var(--ui);margin:0;color:var(--fg)}#startBar h2 small{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:8px}'+
+  '#startBar #mpBar{margin:0}'+
+  '#smpRow{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}'+
+  '#smpRow button{flex:0 0 172px;scroll-snap-align:start;text-align:left;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--fg);padding:0;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}'+
+  '#smpRow button:hover,#smpRow button:focus-visible{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}'+
+  '#smpRow .im{display:block;width:100%;height:118px;background:#EEE8E2 center/contain no-repeat}'+
+  '#smpRow b{display:block;font:700 14px/1.35 var(--ui);padding:8px 10px 0}#smpRow span.d{display:block;font:500 12px/1.5 var(--ui);color:var(--muted);padding:2px 10px 10px}'+
+  '#startBar .can{display:flex;flex-wrap:wrap;gap:6px 14px;font:500 12.5px/1.6 var(--ui);color:var(--muted);margin:4px 2px 0}#startBar .can b{color:var(--fg)}';
+  document.head.appendChild(css);
+  var bar=document.createElement('section'); bar.id='startBar'; bar.setAttribute('aria-label','見本から選んで始める');
+  var base=(window.POP_LIB||'lib/').replace(/lib\/$/,'');
+  bar.innerHTML='<div class="hd"><h2>見本から選んで始める<small>押すと、その中身で作り始めます</small></h2></div><div id="smpRow">'+S.map(function(s,i){ return '<button type="button" data-smp="'+i+'"><i class="im" style="background-image:url('+base+'samples/s'+(i+1)+'.jpg)"></i><b>'+s.t+'</b><span class="d">'+s.d+'</span></button>'; }).join('')+'</div>'+
+    '<p class="can"><span><b>写真の切り抜き</b>：商品の写真を入れると、背景を自動で消します</span><span><b>QRコード</b>：URLを入れるだけで自動で作ります</span><span><b>作ったPOP</b>：この端末に自動で残ります</span></p>';
+  function place(){ var lay=document.querySelector('.layout'); if(!lay||bar.parentNode) return; lay.parentNode.insertBefore(bar,lay); var mp=document.getElementById('mpBar'); if(mp) bar.querySelector('.hd').appendChild(mp); }
+  place(); addEventListener('load',place);
+  bar.addEventListener('click',function(e){ var b=e.target.closest('[data-smp]'); if(b) apply(+b.dataset.smp); });
+  window.POPSAMPLE={list:S, apply:apply};
+})();
+</script>
+<script>/* 作ったPOPを端末に自動で残す・一覧から開き直す・複製する・送れるリンクを作る（アプリ版だけ）
+   2026/12/31 SHOTA氏「1から4はやってほしい」（POPKITを参考に：作ったPOPの一覧、他の店に送れるリンク）
+   ・残す場所はこの端末の中（IndexedDB）。どこにも送らない。写真・ロゴも一緒に残す
+   ・送るリンクは、答えと手直しの文字だけを短くしてURLに入れる（サーバーなし。写真・ロゴは入らない） */
+(function(){
+  if(typeof state==='undefined' || typeof defaults!=='function') return;
+  var DB='popmaker', ST='pops', KEY='popmaker.cur', MAX=60;
+  var curId=null; try{ curId=sessionStorage.getItem(KEY); }catch(e){}
+  var db=null, dbP=null;
+  function open(){ if(dbP) return dbP; dbP=new Promise(function(ok){ try{ var r=indexedDB.open(DB,1); r.onupgradeneeded=function(){ r.result.createObjectStore(ST,{keyPath:'id'}); }; r.onsuccess=function(){ db=r.result; ok(db); }; r.onerror=function(){ ok(null); }; }catch(e){ ok(null); } }); return dbP; }
+  function tx(mode,fn){ return open().then(function(d){ if(!d) return null; return new Promise(function(ok){ try{ var t=d.transaction(ST,mode), s=t.objectStore(ST), out=fn(s); t.oncomplete=function(){ ok(out&&out.result!==undefined?out.result:out); }; t.onerror=function(){ ok(null); }; }catch(e){ ok(null); } }); }); }
+  function all(){ return tx('readonly',function(s){ return s.getAll(); }).then(function(a){ return (a||[]).sort(function(x,y){ return y.at-x.at; }); }); }
+  function put(rec){ return tx('readwrite',function(s){ s.put(rec); }); }
+  function del(id){ return tx('readwrite',function(s){ s.delete(id); }); }
+  function get(id){ return tx('readonly',function(s){ return s.get(id); }); }
+  function newId(){ return 'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+  function setCur(id){ curId=id; try{ if(id) sessionStorage.setItem(KEY,id); else sessionStorage.removeItem(KEY); }catch(e){} }
+
+  /* いまの答え・手直し・写真をまとめる（表と裏で写真は別々に持っている） */
+  function snap(){ var F=curF(), B=curB(), o=(typeof sideOther==='function')?sideOther():{imgs:{}};
+    var fi=state.side==='B'?o.imgs:state.imgs, bi=state.side==='B'?state.imgs:o.imgs;
+    return {answers:strip(F), back:B?strip(B):null, edits:state.edits||{}, fImgs:fi||{}, bImgs:bi||{}, sel:state.sel||0}; }
+  function strip(v){ var o={}; for(var k in v){ if(Object.prototype.hasOwnProperty.call(v,k)) o[k]=v[k]; } return o; }
+  /* まとめたものを画面に戻す（「保存した回答を読み込む」と同じ戻し方） */
+  function apply(d){
+    if(state.side==='B') switchSide('F');
+    var an=d.answers||{}; state.v=Object.assign(defaults(),an); delete state.v._isBack; if(!an._unset) state.v._unset=[];
+    state.vF=null; state.vB=d.back?Object.assign(defaults(),d.back,{_isBack:true}):null; state._bInit=!!state.vB;
+    state.edits=d.edits||{}; state.imgs=Object.assign({},d.fImgs||{});
+    state.other={imgs:Object.assign({},d.bImgs||{}),replica:null,pdfText:{},rgeo:{}};
+    state.replica=null; state.rgeo={}; state.raw={}; state.cutSt={};
+    document.querySelectorAll('input[type=file]').forEach(function(i){ i.value=''; });
+    showThumbs(); writeForm(); save(); state.sel=0; render();
+    var n=variantsAll().length; state.sel=Math.min(d.sel||0,Math.max(0,n-1)); render();
+  }
+  function title(d){ var a=d.answers||{}; return String(a.name||'').trim()||String(a.purposeOther||'').trim()||'名前なし'; }
+  function kind(d){ var a=d.answers||{}; var p=a.purpose==='その他'?'自由に作る':(a.purpose||''); return [p,a.size||'',d.back?'表裏':''].filter(Boolean).join('・'); }
+  function sig(d){ try{ var c=JSON.parse(JSON.stringify({a:d.answers,b:d.back,e:d.edits})); return JSON.stringify(c)+Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }).join()+Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; }).join(); }catch(e){ return ''+Math.random(); } }
+
+  /* 自動で残す：さわってから1.5秒で残す。見本のまま（何も変えていない）のときは残さない */
+  var lastSig=null, t=null, thumbT=null, ready=false, busy=false;
+  function isUntouched(d){ var dv=defaults(), a=d.answers||{}; var keys=['name','purpose','purposeOther','appeal','mood','size','backSide'];
+    var same=keys.every(function(k){ return String(a[k]||'')===String(dv[k]||''); });
+    return same && !Object.keys(d.edits||{}).length && !Object.keys(d.fImgs||{}).some(function(k){ return !/Logo$/.test(k); }); }
+  function autosave(force){ if(!ready) return; clearTimeout(t); t=setTimeout(function(){ doSave(force); }, force?0:1500); }
+  function doSave(force){ var d=snap(), s=sig(d); if(!force && s===lastSig) return Promise.resolve(); if(!curId && isUntouched(d)) return Promise.resolve();
+    lastSig=s; var id=curId||newId(); setCur(id);
+    return get(id).then(function(old){ var rec={id:id, at:Date.now(), created:old&&old.created||Date.now(), title:title(d), kind:kind(d), data:d, thumb:old&&old.thumb||''};
+      return put(rec).then(function(){ trim(); count(); clearTimeout(thumbT); thumbT=setTimeout(makeThumb, 2500); }); }); }
+  function trim(){ all().then(function(a){ a.slice(MAX).forEach(function(r){ del(r.id); }); }); }
+  /* 一覧の小さな絵（いま見ている案を小さく画像にする） */
+  function makeThumb(){ if(busy||!curId||typeof renderCanvas!=='function'||typeof html2canvas==='undefined') return Promise.resolve();
+    var l=variantsAll(), vt=l[state.sel]||l[0]; if(!vt) return Promise.resolve(); busy=true; var id=curId;
+    var ex=document.getElementById('exportStage'); if(ex && ex.innerHTML){ busy=false; thumbT=setTimeout(makeThumb,3000); return Promise.resolve(); }
+    return renderCanvas(vt,curMode(),0.32).then(function(c){ var u=c.toDataURL('image/jpeg',.8); return get(id).then(function(r){ if(r){ r.thumb=u; return put(r); } }); })
+      .catch(function(){}).then(function(){ busy=false; if(panel&&!panel.hidden) list(); }); }
+
+  var o=save; save=function(){ var r=o.apply(this,arguments); autosave(); return r; };
+  var oc=document.getElementById('btnClear'); if(oc){ oc.addEventListener('click',function(){ setCur(null); lastSig=null; },true); }
+
+  /* ---- 画面：上の「作ったPOP」ボタンと一覧 ---- */
+  var css=document.createElement('style'); css.textContent=
+  '#mpBar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}'+
+  '#mpOpen{font:700 14px var(--ui);color:var(--fg);background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}'+
+  '#mpOpen b{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:12px;line-height:20px;text-align:center}'+
+  '#mpPanel{position:fixed;inset:0;z-index:60;background:rgba(20,14,12,.45);display:flex;align-items:flex-end;justify-content:center}'+
+  '#mpPanel[hidden]{display:none}'+
+  '#mpPanel .in{background:var(--bg);color:var(--fg);width:min(860px,100%);max-height:86vh;overflow:auto;border-radius:16px 16px 0 0;padding:18px 16px 24px;box-shadow:0 -8px 30px rgba(0,0,0,.25)}'+
+  '@media(min-width:900px){#mpPanel{align-items:center}#mpPanel .in{border-radius:16px}}'+
+  '#mpPanel h2{font:700 18px var(--ui);margin:0 0 4px}#mpPanel .lead{font:500 13px/1.6 var(--ui);color:var(--muted);margin:0 0 12px}'+
+  '#mpPanel .x{float:right;font:700 14px var(--ui);background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--fg)}'+
+  '#mpList{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}'+
+  '#mpList .card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}'+
+  '#mpList .card.cur{outline:2px solid var(--accent)}'+
+  '#mpList .th{display:block;width:100%;aspect-ratio:4/3;background:#EEE8E2 center/contain no-repeat;border:0;cursor:pointer}'+
+  '#mpList .nm{font:700 14px/1.4 var(--ui);padding:8px 10px 0;word-break:break-all}#mpList .mt{font:500 12px/1.5 var(--ui);color:var(--muted);padding:2px 10px 8px}'+
+  '#mpList .bt{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 10px;margin-top:auto}'+
+  '#mpList .bt button{font:700 12.5px var(--ui);border:1px solid var(--line);background:var(--chip);color:var(--fg);border-radius:999px;padding:5px 10px;cursor:pointer}'+
+  '#mpList .bt button.go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}'+
+  '#mpList .bt button.rm.sure{background:#B3261E;border-color:#B3261E;color:#fff}'+
+  '#mpEmpty{font:500 14px/1.7 var(--ui);color:var(--muted);padding:20px 4px}'+
+  '#btnLink{white-space:nowrap}';
+  document.head.appendChild(css);
+  var bar=document.createElement('div'); bar.id='mpBar';
+  bar.innerHTML='<button type="button" id="mpOpen">作ったPOP<b id="mpCount">0</b></button>';
+  var panel=document.createElement('div'); panel.id='mpPanel'; panel.hidden=true;
+  panel.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-labelledby="mpTtl"><button type="button" class="x" data-mp="close">閉じる</button><h2 id="mpTtl">作ったPOP</h2><p class="lead">作ったPOPは、この端末に自動で残ります（どこにも送りません）。押すと続きから直せます。「複製」は、同じ中身で別のPOPを作るときに。</p><div id="mpList"></div></div>';
+  document.body.appendChild(panel);
+  function place(){ var f=document.getElementById('form'); if(!f||bar.parentNode) return; var st=document.querySelector('#startBar .hd'); if(st) st.appendChild(bar); else f.insertBefore(bar,f.firstChild); }
+  place(); addEventListener('load',place);
+  function count(){ all().then(function(a){ var c=document.getElementById('mpCount'); if(c) c.textContent=a.length; }); }
+  function fmt(ts){ var d=new Date(ts), w='日月火水木金土'[d.getDay()]; function p(n){ return (n<10?'0':'')+n; } return d.getFullYear()+'/'+p(d.getMonth()+1)+'/'+p(d.getDate())+'（'+w+'） '+p(d.getHours())+':'+p(d.getMinutes()); }
+  function e(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function list(){ return all().then(function(a){ var L=document.getElementById('mpList');
+    if(!a.length){ L.innerHTML='<p id="mpEmpty">まだありません。質問に答えてPOPを作ると、ここに自動で残ります。</p>'; return; }
+    L.innerHTML=a.map(function(r){ return '<div class="card'+(r.id===curId?' cur':'')+'" data-id="'+e(r.id)+'"><button type="button" class="th" data-mp="open" aria-label="'+e(r.title)+'を開く" style="'+(r.thumb?'background-image:url('+r.thumb+')':'')+'"></button><div class="nm">'+e(r.title)+'</div><div class="mt">'+e(r.kind)+'<br>'+fmt(r.at)+(r.id===curId?'（いま作っているPOP）':'')+'</div><div class="bt"><button type="button" class="go" data-mp="open">開く</button><button type="button" data-mp="dup">複製</button><button type="button" data-mp="link">送るリンク</button><button type="button" class="rm" data-mp="rm">消す</button></div></div>'; }).join(''); }); }
+  function show(){ panel.hidden=false; document.body.style.overflow='hidden'; list(); if(curId) doSave().then(makeThumb); }
+  function hide(){ panel.hidden=true; document.body.style.overflow=''; }
+  bar.addEventListener('click',function(ev){ if(ev.target.closest('#mpOpen')) show(); });
+  panel.addEventListener('click',function(ev){ if(ev.target===panel){ hide(); return; } var b=ev.target.closest('[data-mp]'); if(!b) return; var k=b.dataset.mp;
+    if(k==='close'){ hide(); return; }
+    var card=b.closest('.card'), id=card&&card.dataset.id; if(!id) return;
+    if(k==='open'){ doSave().then(function(){ return get(id); }).then(function(r){ if(!r) return; ready=false; setCur(r.id); apply(r.data); lastSig=sig(snap()); ready=true; hide(); showMsg('「'+r.title+'」を開きました。続きから直せます。'); goPop(); }); }
+    if(k==='dup'){ doSave().then(function(){ return get(id); }).then(function(r){ if(!r) return; var n={id:newId(), at:Date.now(), created:Date.now(), title:r.title+'（複製）', kind:r.kind, data:JSON.parse(JSON.stringify(r.data)), thumb:r.thumb};
+      return put(n).then(function(){ ready=false; setCur(n.id); apply(n.data); lastSig=sig(snap()); ready=true; count(); hide(); showMsg('複製しました。こちらを直しても、元のPOPはそのまま残ります。'); goPop(); }); }); }
+    if(k==='link'){ get(id).then(function(r){ if(r) shareLink(r.data, r.title); }); }
+    if(k==='rm'){ if(!b.classList.contains('sure')){ b.classList.add('sure'); b.textContent='本当に消す'; setTimeout(function(){ if(b.isConnected){ b.classList.remove('sure'); b.textContent='消す'; } },4000); return; }
+      del(id).then(function(){ if(id===curId){ setCur(null); lastSig=null; } count(); list(); }); }
+  });
+  addEventListener('keydown',function(ev){ if(ev.key==='Escape' && !panel.hidden) hide(); });
+  function goPop(){ try{ if(matchMedia('(max-width:900px)').matches && typeof setMTab==='function') setMTab('pop'); }catch(e){} }
+
+  /* ---- 送るリンク：答えと手直しの文字だけを縮めてURLに入れる ---- */
+  function diff(v){ if(!v) return null; var dv=defaults(), o={}; for(var k in v){ if(!Object.prototype.hasOwnProperty.call(v,k)) continue; var x=v[k]; if(x===''||x==null) { if(dv[k]!==undefined && dv[k]!=='' ) o[k]=x; continue; } if(JSON.stringify(x)!==JSON.stringify(dv[k])) o[k]=x; } return o; }
+  function b64u(buf){ var s='', b=new Uint8Array(buf); for(var i=0;i<b.length;i+=0x8000) s+=String.fromCharCode.apply(null,b.subarray(i,i+0x8000)); return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64u(s){ s=s.replace(/-/g,'+').replace(/_/g,'/'); while(s.length%4) s+='='; var r=atob(s), b=new Uint8Array(r.length); for(var i=0;i<r.length;i++) b[i]=r.charCodeAt(i); return b; }
+  function pipe(bytes,stream){ return new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer(); }
+  function encode(d){ var j=JSON.stringify({v:1,a:diff(d.answers),b:diff(d.back),e:d.edits||{},s:d.sel||0}); var by=new TextEncoder().encode(j);
+    if(typeof CompressionStream==='undefined') return Promise.resolve('0'+b64u(by));
+    return pipe(by,new CompressionStream('deflate-raw')).then(function(z){ return '1'+b64u(z); }); }
+  function decode(c){ var by=unb64u(c.slice(1)); var p=c[0]==='1'?pipe(by,new DecompressionStream('deflate-raw')):Promise.resolve(by.buffer);
+    return p.then(function(z){ var o=JSON.parse(new TextDecoder().decode(z)); return {answers:o.a||{}, back:o.b||null, edits:o.e||{}, fImgs:{}, bImgs:{}, sel:o.s||0}; }); }
+  function shareLink(d,ttl){ var hasImg=Object.keys(d.fImgs||{}).length||Object.keys(d.bImgs||{}).length;
+    encode(d).then(function(c){ var url=location.origin+location.pathname+'#p='+c;
+      var note=hasImg?'写真・ロゴはリンクに入りません。開いた側で入れ直してください。':'';
+      var data={title:'POP MAKER：'+(ttl||'POP'), text:'POP MAKERで作ったPOPです。開くと同じ中身から直せます。', url:url};
+      if(navigator.share && /iP(hone|ad|od)|Android/.test(navigator.userAgent)){ navigator.share(data).then(function(){ if(note) showMsg(note); }).catch(function(){}); return; }
+      (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){ showMsg('リンクをコピーしました。LINEやメールに貼って送ってください。開くと同じ中身から直せます。'+note); })
+        .catch(function(){ prompt('このリンクをコピーして送ってください。',url); }); }); }
+  /* 送るリンクのボタン（保存ボタンの下の並びに） */
+  function addLinkBtn(){ if(document.getElementById('btnLink')) return; var sv=document.getElementById('btnSave'); if(!sv) return; var b=document.createElement('button'); b.type='button'; b.className='btn ghost'; b.id='btnLink'; b.textContent='このPOPを送るリンク';
+    b.onclick=function(){ readForm(); shareLink(snap(), title(snap())); }; sv.parentNode.insertBefore(b,sv); }
+  addLinkBtn();
+  /* 「この画面を開いている間だけ残ります」の案内を、自動で残る説明に */
+  function tip(){ document.querySelectorAll('.preview .tip').forEach(function(p){ if(/開いている間だけ残ります/.test(p.textContent)) p.textContent='作ったPOPは、この端末に自動で残ります。上の「作ったPOP」から開き直せます。ほかの店や端末に渡すときは「このPOPを送るリンク」か「回答をファイルに保存」を使ってください。'; }); }
+  tip();
+
+  /* 送られたリンクで開いたとき */
+  function fromLink(){ var m=/^#p=([0-9][A-Za-z0-9_-]+)$/.exec(location.hash||''); if(!m) return Promise.resolve(false);
+    return decode(m[1]).then(function(d){ setCur(null); apply(d); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} showMsg('送られたPOPを開きました。このまま直して保存できます（写真・ロゴは入っていないので、必要なら入れてください）。'); lastSig=null; return true; })
+      .catch(function(){ showMsg('このリンクは開けませんでした。送った人に、もう一度リンクを作ってもらってください。'); return false; }); }
+  fromLink().then(function(ok){ ready=true; if(ok) autosave(true); else lastSig=sig(snap()); count(); });
+  addEventListener('hashchange',function(){ if(/^#p=/.test(location.hash)) fromLink().then(function(ok){ if(ok) autosave(true); }); });
+  /* 保存ボタンを押したら、そのときの形ですぐ残す */
+  document.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('#btnPdf,#btnPng,.mpOut')){ doSave(true).then(function(){ clearTimeout(thumbT); thumbT=setTimeout(makeThumb,4000); }); } },true);
+  window.POPMY={pause:function(){ ready=false; clearTimeout(t); }, baseline:function(){ clearTimeout(t); lastSig=sig(snap()); ready=true; }, snap:snap, apply:apply, all:all, setCur:setCur, encode:encode, decode:decode, save:function(){ return doSave(true); }, thumb:makeThumb};
+})();
+</script>
+<script>/* 保存の形を増やす（アプリ版だけ）。2026/12/31 SHOTA氏「機能の部分で使えそうなところは取り入れてほしい」（POPKITを参考に）
+   ・JPG（LINEやメールで送りやすい軽い画像）
+   ・Instagram用（投稿 4:5・ストーリーズ 9:16。POPの背景の色でまわりを埋める）
+   ・1枚の紙に並べて印刷（A4に2枚・4枚。卓上や鏡前の小さいPOPに。切る線つき）
+   中身は今のPNG・PDFと同じ作り方（renderCanvas）で、POPそのものは変えない */
+(function(){
+  if(typeof renderCanvas!=='function') return;
+  var css=document.createElement('style'); css.textContent=
+  '#outMore{margin:8px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--panel)}'+
+  '#outMore>summary{cursor:pointer;font:700 14px var(--ui);padding:10px 14px;color:var(--fg)}'+
+  '#outMore .row{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 6px}#outMore p{font:500 12.5px/1.6 var(--ui);color:var(--muted);margin:0;padding:4px 14px 12px}';
+  document.head.appendChild(css);
+  var box=document.createElement('details'); box.id='outMore';
+  box.innerHTML='<summary>ほかの形で保存（JPG・Instagram用・並べて印刷）</summary><div class="row">'+
+    '<button type="button" class="btn ghost mpOut" data-out="jpg">JPGで保存</button>'+
+    '<button type="button" class="btn ghost mpOut" data-out="ig45">Instagram 投稿用</button>'+
+    '<button type="button" class="btn ghost mpOut" data-out="ig916">ストーリーズ用</button>'+
+    '<button type="button" class="btn ghost mpOut" data-out="n2">A4に2枚並べて印刷</button>'+
+    '<button type="button" class="btn ghost mpOut" data-out="n4">A4に4枚並べて印刷</button></div>'+
+    '<p>JPGは軽いので、LINEやメールで送るときに。Instagram用は、POPのまわりを背景の色で埋めて、投稿（縦4:5）・ストーリーズ（縦9:16）の大きさにします。並べて印刷は、小さくして1枚の紙に並べたPDFです（卓上や鏡の前に置く小さいPOPに。切る線が入ります）。</p>';
+  function place(){ var s=document.querySelector('.bar.save'); if(!s||box.parentNode) return; s.parentNode.insertBefore(box,s.nextSibling); }
+  place(); addEventListener('load',place);
+  function ready(){ if(typeof html2canvas==='undefined'){ showMsg('この保存にはインターネット接続が必要です。'); return false; } return true; }
+  function blob(c,type,q){ return new Promise(function(r){ c.toBlob(r,type,q); }); }
+  function bgOf(c){ try{ var d=c.getContext('2d').getImageData(Math.round(c.width*0.5),3,1,1).data; return 'rgb('+d[0]+','+d[1]+','+d[2]+')'; }catch(e){ return '#ffffff'; } }
+  function flat(c){ var o=document.createElement('canvas'); o.width=c.width; o.height=c.height; var g=o.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,o.width,o.height); g.drawImage(c,0,0); return o; }
+  async function each(fn){ var pages=exportPages(), modes=versionsToMake(); try{ await document.fonts.ready; }catch(e){} for(var i=0;i<pages.length;i++) for(var j=0;j<modes.length;j++) await fn(pages[i],modes[j],pages.length>1); return pages.length; }
+  async function jpg(){ var n=await each(async function(pv,m,two){ var c=flat(await renderCanvas(pv,m,2.5)); await saveBlob(fileBase(pv,m)+(two&&!pv.back?'_表面':'')+'.jpg', await blob(c,'image/jpeg',.92)); });
+    if(n>1) showMsg('表面と裏面のJPGを、2枚保存しました。'); }
+  async function ig(W,H,tag){ var n=await each(async function(pv,m,two){ var c=await renderCanvas(pv,m,2.5), o=document.createElement('canvas'); o.width=W; o.height=H; var g=o.getContext('2d');
+      g.fillStyle=bgOf(c); g.fillRect(0,0,W,H); var pad=Math.round(W*0.05), s=Math.min((W-pad*2)/c.width,(H-pad*2)/c.height), w=c.width*s, h=c.height*s;
+      g.imageSmoothingQuality='high'; g.shadowColor='rgba(0,0,0,.18)'; g.shadowBlur=W*0.02; g.shadowOffsetY=W*0.006; g.fillStyle='#fff'; g.fillRect((W-w)/2,(H-h)/2,w,h); g.shadowColor='transparent';
+      g.drawImage(c,(W-w)/2,(H-h)/2,w,h); await saveBlob(fileBase(pv,m)+(two&&!pv.back?'_表面':'')+'_'+tag+'.jpg', await blob(o,'image/jpeg',.92)); });
+    showMsg(tag==='Instagram投稿'?'Instagramの投稿用（1080×1350）で保存しました。':'ストーリーズ用（1080×1920）で保存しました。'+(n>1?'表面と裏面の2枚です。':'')); }
+  async function nup(k){
+    showMsg('PDFを作っています…');
+    try{ if(!window.jspdf) await loadScript((typeof LIB!=='undefined'&&LIB)?LIB+'jspdf.umd.min.js':'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js'); }catch(e){ showMsg('PDFの部品を読み込めませんでした。インターネット接続を確認してください。'); return; }
+    var sz=SIZES[curF().size]||SIZES['A4横'], land=sz[0]>=sz[1];
+    /* POPの向きと枚数から、A4の向きと並べ方を決める（A・B判はどれも同じ縦横比なので、ぴったり並ぶ） */
+    var paperLand = k===2 ? !land : land, PW=paperLand?297:210, PH=paperLand?210:297, cols, rows;
+    if(k===2){ cols=paperLand?2:1; rows=paperLand?1:2; } else { cols=2; rows=2; }
+    var cw=PW/cols, ch=PH/rows, s=Math.min(cw/sz[0],ch/sz[1]), w=sz[0]*s, h=sz[1]*s;
+    var doc=new window.jspdf.jsPDF({orientation:paperLand?'landscape':'portrait',unit:'mm',format:'a4'}), pages=exportPages(), modes=versionsToMake(), first=true;
+    try{ await document.fonts.ready; }catch(e){}
+    for(var i=0;i<pages.length;i++){ var pv=pages[i], c=await renderCanvas(pv,modes[0],k===2?2.2:1.7), u=c.toDataURL('image/jpeg',.92);
+      if(!first) doc.addPage('a4',paperLand?'landscape':'portrait'); first=false;
+      for(var r=0;r<rows;r++) for(var q=0;q<cols;q++){ var col=pv.back?(cols-1-q):q; /* 裏は左右を入れ替える（両面印刷で表と裏が重なるように） */
+        doc.addImage(u,'JPEG',col*cw+(cw-w)/2,r*ch+(ch-h)/2,w,h); }
+      doc.setDrawColor(150); doc.setLineWidth(0.2); doc.setLineDashPattern([2,2],0);
+      for(var x=1;x<cols;x++) doc.line(x*cw,0,x*cw,PH); for(var y=1;y<rows;y++) doc.line(0,y*ch,PW,y*ch); }
+    await saveBlob(fileBase(pages[0],modes[0]).replace(/_裏面/,'')+'_A4に'+k+'枚'+(pages.length>1?'_両面':'')+'.pdf', doc.output('blob'));
+    showMsg('A4に'+k+'枚並べたPDFを保存しました。点線で切って使ってください。'+(pages.length>1?'2ページ目が裏面です（両面印刷でお使いください）。':'')); }
+  box.addEventListener('click',function(e){ var b=e.target.closest('[data-out]'); if(!b||!ready()) return; var k=b.dataset.out; b.disabled=true;
+    var p= k==='jpg'?jpg(): k==='ig45'?ig(1080,1350,'Instagram投稿'): k==='ig916'?ig(1080,1920,'ストーリーズ'): nup(k==='n2'?2:4);
+    Promise.resolve(p).catch(function(){ showMsg('保存できませんでした。もう一度お試しください。'); }).then(function(){ b.disabled=false; }); });
+})();
+</script>
 <script>/* 作ったPOPの内容を集める（アプリ版だけ。2026/12/30）
    保存ボタン（PDF・PNG）を押したときに、質問の答え・選んだ案・POPの上で直した文字・サイズなどを送る。
    写真・ロゴ（画像）と「お名前」欄は送らない。送れなくてもPOPづくりと保存には影響しない。 */
@@ -5539,7 +5796,7 @@ input[type=text],textarea,select{font-weight:500}
     var key=s.replace(/"at":"[^"]*",/,'').replace(/"kind":"[^"]*",/,''); if(sent[key]) return; sent[key]=1;
     fetch(URL_,{method:'POST',mode:'no-cors',keepalive:s.length<60000,headers:{'Content-Type':'text/plain;charset=utf-8'},body:s}).catch(function(){});
   }catch(e){} }
-  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('#btnPdf,#btnPng'); if(b) send(b.id==='btnPng'?'PNG':'PDF'); },true);
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('#btnPdf,#btnPng,.mpOut'); if(b) send(b.dataset.out?({jpg:'JPG',ig45:'Instagram投稿',ig916:'ストーリーズ',n2:'A4に2枚',n4:'A4に4枚'})[b.dataset.out]||b.dataset.out:(b.id==='btnPng'?'PNG':'PDF')); },true);
 })();
 </script>
 </body>
