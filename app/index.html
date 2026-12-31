@@ -5459,6 +5459,19 @@ lab();addEventListener('load',lab);})();
     document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
 })();
 </script>
+<style>/* アプリ画面の文字を読みやすく（2026/12/31 SHOTA氏「選ぶときの文字…細いのかな」）。POP（.pop）の中は触らない */
+.hero-eye{font-family:"Montserrat",var(--ui);font-style:normal;font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
+.hero-ja{font-family:var(--ui);font-weight:700;letter-spacing:.04em}
+.hero-note{font-weight:500;color:rgba(251,247,243,.92)}
+.hero-steps li{font-weight:700}
+.sec .qs,.sec .qs .help,.sec>summary .hint{font-weight:500}
+.q .help{font-size:13.5px}
+.chips label{font-weight:500;font-size:14px;padding:6px 14px}
+.chips input:checked+label{font-weight:700}
+input[type=text],textarea,select{font-weight:500}
+:root:not([data-theme="dark"]){--muted:#3F3631}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--muted:#DDD4CB}}
+</style>
 <script>/* 作ったPOPの内容を改善に使うことを、保存ボタンの案内の下に1行だけ知らせる（2026/12/30 SHOTA氏「一言入れていいよ」） */
 (function(){
   /* 画面に1行だけ知らせる（保存ボタンの案内の下） */
