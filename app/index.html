@@ -5469,5 +5469,28 @@ lab();addEventListener('load',lab);})();
   note(); addEventListener('load',note);
 })();
 </script>
+<script>/* 作ったPOPの内容を集める（アプリ版だけ。2026/12/30）
+   保存ボタン（PDF・PNG）を押したときに、質問の答え・選んだ案・POPの上で直した文字・サイズなどを送る。
+   写真・ロゴ（画像）と「お名前」欄は送らない。送れなくてもPOPづくりと保存には影響しない。 */
+(function(){
+  var URL_='https://script.google.com/macros/s/AKfycbzOPCIfj-fvM_tBAQMv8hW-0N8vQCfDFUO2LSRizU3IUK9RP81P5_KEuZGZy9Yaw2OoIQ/exec'; if(!/^https:\/\//.test(URL_)) return;
+  var SKIP={person:1,personMsg:1,personImg:1};
+  function clean(v,d){ if(d>6||v==null) return v; if(typeof v==='string') return /^data:/.test(v)||v.length>4000?'':v;
+    if(Array.isArray(v)) return v.map(function(x){return clean(x,d+1);});
+    if(typeof v==='object'){ var o={}; Object.keys(v).forEach(function(k){ if(SKIP[k]) return; var c=clean(v[k],d+1); if(c!==''&&c!==undefined) o[k]=c; }); return o; }
+    return v; }
+  var sent={};
+  function send(kind){ try{
+    var fr=typeof curF==='function'?curF():null, bk=typeof curB==='function'?curB():null; if(!fr) return;
+    var body={kind:kind, at:new Date().toISOString(), app:'pop-maker-app', device:/iP(hone|ad|od)|Android/.test(navigator.userAgent)?'スマホ・タブレット':'パソコン',
+      size:fr.size||'', purpose:fr.purpose||'', name:fr.name||'', sel:(typeof state!=='undefined'&&state)?state.sel:null,
+      answers:clean(fr,0), back:bk?clean(bk,0):null, edits:(typeof state!=='undefined'&&state&&state.side!=='B')?clean(state.edits||{},0):{}};
+    var s=JSON.stringify(body); if(s.length>60000) { body.edits={}; s=JSON.stringify(body); }
+    var key=s.replace(/"at":"[^"]*",/,'').replace(/"kind":"[^"]*",/,''); if(sent[key]) return; sent[key]=1;
+    fetch(URL_,{method:'POST',mode:'no-cors',keepalive:s.length<60000,headers:{'Content-Type':'text/plain;charset=utf-8'},body:s}).catch(function(){});
+  }catch(e){} }
+  document.addEventListener('click',function(e){ var b=e.target&&e.target.closest&&e.target.closest('#btnPdf,#btnPng'); if(b) send(b.id==='btnPng'?'PNG':'PDF'); },true);
+})();
+</script>
 </body>
 </html>
