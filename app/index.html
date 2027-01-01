@@ -5892,7 +5892,7 @@ input[type=text],textarea,select{font-weight:500}
      案は同じ答え・同じ文字のまま形だけを変えたものなので、切り替えても入れた文字は消えない。ベースを閉じるとPOPの下の帯へ戻る
      （2027/01/01 SHOTA氏「見本から始めるが…メニュー紹介とか商品紹介とか…被ってる」「メニュー紹介って押したら、メニュー紹介の案が何個か出てくる」） */
   function addVar(grid){ var vb1=document.getElementById('variants'); if(!vb1) return; var w=document.createElement('div'); w.className='varwrap';
-    w.innerHTML='<div class="smphd"><b>案を選ぶ</b><span>上で選んだPOPの案です。押すとPOPが変わります。入れた文字はそのまま残り、あとからでも選び直せます。選ばなければ案1で進みます。</span></div>';
+    w.innerHTML='<div class="smphd"><b>案を選ぶ</b><span>上で選んだPOPの案です。押すとPOPが変わります。入れた文字はそのまま残り、あとから「ベース」を開いて選び直せます。選ばなければ案1で進みます。</span></div>';
     w.appendChild(vb1); var vm1=document.getElementById('vmore'); if(vm1) w.appendChild(vm1); grid.appendChild(w);
     /* 「ほかの形を見る」を押しても、案の所を見たままにする */
     w.addEventListener('click',function(e){ if(!e.target.closest('[data-vm]')) return; [60,250,600].forEach(function(t){ setTimeout(function(){ var r=w.getBoundingClientRect(), r0=bd.getBoundingClientRect(); bd.scrollTop+=r.top-r0.top-4; },t); }); },true); }
@@ -5947,6 +5947,8 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sStrip #variants[hidden]{display:none}'+
   'html.simple2 #sStrip #variants .vcard{flex:none;zoom:.42;margin:0}html.simple2 #sStrip #variants .vcard .cap{font-size:22px}'+
   'html.simple2 #sStrip #vmore{display:none!important}'+
+  /* POPの下の案の列は出さない：案はベースの中で選ぶ（2027/01/01 SHOTA氏「ベースで選ぶからいらなくない？」） */
+  'html.simple2 #sStrip #variants{display:none!important}'+
   'html.simple2 #sSheet .varwrap{display:block}html.simple2 #sSheet .varwrap:has(>#variants[hidden]){display:none}'+
   'html.simple2 #sSheet .varwrap #variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px;overflow:visible}'+
   'html.simple2 #sSheet .varwrap .vcard{zoom:.6;margin:0;width:auto}html.simple2 #sSheet .varwrap .vcard .cap{font-size:19px;line-height:1.35}html.simple2 #sSheet .varwrap .vcard[aria-pressed=true]{border-width:4px;box-shadow:0 0 0 3px var(--accent)}'+
@@ -5962,7 +5964,7 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sSheet .bd{border-top:0;margin-top:0;padding-top:4px}html.simple2 #sSheet .donebtn{display:block;width:100%;margin:16px 0 8px;font:800 16px var(--ui);border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px}'+
   'html.simple2 #sSheet{padding-top:6px}html.simple2 #sSheet:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 4px}'+
   'html.simple2 #sNote{display:none}html.simple2 #sSheet #form>#sidetabs{display:none!important}'+
-  'html.simple2 #sStrip #lint:not(.full){max-height:1.6em;white-space:nowrap;text-overflow:ellipsis}'+
+  'html.simple2 #sStrip #lint:not(.full){max-height:calc(3.2em + 20px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}'+
   /* 変わった所を、少しのあいだ枠で知らせる */
   '.sChg{animation:sChg 1.6s ease-out}@keyframes sChg{0%{box-shadow:0 0 0 3px #f0b429,0 0 0 9px rgba(240,180,41,.45)}100%{box-shadow:0 0 0 3px rgba(240,180,41,0),0 0 0 16px rgba(240,180,41,0)}}';
   document.head.appendChild(css2);
@@ -6190,7 +6192,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101133807";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101134244";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
