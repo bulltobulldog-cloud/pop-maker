@@ -6192,13 +6192,21 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101134244";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101135410";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
        画面を見ていなかった（戻ってきた）時 → 作りかけを残してから自動で読み直す（作りかけはそのまま続く）
        使っている最中 → 下に「新しくなりました［更新する］」を出す（押すまで勝手に読み直さない）
    ・読み直した後は「新しくなったこと」を1回だけ知らせる（news.json の一番新しい分） */
+/* お知らせ（画面の下に出る黒い帯）に×の閉じるボタンを付ける。自然に消える動きはそのまま（2027/01/01 SHOTA氏「閉じるボタンも一緒に出るように…×ボタンみたいな」） */
+(function(){
+  if(typeof showMsg!=='function') return; var o=showMsg;
+  var st=document.createElement('style'); st.textContent='#toast.hasx{padding-right:46px}#toast .tx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font:700 18px/34px sans-serif;text-align:center;cursor:pointer;padding:0}#toast{pointer-events:auto}html.simple2 #toast{top:62px;bottom:auto!important;left:10px;right:10px;transform:none;max-width:none!important}';
+  document.head.appendChild(st);
+  showMsg=function(t){ var r=o.apply(this,arguments); var el=document.getElementById('toast'); if(el && !el.querySelector('.tx')){ var x=document.createElement('button'); x.type='button'; x.className='tx'; x.setAttribute('aria-label','閉じる'); x.textContent='×';
+      x.addEventListener('click',function(e){ e.stopPropagation(); el.hidden=true; try{ clearTimeout(o._t); clearTimeout(showMsg._t); }catch(err){} }); el.appendChild(x); el.classList.add('hasx'); } return r; };
+})();
 (function(){
   var VER=window.POP_VER||''; if(!VER) return;
   var busy=false, shown=false, hiddenAt=0;
