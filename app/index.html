@@ -2926,6 +2926,10 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.need .nrh{font-family:"Noto Sans JP",var(--p-body);font-weight:800;font-size:calc(var(--u)*4.4);letter-spacing:.03em;line-height:1.35;color:var(--p-ink)}
 .pop .body.need .nrh .nn{color:var(--p-accent);margin-right:.35em}
 .pop .body.need .nrd{font-family:"Noto Sans JP",var(--p-body);font-size:calc(var(--u)*3.2);line-height:1.65;color:var(--p-ink)}
+.pop .body.need.nl-row .nrt{flex:none}.pop .body.need.nl-row .nrs{flex:none;flex-direction:row;gap:calc(var(--u)*2.6)}.pop .body.need.nl-row .nr{flex:1 1 0;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:calc(var(--u)*1.6);padding:calc(var(--u)*2.8) calc(var(--u)*3.2)}.pop .body.need.nl-row .ni{width:calc(var(--u)*10);height:calc(var(--u)*10)}
+.pop .body.need.nl-row.nw .ntop{align-items:center}.pop .body.need.nl-row.nw .nl{justify-content:center}.pop .body.need.nl-row .nl2{flex:1.1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.pop .body.need.np.nl-row .nrt{flex:1;min-height:0}.pop .body.need.np.nl-row .nrs{flex:1;min-height:0}.pop .body.need.np.nl-row .nr{justify-content:center}
+.pop .body.need.nl-chk .nck{order:-1}.pop .body.need.nl-chk .nck-q{font-size:calc(var(--u)*4.8)}
 .pop .body.need .nband{display:flex;align-items:center;justify-content:space-between;gap:calc(var(--u)*4);border-top:calc(var(--u)*.3) solid var(--p-accent2);padding-top:calc(var(--u)*3)}
 .pop .body.need .ncl-t{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*5);line-height:1.45;letter-spacing:.04em;min-width:0}
 .pop .body.need .nnext{flex:none;background:var(--p-accent);color:var(--p-onaccent);font-family:"Noto Sans JP",sans-serif;font-weight:800;font-size:calc(var(--u)*3.9);letter-spacing:.06em;border-radius:999px;padding:calc(var(--u)*2.2) calc(var(--u)*6)}
@@ -3948,7 +3952,9 @@ function variantList(v){
   let order=[...(TYPE_ORDER[v.purpose]||TYPE_ORDER['メニュー紹介'])];
   if(useReplica(v)) return state.replica.pages.map((pg,i)=>({type:'replica', appeal:'ベース'+(i+1), copyType:'', idx:i}));
   if(isSol(v)) return [{type:'sol', appeal:(lines(v.appeal)[0]||'').replace('その答えが、【髪質改善】。', String(v.name||'').trim()?`その答えが、【${String(v.name).trim()}】。`:'その答えが、【髪質改善】。'), copyType:'', idx:0}];
-  if(v.purpose===NEED) return [{type:'need', appeal:(lines(v.appeal)[0]||'（いちばん大きく入る文を書いてください）'), copyType:'', idx:0}];
+  if(v.purpose===NEED){ /* 必要性も、同じ中身のまま並べ方だけを変えた案を3つ出す（2027/01/01 SHOTA氏「必要性を伝えるにも他の部分に選べる案を出した方がいい」） */
+    const ap=(lines(v.appeal)[0]||'（いちばん大きく入る文を書いてください）');
+    return [{type:'need', appeal:ap, copyType:'理由カード', nl:'', idx:0},{type:'need', appeal:ap, copyType:'見出しと理由を横に', nl:'row', idx:1},{type:'need', appeal:ap, copyType:'チェックから', nl:'chk', idx:2}]; }
   if(SPECIAL.includes(v.purpose)) return [{type:v.purpose==='QR案内'?'qrc':'guide', appeal:(lines(v.appeal)[0]||v.name||'ご案内'), copyType:'', idx:0}];
   if(v.base==='ある' && v.baseType){ order=[v.baseType,...order.filter(t=>t!==v.baseType)]; }
   const lk=v.purpose!=='メニュー表' && !(v.base==='ある'&&v.baseType) && purposeLayout(v); if(lk){ order=[lk,...order.filter(t=>t!==lk)]; }
@@ -4312,9 +4318,15 @@ function needPOP(v, vt, t, vs, k, P){
   const band=`<div class="nband">${has(v.needClose)?ed(k+'ncl', esc(v.needClose.trim()), 'div', 'ncl-t'):'<span></span>'}${ed(k+'nnext', hasBack(curF()||v)?'どうすればいい？　答えは裏面へ →':'くわしくは、スタッフへお気軽に', 'div', 'nnext')}${qrBlock(v)}</div>`;
   const note=has(v.needNote)?ed(k+'nnote', esc(v.needNote.trim()), 'p', 'nnote'):'';
   const rec=recBlock(v,k+'n');
-  const inner = P ? `${head}${chk}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
-                  : `<div class="ntop"><div class="nl">${head}${chk}${rec}</div><div class="nrt">${q}${cards}</div></div>${band}${note}`;
-  return wrap(v, vt, t, vs, cs, `<div class="body need ${P?'np':'nw'}">${inner}</div>`, '', '');
+  /* 案ごとの並べ方：'' 理由カード（今まで）／row 見出しを上に大きく・理由を横に3つ／chk お悩みチェックから読ませる */
+  const lay=vt.nl||'';
+  const inner = lay==='row' ? (P ? `${head}<div class="nrt">${q}${cards}</div>${chk}${rec}${band}${note}`
+                                : `<div class="ntop"><div class="nl">${head}${rec}</div><div class="nl2">${chk}</div></div><div class="nrt">${q}${cards}</div>${band}${note}`)
+              : lay==='chk' ? (P ? `${chk}${head}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
+                                : `<div class="ntop"><div class="nl">${chk}${head}${rec}</div><div class="nrt">${q}${cards}</div></div>${band}${note}`)
+              : (P ? `${head}${chk}<div class="nrt">${q}${cards}</div>${rec}${band}${note}`
+                   : `<div class="ntop"><div class="nl">${head}${chk}${rec}</div><div class="nrt">${q}${cards}</div></div>${band}${note}`);
+  return wrap(v, vt, t, lay?{...vs,band:false,mirror:false,big:false,invert:false}:vs, cs, `<div class="body need ${P?'np':'nw'}${lay?' nl-'+lay:''}">${inner}</div>`, '', '');
 }
 // イラスト型（オリジナルの線画）：見る人がひと目で分かるように、絵で「使う前→使ったあと」や「使い方」を見せる
 const ILL_FIG={
@@ -4682,7 +4694,7 @@ function render(){
   const mw=170, sc=mw/(w*3.7795);
   // 表面を作っているときは表面の案だけ、裏面のときは裏面の案だけを並べます
   const onSide=vt=>!hasBack(curF()) || !!vt.back===(state.side==='B'); vbox.hidden=list.filter(onSide).length<2;
-  vbox.innerHTML=list.map((vt,i)=>!onSide(vt)?'':`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}・裏面`:(hasBack(curF())?`案${vt.pn||i+1}・表面`:`案${vt.pn||i+1}`)}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}・${styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
+  vbox.innerHTML=list.map((vt,i)=>!onSide(vt)?'':`<button type="button" class="vcard" aria-pressed="${i===state.sel}" data-i="${i}"><div class="mini" style="width:${mw}px;height:${h*3.7795*sc}px;position:relative"><div style="transform:scale(${sc});transform-origin:0 0;position:absolute;left:0;top:0">${withCtx(vt.back,()=>popHTML(vt.vo||v,vt,withPrice))}</div></div><span class="cap">${vt.back?`案${vt.pn}・裏面`:(hasBack(curF())?`案${vt.pn||i+1}・表面`:`案${vt.pn||i+1}`)}：${vt.copyType?`<b>${vt.copyType}</b>／`:''}${TYPES[vt.type].name}${vt.type==='need'?'':'・'+styleOf(vt.vo||v,vt.sidx!=null?vt.sidx:i).name}${(vt.vo||v).mood==='おまかせ'?`・${moodOf(vt.vo||v,vt.sidx!=null?vt.sidx:i)}`:''}</span></button>`).join('');
   vbox.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
   { const sd=hasBack(curF())&&state.side==='B'?'B':'F', L=(state._ordLen||{})[sd]||0; let mb=$('#vmore');
     if(!mb){ mb=document.createElement('div'); mb.id='vmore'; mb.className='vmore'; vbox.after(mb);
@@ -6175,7 +6187,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101123532";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101130602";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
