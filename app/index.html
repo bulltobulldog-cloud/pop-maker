@@ -5672,7 +5672,7 @@ input[type=text],textarea,select{font-weight:500}
   var bar=document.createElement('div'); bar.id='mpBar';
   bar.innerHTML='<button type="button" id="mpOpen">作ったPOP<b id="mpCount">0</b></button>';
   var panel=document.createElement('div'); panel.id='mpPanel'; panel.hidden=true;
-  panel.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-labelledby="mpTtl"><button type="button" class="x" data-mp="close">閉じる</button><h2 id="mpTtl">作ったPOP</h2><p class="lead">作ったPOPは、この端末に自動で残ります。押すと続きから直せます。「複製」は、同じ中身で別のPOPを作るときに。保存した時のPOPの文字は、ツールの改善に使います（写真・ロゴは送りません）。</p><div id="mpList"></div></div>';
+  panel.innerHTML='<div class="in" role="dialog" aria-modal="true" aria-labelledby="mpTtl"><button type="button" class="x" data-mp="close">閉じる</button><h2 id="mpTtl">作ったPOP</h2><p class="lead">作ったPOPは、この端末に自動で残ります。押すと続きから直せます。「複製」は、同じ中身で別のPOPを作るときに。</p><div id="mpList"></div></div>';
   document.body.appendChild(panel);
   function place(){ var f=document.getElementById('form'); if(!f||bar.parentNode) return; var st=document.querySelector('#startBar .hd'); if(st) st.appendChild(bar); else f.insertBefore(bar,f.firstChild); }
   place(); addEventListener('load',place);
@@ -6189,7 +6189,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101131732";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101131931";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
