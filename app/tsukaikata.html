@@ -20,6 +20,12 @@ img{max-width:100%;height:auto;display:block}
 .wrap{max-width:980px;margin:0 auto;padding:0 16px}
 .hero{background:var(--acc);color:#fff;padding:18px 0 30px}
 .hero .wrap{display:flex;flex-direction:column;gap:12px}
+/* 戻るボタン：上の帯はスクロールしても消えない（2027/01/01 SHOTA氏「戻るとき分かりづらい」） */
+.topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+.tb-back{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:22px;background:var(--acc);color:#fff;font-weight:800;font-size:16px;text-decoration:none}
+.topbar span{font-weight:800;color:var(--sub);font-size:14px}
+.endback{display:flex;justify-content:center;align-items:center;min-height:54px;margin:0 0 18px;border-radius:16px;background:var(--acc);color:#fff;font-weight:800;font-size:17px;text-decoration:none}
 .back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;font-size:15px}
 .hero small{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:.14em;opacity:.85}
 .hero p{max-width:34em}
@@ -51,7 +57,7 @@ dl{margin-top:12px}
   @page{size:A4;margin:10mm 12mm}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body{font-size:10pt;line-height:1.65;background:#fff}
-  .back{display:none}
+  .back,.topbar,.endback{display:none}
   .hero{padding:6mm 0}
   section{padding:6mm 0;break-inside:auto}
   .g.two{grid-template-columns:1fr 1fr}.g.three{grid-template-columns:repeat(3,1fr)}
@@ -63,9 +69,9 @@ dl{margin-top:12px}
 </head>
 <body>
 
+<nav class="topbar"><div class="wrap"><a class="tb-back js-back" href="index.html">← POPづくりに戻る</a><span>使い方</span></div></nav>
 <header class="hero">
   <div class="wrap">
-    <a class="back" id="back" href="index.html?ui=simple">← POPを作る画面へ戻る</a>
     <small>POP MAKER</small>
     <h1>POPメーカーの使い方</h1>
     <div class="lines">
@@ -233,15 +239,16 @@ dl{margin-top:12px}
 
 <footer class="foot">
   <div class="wrap">
+    <a class="endback js-back" href="index.html">← POPづくりに戻る</a>
     <p>このページは、A4で印刷して配ることもできます。</p>
   </div>
 </footer>
 
 <script>
 // 戻る：POPを作る画面から来た時は、その画面へそのまま戻る（作りかけの状態も残る）
-document.getElementById('back').addEventListener('click',function(e){
+document.querySelectorAll('.js-back').forEach(function(a){ a.addEventListener('click',function(e){
   try{ var r=document.referrer; if(r && new URL(r).origin===location.origin && history.length>1){ e.preventDefault(); history.back(); } }catch(err){}
-});
+}); });
 </script>
 </body>
 </html>
