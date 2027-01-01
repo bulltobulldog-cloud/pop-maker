@@ -5496,6 +5496,9 @@ lab();addEventListener('load',lab);})();
   }); }
   var orig=fitMenus; fitMenus=function(root){ try{ apply(root||document); }catch(e){} return orig.apply(this,arguments); };
 })();
+/* スマホで「質問に答える」を開いている間はPOPが隠れていて大きさを測れず、字体と説明文の大きさの直しが効かない。
+   「POPを見る」に切り替えたときに、もう一度作り直して直しを効かせる（保存する画像は前から正しい） */
+(function(){ if(typeof setMTab!=='function') return; var o=setMTab; setMTab=function(t){ var r=o.apply(this,arguments); if(t==='pop' && typeof render==='function') requestAnimationFrame(function(){ render(); }); return r; }; })();
 </script>
 <style>/* アプリ画面の文字を読みやすく（2026/12/31 SHOTA氏「選ぶときの文字…細いのかな」）。POP（.pop）の中は触らない */
 .hero-eye{font-family:"Montserrat",var(--ui);font-style:normal;font-weight:700;font-size:12px;letter-spacing:.24em;text-transform:uppercase}
