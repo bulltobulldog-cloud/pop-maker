@@ -5862,7 +5862,7 @@ input[type=text],textarea,select{font-weight:500}
   document.body.classList.add('simple');
   var prev=document.querySelector('.preview'), form=document.getElementById('form');
   /* 上の細い帯：名前と「作ったPOP」 */
-  var top=document.createElement('div'); top.id='sTop'; top.innerHTML='<b>POP MAKER</b><div class="r"><button type="button" id="sMy">作ったPOP<span id="sMyN"></span></button></div>';
+  var top=document.createElement('div'); top.id='sTop'; top.innerHTML='<b>POP MAKER</b><div class="r"><a id="sHelp" href="tsukaikata.html">使い方</a><button type="button" id="sMy">作ったPOP<span id="sMyN"></span></button></div>';
   prev.parentNode.insertBefore(top, prev.parentNode.firstChild);
   var lay=document.querySelector('.layout'); lay.parentNode.insertBefore(top, lay);
   top.querySelector('#sMy').onclick=function(){ var b=document.getElementById('mpOpen'); if(b) b.click(); };
@@ -5933,6 +5933,8 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sTop .ur svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
   'html.simple2 #sTop .ur:disabled{opacity:.3}'+
   'html.simple2 #sTop b{font-size:14px}'+
+  /* いつでも開ける使い方（2027/01/01 SHOTA氏「最初に配って使い方わかんねえとか言う人いそうだから」） */
+  'body.simple #sTop #sHelp{font:700 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 12px;text-decoration:none;display:inline-flex;align-items:center}'+
   '#sStage{display:none}html.simple2 #sStage{display:flex;flex-direction:column;position:fixed;left:0;right:0;z-index:70;background:color-mix(in srgb,var(--line) 55%,var(--bg));overflow:hidden}'+
   'html.simple2 #sStage>#sidetabs2{flex:none;margin:6px 8px 0;padding:6px 8px}html.simple2 #sStage>#sidetabs2 small{display:none}'+
   'html.simple2 #sView{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}'+
@@ -6187,7 +6189,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101130602";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101131358";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>POPメーカーの使い方</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<!-- POPメーカーの使い方（アプリの右上「使い方」から開く。A4で印刷もできる）
+     2027/01/01 SHOTA氏「最初に配って使い方わかんねえとか言う人いそうだから」。画面の写真は試し用のシンプルな画面（?ui=simple）。画面が変わったら tsukaikata/ の写真を撮り直す -->
+<style>
+:root{color-scheme:light;--bg:#F1EEEA;--card:#fff;--ink:#1F1A17;--sub:#544A42;--line:#D3CBC1;--acc:#A0475A;--on:#fff;--pink:#F6E3E7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 "Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3{line-height:1.4;margin:0;text-wrap:balance;word-break:auto-phrase}
+h1{font-size:clamp(28px,6vw,40px);font-weight:900}
+h2{font-size:clamp(22px,4.6vw,28px);font-weight:900}
+h3{font-size:19px;font-weight:800}
+p,ol,ul,dl,dd{margin:0;padding:0}
+img{max-width:100%;height:auto;display:block}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.hero{background:var(--acc);color:#fff;padding:18px 0 30px}
+.hero .wrap{display:flex;flex-direction:column;gap:12px}
+.back{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:22px;background:#fff;color:var(--ink);font-weight:800;text-decoration:none;font-size:15px}
+.hero small{display:block;font:700 13px Montserrat,sans-serif;letter-spacing:.14em;opacity:.85}
+.hero p{max-width:34em}
+section{padding:34px 0}
+section.alt{background:#fff}
+.lead{margin-top:6px;color:var(--sub)}
+.lines p+p{margin-top:2px}
+ol.flow{list-style:none;counter-reset:n;display:grid;gap:10px;margin-top:16px}
+ol.flow li{counter-increment:n;position:relative;padding:14px 16px 14px 56px;background:var(--card);border-radius:14px;border:1px solid var(--line)}
+section.alt ol.flow li{background:var(--bg);border:0}
+ol.flow li::before{content:counter(n);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--on);font:800 16px/30px "Noto Sans JP",sans-serif;text-align:center}
+ol.flow b{display:block;font-size:17px}
+.tip{margin-top:20px;padding:14px 18px;border-radius:14px;background:var(--pink);font-weight:700}
+.g{display:grid;gap:26px;margin-top:20px}
+.c{background:var(--card);border-radius:16px;padding:16px;border:1px solid var(--line)}
+section.alt .c{background:var(--bg);border:0}
+.c img{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:#fff}
+.c img.shot{max-width:280px;margin-left:auto;margin-right:auto}
+.c .lines{margin-top:6px}
+.step{display:inline-block;background:var(--acc);color:#fff;border-radius:999px;font:800 13px/1 "Noto Sans JP",sans-serif;padding:6px 10px;margin-right:6px;vertical-align:2px}
+dl{margin-top:12px}
+.row{display:grid;gap:2px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row dt{font-weight:800;font-size:17px}
+.row dd{color:var(--ink)}
+.foot{padding:26px 0 40px;color:var(--sub);font-size:14px}
+@media(min-width:680px){.g.two{grid-template-columns:1fr 1fr}.row{grid-template-columns:16em 1fr}}
+@media(min-width:900px){.g.three{grid-template-columns:repeat(3,1fr)}}
+@media print{
+  @page{size:A4;margin:10mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{font-size:10pt;line-height:1.65;background:#fff}
+  .back{display:none}
+  .hero{padding:6mm 0}
+  section{padding:6mm 0;break-inside:auto}
+  .g.two{grid-template-columns:1fr 1fr}.g.three{grid-template-columns:repeat(3,1fr)}
+  .c{break-inside:avoid}.c img.shot{max-width:40mm}.c{padding:3mm}
+  ol.flow li{break-inside:avoid}
+  .row{grid-template-columns:42mm 1fr;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back" id="back" href="index.html?ui=simple">← POPを作る画面へ戻る</a>
+    <small>POP MAKER</small>
+    <h1>POPメーカーの使い方</h1>
+    <div class="lines">
+      <p>お店のPOPを、スマホで自分たちで作れます。</p>
+      <p>下のボタンを、左から順に押していくだけです。</p>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>基本の流れ</h2>
+    <p class="lead">画面の下のボタンと同じ順番です。</p>
+    <ol class="flow">
+      <li><b>ベース</b>何のPOPか、サイズ、裏面も作るかを選びます。<br>そのあと、出てきた案から形を選びます。</li>
+      <li><b>文字</b>メニュー名や商品名を入れます。<br>いちばん大きく入る文も、ここで直せます。</li>
+      <li><b>雰囲気</b>POPの色と雰囲気を選びます。</li>
+      <li><b>写真</b>商品やモデルの写真を入れます。<br>写真がなくても作れます。</li>
+      <li><b>ロゴ・QR</b>お店のロゴとQRコードを入れます。<br>なくても作れます。</li>
+      <li><b>出力形式</b>PDFや画像で保存して、印刷します。</li>
+    </ol>
+    <p class="tip">分からない所は、飛ばして大丈夫です。<br>選ばなかった所は、おすすめの形で入ります。</p>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>画面の見方</h2>
+    <p class="lead">上にPOP、下にボタンがあります。</p>
+    <div class="g two">
+      <div class="c">
+        <img src="tsukaikata/top.jpg" alt="画面の上の帯：元に戻す・やり直す・使い方・作ったPOP" width="780" height="104">
+        <h3>上の帯</h3>
+        <div class="lines">
+          <p>「元に戻す」で、1つ前の状態に戻ります。</p>
+          <p>「やり直す」で、戻した分を取り消します。</p>
+          <p>「使い方」で、このページが開きます。</p>
+          <p>「作ったPOP」で、今まで作ったPOPが見られます。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img src="tsukaikata/bar.jpg" alt="画面の下のボタン：ベース・文字・雰囲気・写真・ロゴ・QR・出力形式" width="780" height="148">
+        <h3>下のボタン</h3>
+        <div class="lines">
+          <p>左から順に押していくと、POPができあがります。</p>
+          <p>押すと、下から選ぶ欄が出ます。</p>
+          <p>選び終わったら、いちばん下の「できた」を押します。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/zoom.jpg" alt="POPを2本指で広げて拡大したところ" width="780" height="1688">
+        <h3>POPを大きくして見る</h3>
+        <div class="lines">
+          <p>POPを2本指で広げると、大きくなります。</p>
+          <p>1本指で動かすと、見たい所に動かせます。</p>
+          <p>右下の「全体を見る」で、1枚まるごとに戻ります。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img src="tsukaikata/strip.jpg" alt="POPの下に並ぶ案" width="780" height="238">
+        <h3>POPの下の案</h3>
+        <div class="lines">
+          <p>同じ文字のまま、形だけを変えた案です。</p>
+          <p>押すと、POPがその形に変わります。</p>
+          <p>入れた文字は消えません。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>1つずつの説明</h2>
+    <div class="g three">
+      <div class="c">
+        <img class="shot" src="tsukaikata/base.jpg" alt="ベースの画面：何のPOPですか？" width="780" height="1688">
+        <h3><span class="step">1</span>ベース</h3>
+        <div class="lines">
+          <p>最初に「何のPOPですか？」を選びます。</p>
+          <p>次にサイズと、裏面も作るかを選びます。</p>
+          <p>真っ白な紙から作る時は「自由に作る」を選びます。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/base_an.jpg" alt="ベースの画面：案を選ぶ" width="780" height="1688">
+        <h3><span class="step">1</span>ベースの続き（案を選ぶ）</h3>
+        <div class="lines">
+          <p>選んだPOPの案が、絵で3つ出ます。</p>
+          <p>「ほかの形を見る」で、続きの案が見られます。</p>
+          <p>選ばなければ、案1のまま進みます。</p>
+          <p>手持ちのPOPを元にしたい時は、その下の「ベースにしたいPOPはありますか？」へ。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/text.jpg" alt="文字の画面" width="780" height="1688">
+        <h3><span class="step">2</span>文字</h3>
+        <div class="lines">
+          <p>メニュー名や商品名を入れます。</p>
+          <p>入れると、悩みや特徴の例文が自動で入ります。</p>
+          <p>POPの文字を押して、その場で直すこともできます。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/mood.jpg" alt="雰囲気の画面" width="780" height="1688">
+        <h3><span class="step">3</span>雰囲気</h3>
+        <div class="lines">
+          <p>高級感、ナチュラル、かわいいなどから選びます。</p>
+          <p>選ぶだけで、色と書体が変わります。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/photo.jpg" alt="写真の画面" width="780" height="1688">
+        <h3><span class="step">4</span>写真</h3>
+        <div class="lines">
+          <p>「使う」を選んで、写真を選びます。</p>
+          <p>商品の写真は、背景を自動で消して切り抜きます。</p>
+          <p>写真がない時は「使わない」で、文字だけの形になります。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/logo.jpg" alt="ロゴ・QRの画面" width="780" height="1688">
+        <h3><span class="step">5</span>ロゴ・QR</h3>
+        <div class="lines">
+          <p>お店のロゴの画像を入れられます。</p>
+          <p>QRコードは、URLを入れるだけで自動で作ります。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/save.jpg" alt="出力形式の画面" width="780" height="1688">
+        <h3><span class="step">6</span>出力形式</h3>
+        <div class="lines">
+          <p>「PDFで保存」か「PNGで保存」を押します。</p>
+          <p>裏面もある時は、表と裏をまとめて保存します。</p>
+          <p>Instagram用の大きさや、A4に2枚・4枚並べる保存もここからできます。</p>
+        </div>
+      </div>
+      <div class="c">
+        <img class="shot" src="tsukaikata/mypop.jpg" alt="作ったPOPの一覧" width="780" height="1688">
+        <h3>作ったPOP</h3>
+        <div class="lines">
+          <p>作ったPOPは、この端末に自動で残ります。</p>
+          <p>押すと、続きから直せます。</p>
+          <p>「複製」で、同じ中身から別のPOPを作れます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>困ったとき</h2>
+    <dl>
+      <div class="row"><dt>途中で閉じてしまった</dt><dd>右上の「作ったPOP」に残っています。<br>押すと、続きから直せます。</dd></div>
+      <div class="row"><dt>前に作ったPOPを少し変えたい</dt><dd>「作ったPOP」で「複製」を押します。<br>元のPOPはそのまま残ります。</dd></div>
+      <div class="row"><dt>間違えて変えてしまった</dt><dd>左上の「元に戻す」を押します。</dd></div>
+      <div class="row"><dt>ほかのお店に同じPOPを渡したい</dt><dd>「出力形式」の「このPOPを送るリンク」を使います。<br>写真とロゴは入らないので、受け取った側で入れ直します。</dd></div>
+      <div class="row"><dt>印刷したい</dt><dd>「PDFで保存」して、そのPDFを印刷します。<br>裏面もある時は、両面印刷にします。</dd></div>
+      <div class="row"><dt>真っ白な紙から作りたい</dt><dd>「ベース」の「何のPOPですか？」で「自由に作る」を選びます。<br>写真と文字を入れて、指で動かせます。</dd></div>
+      <div class="row"><dt>使い方をもう一度見たい</dt><dd>POPを作る画面の右上「使い方」から、いつでもこのページが開きます。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>このページは、A4で印刷して配ることもできます。</p>
+  </div>
+</footer>
+
+<script>
+// 戻る：POPを作る画面から来た時は、その画面へそのまま戻る（作りかけの状態も残る）
+document.getElementById('back').addEventListener('click',function(e){
+  try{ var r=document.referrer; if(r && new URL(r).origin===location.origin && history.length>1){ e.preventDefault(); history.back(); } }catch(err){}
+});
+</script>
+</body>
+</html>
