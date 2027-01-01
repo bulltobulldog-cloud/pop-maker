@@ -5968,6 +5968,7 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sSheet .bd{border-top:0;margin-top:0;padding-top:4px}html.simple2 #sSheet .donebtn{display:block;width:100%;margin:16px 0 8px;font:800 16px var(--ui);border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px}'+
   'html.simple2 #sSheet{padding-top:6px}html.simple2 #sSheet:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 4px}'+
   'html.simple2 #sNote{display:none}html.simple2 #sSheet #form>#sidetabs{display:none!important}'+
+  'html.simple2 #sStrip #lint[hidden]{display:none!important}'+ /* 指摘0件の時に空の帯が残らないように */
   'html.simple2 #sStrip #lint:not(.full){max-height:none;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-bottom:0;border:0;border-bottom:8px solid #FFF6E0;box-shadow:0 0 0 1px #E8C877}'+
   /* 変わった所を、少しのあいだ枠で知らせる */
   '.sChg{animation:sChg 1.6s ease-out}@keyframes sChg{0%{box-shadow:0 0 0 3px #f0b429,0 0 0 9px rgba(240,180,41,.45)}100%{box-shadow:0 0 0 3px rgba(240,180,41,0),0 0 0 16px rgba(240,180,41,0)}}';
@@ -6200,7 +6201,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101161823";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101162304";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
