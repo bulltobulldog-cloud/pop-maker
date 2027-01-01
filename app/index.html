@@ -5962,10 +5962,16 @@ input[type=text],textarea,select{font-weight:500}
     stg.style.top=(T+tH)+'px'; stg.style.height=(room-sH)+'px'; moveSide(); fitView(); }
   /* POPを、見る場所に1枚まるごと収める（余白は少しだけ） */
   var z={s:1,x:0,y:0}, base=1;
-  function fitView(){ var st=document.getElementById('stage'), pop=st&&st.querySelector('.pop'); if(!pop) return;
-    var pw=pop.offsetWidth, ph=pop.offsetHeight, W=view.clientWidth-16, Hh=view.clientHeight-16; if(W<20||Hh<20) return;
+  /* 拡大したまま保てるように：描き直し・質問の開け閉め・画面の高さが変わった時は、拡大の倍率をそのまま残す。
+     1枚全体に戻すのは「全体を見る」、POPの紙の大きさが変わった時、最初だけ（2027/01/01 SHOTA氏「アップにすると戻っちゃう。ちゃんとアップにできるように」） */
+  var lastPW=0, lastPH=0, lastVW=0, lastVH=0;
+  function fitView(reset){ var st=document.getElementById('stage'), pop=st&&st.querySelector('.pop'); if(!pop) return;
+    var pw=pop.offsetWidth, ph=pop.offsetHeight, VW=view.clientWidth, VH=view.clientHeight, W=VW-16, Hh=VH-16; if(W<20||Hh<20) return;
     base=Math.min(W/pw, Hh/ph); pop.style.transform='scale('+base+')'; st.style.width=(pw*base)+'px'; st.style.height=(ph*base)+'px';
-    z={s:1,x:(view.clientWidth-pw*base)/2,y:(view.clientHeight-ph*base)/2}; paint(); }
+    var cx=(VW-pw*base)/2, cy=(VH-ph*base)/2;
+    if(reset || z.s<1.02 || pw!==lastPW || ph!==lastPH){ z={s:1,x:cx,y:cy}; }
+    else if(VW!==lastVW || VH!==lastVH){ var ox=lastVW/2, oy=lastVH/2, fx=(ox-z.x), fy=(oy-z.y); z.x=VW/2-fx; z.y=VH/2-fy; }
+    lastPW=pw; lastPH=ph; lastVW=VW; lastVH=VH; paint(); }
   function paint(){ wrap.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'; fitB.hidden=z.s<1.02; }
   if(typeof fitStage==='function'){ fitStage=function(){ fitView(); }; }
   /* 指で広げる・縮める・動かす（文字を押して直すのは、今まで通り） */
@@ -5978,10 +5984,14 @@ input[type=text],textarea,select{font-weight:500}
     if(k.length===2 && g.d){ var a=pts[k[0]], b=pts[k[1]], d=Math.hypot(a.x-b.x,a.y-b.y), s=Math.max(1,Math.min(5,g.z.s*d/g.d)), cx=(a.x+b.x)/2-r.left, cy=(a.y+b.y)/2-r.top, ox=g.cx-r.left, oy=g.cy-r.top;
       z.s=s; z.x=cx-(ox-g.z.x)*s/g.z.s; z.y=cy-(oy-g.z.y)*s/g.z.s; paint(); e.preventDefault(); }
     else if(g.pan){ var dx=e.clientX-g.sx, dy=e.clientY-g.sy; if(Math.abs(dx)+Math.abs(dy)>6) g.moved=true; if(g.moved){ z.x=g.z.x+dx; z.y=g.z.y+dy; paint(); } } });
-  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2 && g && g.d) g=null; if(!Object.keys(pts).length) g=null; if(z.s<1.02) fitView(); }
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2 && g && g.d) g=null; if(!Object.keys(pts).length) g=null; if(z.s<1.02) fitView(true); }
   view.addEventListener('pointerup',up); view.addEventListener('pointercancel',up);
   view.addEventListener('click',function(e){ if(g&&g.moved){ e.preventDefault(); e.stopPropagation(); } },true);
-  fitB.onclick=function(){ fitView(); };
+  fitB.onclick=function(){ fitView(true); };
+  /* iPhoneのSafariが画面ごと拡大してしまうのを止め、POPの場所だけ拡大する。Macのトラックパッドの2本指（ctrl＋ホイール）でも拡大できる */
+  ['gesturestart','gesturechange'].forEach(function(t){ view.addEventListener(t,function(e){ e.preventDefault(); },{passive:false}); });
+  view.addEventListener('wheel',function(e){ if(!e.ctrlKey) { if(z.s>1.02){ z.x-=e.deltaX; z.y-=e.deltaY; paint(); e.preventDefault(); } return; } e.preventDefault(); var r=view.getBoundingClientRect(), cx=e.clientX-r.left, cy=e.clientY-r.top, s2=Math.max(1,Math.min(5,z.s*Math.exp(-e.deltaY/120)));
+    z.x=cx-(cx-z.x)*s2/z.s; z.y=cy-(cy-z.y)*s2/z.s; z.s=s2; if(z.s<1.02) fitView(true); else paint(); },{passive:false});
   /* 変わった所を知らせる：質問を変えた直後の描き直しで、文字が変わった部分に枠を出す */
   var lastIn=0; form.addEventListener('input',function(){ lastIn=Date.now(); },true); form.addEventListener('change',function(){ lastIn=Date.now(); },true);
   function leaves(){ var st=document.getElementById('stage'); if(!st) return []; return [].slice.call(st.querySelectorAll('.pop *')).filter(function(e){ return !e.children.length && e.textContent.trim(); }); }
@@ -6152,7 +6162,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101114148";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101115146";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
