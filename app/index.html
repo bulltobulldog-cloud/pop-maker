@@ -6110,6 +6110,8 @@ input[type=text],textarea,select{font-weight:500}
     var hint=list.length?'':'<div class="fhint ph-empty">真っ白な紙です。下の「文字」「写真」から入れます。入れた物は、指で動かしたり、大きさを変えたりできます。</div>';
     return '<div class="pop '+(P?'P':'L')+' free" data-type="free" style="width:'+W+'mm;height:'+H+'mm;background:'+bg+';position:relative;overflow:hidden">'+hint+inner+'</div>'; }
   var p0=popHTML; popHTML=function(v,vt){ if(on(v)) return freeHTML(v); return p0.apply(this,arguments); };
+  /* 保存するファイルの名前も、白紙から作った時は「自由に作る」に（元の見本の名前「おすすめのご案内_ストーリー型」が付いていた） */
+  if(typeof fileBase==='function'){ var fb0=fileBase; fileBase=function(vt,mode){ if(on()){ var nm=String(state.v.name||'').replace(/[\\/:*?"<>|\s]/g,''); return 'POP_'+(nm&&nm!=='おすすめのご案内'?nm+'_':'')+'自由に作る'+(vt&&vt.back?'_裏面':''); } return fb0.apply(this,arguments); }; }
   /* 案は1つだけ（真っ白な紙に案はいらない） */
   if(typeof variantsAll==='function'){ var va=variantsAll; variantsAll=function(){ var l=va.apply(this,arguments); if(on(curF())){ var f=l.filter(function(x){ return !x.back; }); return f.length?[Object.assign({},f[0],{idx:0})]:l; } return l; }; }
   var css=document.createElement('style'); css.textContent=
@@ -6214,7 +6216,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101171607";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101172336";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
