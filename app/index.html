@@ -5465,7 +5465,12 @@ lab();addEventListener('load',lab);})();
       while(!fits()&&fs>f0*.4){ fs=fs*.96; c.style.fontSize=fs+'px'; }
     });
   }
-  noOrphan=function(root){ orig(root); try{ (root.querySelectorAll?root:document).querySelectorAll('.pop').forEach(function(p){ if(p.closest('#printArea')) return; fixQr(p); fixFoot(p); }); }catch(e){} };
+  /* 3) 「必要性を伝える」で理由の箱が下の帯（区切り線）まではみ出すときは、本文全体を少しずつ小さくして収める（2027/01/01 縦の「チェックから」案で見つかった） */
+  function fixNeed(pop){ var body=pop.querySelector('.body.need'); if(!body) return; var t=body.querySelector('.nrt'); if(!t) return;
+    var over=function(){ return t.scrollHeight>t.clientHeight+1; }; if(!over()) return;
+    var S=body.style.getPropertyValue('--short')||getComputedStyle(pop).getPropertyValue('--short').trim(); if(!S) return;
+    for(var k=.97;k>=.759;k-=.03){ body.style.setProperty('--short','calc(('+S+') * '+k.toFixed(2)+')'); body.style.setProperty('--u','calc(var(--short) / 180)'); body.style.setProperty('--u0','calc(var(--short) / 180)'); if(!over()) break; } }
+  noOrphan=function(root){ orig(root); try{ (root.querySelectorAll?root:document).querySelectorAll('.pop').forEach(function(p){ if(p.closest('#printArea')) return; fixQr(p); fixFoot(p); fixNeed(p); }); }catch(e){} };
   /* パソコンの印刷（PDF）では、画面のPOPで直した大きさをそのまま写す */
   addEventListener('beforeprint',function(){ try{ var sb=document.querySelector('#stage .pop .body'); if(!sb) return;
     document.querySelectorAll('#printArea .pop .body').forEach(function(b){ ['--short','--u','--u0'].forEach(function(k){ var v=sb.style.getPropertyValue(k); if(v) b.style.setProperty(k,v); else b.style.removeProperty(k); }); }); }catch(e){} });
@@ -6201,7 +6206,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101162304";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101170556";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
