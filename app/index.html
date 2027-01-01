@@ -4738,7 +4738,7 @@ function lintPop(){ const el=$('#lint'), pop=document.querySelector('#stage .pop
   const hd=pop.querySelector('.skick,.ncatch,.catch'); if(hd){ const n=(hd.innerText||'').replace(/\s/g,'').length; if(n>24) out.push(`<b>見出しが${n}文字です。</b>24文字以内にすると、2秒で伝わりやすくなります。`); }
   NG_RULES.forEach(([re,msg])=>{ const hit=[...new Set(txt.match(re)||[])]; if(hit.length) out.push(`<b>「${hit.map(esc).join('」「')}」</b>：${msg}。`); });
   out.push(...lintPro(pop, hd));
-  if(pop.querySelector('.ph-empty,.sph.empty,.gh-ph:not(.none)')) out.push('<b>写真の枠が空です。</b>「商品やモデルの写真を使いますか？」の欄から写真を入れてください。写真を使わないときは、そこを「使わない」にすると写真なしの形になります（保存すると枠の中の案内文は消え、空の枠だけが残ります）。');
+  if(!pop.classList.contains('free') && pop.querySelector('.ph-empty,.sph.empty,.gh-ph:not(.none)')) out.push('<b>写真の枠が空です。</b>「商品やモデルの写真を使いますか？」の欄から写真を入れてください。写真を使わないときは、そこを「使わない」にすると写真なしの形になります（保存すると枠の中の案内文は消え、空の枠だけが残ります）。');
   el.hidden=!out.length; el.innerHTML=out.length?'⚠ プロの目でチェック（POPには入りません）<br>'+out.join('<br>'):''; }
 // これまでのPOPづくりで、直す前に必ず見ていたところ（はみ出し・同じ言葉のくり返し・何のケアか・数字の出典）
 const GENRE_W=/髪|頭皮|頭|地肌|白髪|カラー|色|うねり|クセ|くせ|パサ|ツヤ|艶|香り|ニオイ|におい|ダメージ|傷|まとま|広が|ごわ|きしみ|ぺたんこ|こり|ボリューム|ストレート|パーマ|トリートメント|スパ|カット|シャンプー|手ざわり|手触り/;
@@ -6200,7 +6200,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101160713";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101161823";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
