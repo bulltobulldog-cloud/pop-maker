@@ -5719,7 +5719,7 @@ input[type=text],textarea,select{font-weight:500}
   addEventListener('hashchange',function(){ if(/^#p=/.test(location.hash)) fromLink().then(function(ok){ if(ok) autosave(true); }); });
   /* 保存ボタンを押したら、そのときの形ですぐ残す */
   document.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('#btnPdf,#btnPng,.mpOut')){ doSave(true).then(function(){ clearTimeout(thumbT); thumbT=setTimeout(makeThumb,4000); }); } },true);
-  window.POPMY={pause:function(){ ready=false; clearTimeout(t); }, baseline:function(){ clearTimeout(t); lastSig=sig(snap()); ready=true; }, snap:snap, apply:apply, all:all, setCur:setCur, encode:encode, decode:decode, save:function(){ return doSave(true); }, thumb:makeThumb};
+  window.POPMY={resume:function(){ if(!curId) return Promise.resolve(false); return get(curId).then(function(r){ if(!r) return false; ready=false; apply(r.data); lastSig=sig(snap()); ready=true; return true; }); }, pause:function(){ ready=false; clearTimeout(t); }, baseline:function(){ clearTimeout(t); lastSig=sig(snap()); ready=true; }, snap:snap, apply:apply, all:all, setCur:setCur, encode:encode, decode:decode, save:function(){ return doSave(true); }, thumb:makeThumb};
 })();
 </script>
 <script>/* 保存の形を増やす（アプリ版だけ）。2026/12/31 SHOTA氏「機能の部分で使えそうなところは取り入れてほしい」（POPKITを参考に）
@@ -5890,6 +5890,37 @@ input[type=text],textarea,select{font-weight:500}
   if(typeof setMTab==='function'){ var o=setMTab; setMTab=function(t){ var r=o.apply(this,arguments); document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); }); return r; }; }
   document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); });
   window.POPSIMPLE={open:open, close:close};
+})();
+</script>
+<script>window.POP_VER="20270101031416";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
+   ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
+   ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
+       画面を見ていなかった（戻ってきた）時 → 作りかけを残してから自動で読み直す（作りかけはそのまま続く）
+       使っている最中 → 下に「新しくなりました［更新する］」を出す（押すまで勝手に読み直さない）
+   ・読み直した後は「新しくなったこと」を1回だけ知らせる（news.json の一番新しい分） */
+(function(){
+  var VER=window.POP_VER||''; if(!VER) return;
+  var busy=false, shown=false, hiddenAt=0;
+  function fetchVer(){ return fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
+  function apply(){ busy=true; var p=(window.POPMY&&POPMY.save)?POPMY.save():Promise.resolve();
+    Promise.resolve(p).catch(function(){}).then(function(){ try{ sessionStorage.setItem('popmaker.resume','1'); }catch(e){} location.reload(); }); }
+  function banner(){ if(shown) return; shown=true; var b=document.createElement('div'); b.id='updBar';
+    b.innerHTML='<span>POP MAKERが新しくなりました</span><button type="button">更新する</button><button type="button" class="x" aria-label="あとで">あとで</button>';
+    b.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));z-index:90;background:#1F1A17;color:#FBF7F3;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:8px;align-items:center;font:700 13.5px var(--ui,sans-serif);box-shadow:0 6px 20px rgba(0,0,0,.25);max-width:94vw';
+    var bs=b.querySelectorAll('button'); bs[0].style.cssText='border:0;border-radius:999px;background:#9E3F4C;color:#fff;font:inherit;padding:7px 14px;cursor:pointer'; bs[1].style.cssText='border:0;background:none;color:#cfc5bb;font:inherit;font-weight:500;padding:7px 8px;cursor:pointer';
+    bs[0].onclick=apply; bs[1].onclick=function(){ b.remove(); }; document.body.appendChild(b); }
+  function check(fromHidden){ if(busy||!navigator.onLine) return; fetchVer().then(function(j){ if(!j||!j.v||j.v===VER) return;
+    if(fromHidden) apply(); else banner(); }); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ hiddenAt=Date.now(); return; } check(hiddenAt && Date.now()-hiddenAt>60000); });
+  addEventListener('online',function(){ check(false); });
+  setInterval(function(){ if(!document.hidden) check(false); }, 20*60*1000);
+  /* 読み直した後：作りかけを開き直し、新しくなったことを知らせる */
+  var resumed=false; try{ resumed=sessionStorage.getItem('popmaker.resume')==='1'; sessionStorage.removeItem('popmaker.resume'); }catch(e){}
+  function news(){ var seen=''; try{ seen=localStorage.getItem('popmaker.seen')||''; localStorage.setItem('popmaker.seen',VER); }catch(e){}
+    if(!seen || seen===VER) return; var n=(window.POP_NEWS||[])[0]; if(!n||!n.items||!n.items.length) return;
+    setTimeout(function(){ if(typeof showMsg==='function') showMsg('新しくなりました（'+n.date+'）：'+n.items.join('／')); },1200); }
+  if(resumed && window.POPMY && POPMY.resume) POPMY.resume().then(news); else news();
 })();
 </script>
 <script>/* 作ったPOPの内容を集める（アプリ版だけ。2026/12/30）
