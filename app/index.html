@@ -5779,6 +5779,119 @@ input[type=text],textarea,select{font-weight:500}
     Promise.resolve(p).catch(function(){ showMsg('保存できませんでした。もう一度お試しください。'); }).then(function(){ b.disabled=false; }); });
 })();
 </script>
+<script>/* スマホの画面をシンプルに（アプリ版だけ・試作）。2027/01/01 SHOTA氏「選び方なんだけど、このくらいシンプルでもいい」「もう少し分かりやすくして」「ボタンも分かりづらい」
+   「POPメーカーの元々の良さは崩さないように」＝質問に答えると文章まで入ったPOPができる流れはそのまま。
+   見せ方だけ変える：真ん中に大きくPOP、下に絵つきのボタンを1列。押すと、その項目の質問だけが下から出る。
+   質問・答え・POPを作る仕組みは今のもの（#form）をそのまま使い、見える質問を絞るだけ。
+   今は ?ui=simple を付けたときだけ動く（SHOTA氏のOK待ち） */
+(function(){
+  var on=/[?&]ui=simple/.test(location.search) || window.POP_SIMPLE===true;
+  if(!on || typeof QUESTIONS==='undefined') return;
+  var mq=matchMedia('(max-width:900px)'); if(!mq.matches) return;
+  var D=QUESTIONS.filter(function(q){ return q.sec==='D'; }).map(function(q){ return q.id; });
+  var BASIC=(typeof BASIC_Q!=='undefined')?BASIC_Q:[];
+  var CATS=[
+    {k:'smp', t:'見本', h:'見本から選ぶ', d:'押すと、その中身で作り直します。'},
+    {k:'kind',t:'種類', h:'何のPOPを作りますか？', ids:['purpose','backSide','backForm','size','base','user','format'], d:'選ぶと、合った文章と形で作ります。'},
+    {k:'text',t:'文字', h:'POPに入れる文字', ids:D.filter(function(i){ return BASIC.indexOf(i)>=0; }), more:D.filter(function(i){ return BASIC.indexOf(i)<0; }), d:'メニュー名を入れると、お悩み・原因・特徴の例文が自動で入ります。あとは直すだけ。POPの文字を押しても、その場で直せます。'},
+    {k:'mood',t:'雰囲気', h:'雰囲気と色', ids:['mood','color','bgColor','illFig'], d:'選ぶだけで、色と書体が変わります。並び順や大事な言葉の線は同じです。'},
+    {k:'photo',t:'写真', h:'写真を入れる', ids:['photo'], d:'商品の写真は、背景を自動で消して切り抜きます。写真なしでも、文字で伝わる形に組み替えます。'},
+    {k:'logo',t:'ロゴ・QR', h:'お店のロゴ・QRコード', ids:['shopLogo','qr','maker','extra'], d:'QRコードは、URLを入れるだけで自動で作ります。'},
+    {k:'save',t:'保存', h:'保存・印刷', d:''}
+  ];
+  /* 自作の線の絵（ほかのアプリの絵は使わない） */
+  var I={
+    smp:'<rect x="4" y="5" width="11" height="14" rx="2"/><rect x="17" y="5" width="11" height="14" rx="2"/><path d="M4 24h24M4 28h16"/>',
+    kind:'<path d="M5 6h13l9 9-11 11-11-11z"/><circle cx="11" cy="12" r="2"/>',
+    text:'<path d="M5 26 12 6h2l7 20M8 19h10"/><path d="M22 14c1-2 6-2 6 1v11M28 20c-4 0-6 1-6 3s3 3 6 0"/>',
+    mood:'<path d="M16 4C9 4 4 9 4 15c0 6 5 10 10 10 2 0 2-2 1-3-1-2 0-4 2-4h4c4 0 7-3 7-6C28 7 22 4 16 4z"/><circle cx="10" cy="14" r="1.6"/><circle cx="15" cy="9" r="1.6"/><circle cx="21" cy="10" r="1.6"/>',
+    photo:'<rect x="4" y="9" width="24" height="17" rx="3"/><path d="M11 9l2-4h6l2 4"/><circle cx="16" cy="17" r="5"/>',
+    logo:'<rect x="4" y="4" width="9" height="9" rx="1"/><rect x="19" y="4" width="9" height="9" rx="1"/><rect x="4" y="19" width="9" height="9" rx="1"/><path d="M19 19h4v4h-4zM25 25h3v3M19 27h2M27 19v2"/>',
+    save:'<path d="M16 4v15M10 13l6 6 6-6"/><path d="M5 21v5h22v-5"/>'
+  };
+  var css=document.createElement('style'); css.textContent=
+  'body.simple{padding-bottom:96px}'+
+  'body.simple .hero,body.simple #mtabs,body.simple #edithint,body.simple #startBar .can{display:none!important}'+
+  'body.simple .layout>.preview{display:block!important}'+
+  'body.simple #form{display:none}'+
+  'body.simple #sTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 2px 8px}'+
+  'body.simple #sTop b{font:800 17px Montserrat,var(--ui);letter-spacing:.08em;color:var(--fg)}'+
+  'body.simple #sTop .r{display:flex;gap:6px}'+
+  'body.simple #sTop button{font:700 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 12px}'+
+  'body.simple #sTop #mpCount{display:inline-block;min-width:18px;margin-left:4px;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:11px;line-height:18px;text-align:center}'+
+  'body.simple .layout>.preview{display:flex!important;flex-direction:column;gap:8px}'+'body.simple .preview>*{order:5}body.simple .preview>.stagewrap{order:1;margin-top:0}body.simple #sNote{order:2}body.simple .preview>#sidetabs2{order:0}body.simple .preview>#variants{order:3}body.simple .preview>#lint{order:4}'+'body.simple .preview>#variants + *:not(.stagewrap):not(#lint):not(#sNote){order:3}'+'body.simple .preview>.bar,body.simple .preview>#outMore,body.simple .preview>.tip,body.simple .preview>#memo{display:none!important}'+
+  'body.simple #lint{font-size:12px;line-height:1.55;padding:8px 12px;max-height:5.2em;overflow:hidden;position:relative;cursor:pointer}body.simple #lint.full{max-height:none}'+'body.simple #sSheet #form .qs{display:flex;flex-direction:column}'+'body.simple #sSheet #form .q .help{font-size:12px;line-height:1.55;color:var(--muted)}body.simple #sSheet #form .q .help.opt{display:none}'+'body.simple #sSheet #form .q .help:not(.open){display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}'+
+  'body.simple #sNote{font:500 12.5px/1.6 var(--ui);color:var(--muted);text-align:center;margin:8px 0 2px}'+
+  '#sBar{display:none}body.simple #sBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(0,0,0,.06)}'+
+  '#sBar button{flex:1;min-width:0;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font:700 11.5px var(--ui);border-radius:12px}'+
+  '#sBar svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}'+
+  '#sBar button.on{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}'+
+  '#sBar button.save{color:var(--accent-ink);background:var(--accent);margin:0 4px}'+
+  '#sSheet{display:none}body.simple #sSheet.open{display:flex;flex-direction:column;position:fixed;left:0;right:0;bottom:calc(68px + env(safe-area-inset-bottom));max-height:62vh;z-index:79;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.18);border:1px solid var(--line);border-bottom:0}'+
+  '#sSheet .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px 6px;border-bottom:1px solid var(--line)}'+
+  '#sSheet .hd b{font:800 16px var(--ui)}#sSheet .hd button{font:700 14px var(--ui);border:0;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:8px 18px}'+
+  '#sSheet .lead{font:500 12.5px/1.6 var(--ui);color:var(--muted);margin:0;padding:8px 16px 0}'+
+  '#sSheet .bd{overflow:auto;padding:6px 14px 18px;-webkit-overflow-scrolling:touch}'+
+  /* 下から出る質問：今の #form を使い、選んだ項目の質問だけ見せる */
+  'body.simple #sSheet .bd>#form{display:flex;gap:6px}'+
+  'body.simple #sSheet #form>*:not(details):not(#sidetabs){display:none}'+
+  'body.simple #sSheet #form details{border:0;background:none;padding:0;margin:0}'+
+  'body.simple #sSheet #form details>summary{display:none}'+
+  'body.simple #sSheet #form .qs>*:not(.q):not(.needintro){display:none}'+
+  'body.simple #sSheet #form .q{display:none;border:0;padding:10px 2px;margin:0;border-bottom:1px solid var(--line)}'+
+  'body.simple #sSheet #form .q.son:not([hidden]){display:block}'+
+  'body.simple #sSheet #form .q .no{display:none}'+
+  'body.simple #sSheet #form .needintro{display:none}body.simple #sSheet[data-cat="text"] #form .needintro:not([hidden]){display:block}'+
+  'body.simple #sSheet .moreb{display:block;width:100%;margin:10px 0 0;font:700 14px var(--ui);border:1px dashed var(--line);background:var(--panel);color:var(--fg);border-radius:12px;padding:10px}'+
+  'body.simple #sSheet .smpwrap #startBar{margin:0}body.simple #sSheet .smpwrap #startBar .hd{display:none}'+
+  'body.simple #sSheet .smpwrap #smpRow{display:grid;grid-template-columns:1fr 1fr;overflow:visible}body.simple #sSheet .smpwrap #smpRow button{flex:none}'+
+  'body.simple #sSheet .savewrap .bar{margin:6px 0}body.simple #sSheet .savewrap .tip{font-size:12px}';
+  document.head.appendChild(css);
+  document.body.classList.add('simple');
+  var prev=document.querySelector('.preview'), form=document.getElementById('form');
+  /* 上の細い帯：名前と「作ったPOP」 */
+  var top=document.createElement('div'); top.id='sTop'; top.innerHTML='<b>POP MAKER</b><div class="r"><button type="button" id="sMy">作ったPOP<span id="sMyN"></span></button></div>';
+  prev.parentNode.insertBefore(top, prev.parentNode.firstChild);
+  var lay=document.querySelector('.layout'); lay.parentNode.insertBefore(top, lay);
+  top.querySelector('#sMy').onclick=function(){ var b=document.getElementById('mpOpen'); if(b) b.click(); };
+  function myN(){ var c=document.getElementById('mpCount'); top.querySelector('#sMyN').textContent=c?' '+c.textContent:''; } setInterval(myN,1500); myN();
+  var note=document.createElement('p'); note.id='sNote'; note.textContent='下のボタンで作ります。POPの文字は、押すとその場で直せます。';
+  var st=prev.querySelector('.stagewrap'); if(st) st.parentNode.insertBefore(note, st.nextSibling);
+  /* 下のボタン */
+  var bar=document.createElement('nav'); bar.id='sBar'; bar.setAttribute('aria-label','POPを作るボタン');
+  bar.innerHTML=CATS.map(function(c){ return '<button type="button" data-cat="'+c.k+'"'+(c.k==='save'?' class="save"':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+I[c.k]+'</svg>'+c.t+'</button>'; }).join('');
+  document.body.appendChild(bar);
+  /* 下から出る質問の入れ物 */
+  var sh=document.createElement('section'); sh.id='sSheet'; sh.innerHTML='<div class="hd"><b></b><button type="button" data-close>できた</button></div><p class="lead"></p><div class="bd"></div>';
+  document.body.appendChild(sh);
+  var bd=sh.querySelector('.bd'), home=form.parentNode, homeNext=form.nextSibling;
+  var saveEls=['.bar.save','#outMore','.preview > .tip','.bar.sub','.preview > .tip:last-of-type'];
+  function putBack(){ var s=document.getElementById('startBar'); if(s && s.parentNode!==lay.parentNode) lay.parentNode.insertBefore(s,lay); if(s) s.style.display='none';
+    var sv=bd.querySelector('.savewrap'); if(sv){ var anchor=prev.querySelector('#memo'); while(sv.firstChild) prev.insertBefore(sv.firstChild, anchor?anchor.nextSibling:null); } }
+  function close(){ sh.classList.remove('open'); bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); }
+  function open(k){ var c=CATS.filter(function(x){ return x.k===k; })[0]; if(!c) return;
+    bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.cat===k && k!=='save'); });
+    sh.dataset.cat=k; sh.querySelector('.hd b').textContent=c.h; var ld=sh.querySelector('.lead'); ld.textContent=c.d; ld.hidden=!c.d;
+    if(form.parentNode!==bd){ bd.appendChild(form); }
+    putBack(); bd.querySelectorAll('.smpwrap,.savewrap,.moreb').forEach(function(e){ e.remove(); });
+    form.style.display=''; form.querySelectorAll('details').forEach(function(d){ d.open=true; });
+    if(k==='smp'){ form.style.display='none'; var w=document.createElement('div'); w.className='smpwrap'; var s=document.getElementById('startBar'); s.style.display=''; w.appendChild(s); bd.appendChild(w); }
+    else if(k==='save'){ form.style.display='none'; var w2=document.createElement('div'); w2.className='savewrap'; prev.querySelectorAll('.bar.save,#outMore,.tip,.bar.sub,#memo').forEach(function(e){ w2.appendChild(e); }); bd.appendChild(w2); }
+    else { var ids=(c.ids||[]); form.querySelectorAll('.q[data-q]').forEach(function(q){ var i=ids.indexOf(q.dataset.q); q.classList.toggle('son', i>=0); q.style.order=i>=0?i:''; });
+      if(c.more && c.more.length){ var m=document.createElement('button'); m.type='button'; m.className='moreb'; m.textContent='＋ もっと細かく直す（見出し・価格・お客様の声など）';
+        m.onclick=function(){ form.querySelectorAll('.q[data-q]').forEach(function(q){ if(c.more.indexOf(q.dataset.q)>=0) q.classList.add('son'); }); m.remove(); }; bd.appendChild(m); } }
+    sh.classList.add('open'); bd.scrollTop=0; }
+  bar.addEventListener('click',function(e){ var b=e.target.closest('[data-cat]'); if(!b) return; if(sh.classList.contains('open') && sh.dataset.cat===b.dataset.cat){ close(); return; } open(b.dataset.cat); });
+  sh.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) close(); if(sh.dataset.cat==='smp' && e.target.closest('[data-smp]')) setTimeout(close,300); });
+  var li=document.getElementById('lint'); if(li) li.addEventListener('click',function(){ li.classList.toggle('full'); });
+  /* 見本の段は最初は隠す（「見本」ボタンから開く） */
+  var s0=document.getElementById('startBar'); if(s0) s0.style.display='none';
+  /* 今の仕組みが「POPを見る」「質問に答える」を切り替えても、この画面ではPOPを出したまま */
+  if(typeof setMTab==='function'){ var o=setMTab; setMTab=function(t){ var r=o.apply(this,arguments); document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); }); return r; }; }
+  document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); });
+  window.POPSIMPLE={open:open, close:close};
+})();
+</script>
 <script>/* 作ったPOPの内容を集める（アプリ版だけ。2026/12/30）
    保存ボタン（PDF・PNG）を押したときに、質問の答え・選んだ案・POPの上で直した文字・サイズなどを送る。
    写真・ロゴ（画像）と「お名前」欄は送らない。送れなくてもPOPづくりと保存には影響しない。 */
