@@ -5862,7 +5862,7 @@ input[type=text],textarea,select{font-weight:500}
   bar.innerHTML=CATS.map(function(c){ return '<button type="button" data-cat="'+c.k+'"'+(c.k==='save'?' class="save"':'')+'><svg viewBox="0 0 32 32" aria-hidden="true">'+I[c.k]+'</svg>'+c.t+'</button>'; }).join('');
   document.body.appendChild(bar);
   /* 下から出る質問の入れ物 */
-  var sh=document.createElement('section'); sh.id='sSheet'; sh.innerHTML='<div class="hd"><b></b><button type="button" data-close>できた</button></div><p class="lead"></p><div class="bd"></div>';
+  var sh=document.createElement('section'); sh.id='sSheet'; sh.innerHTML='<div class="hd shd"><b></b><button type="button" data-close>できた</button></div><p class="lead"></p><div class="bd"></div>';
   document.body.appendChild(sh);
   var bd=sh.querySelector('.bd'), home=form.parentNode, homeNext=form.nextSibling;
   var saveEls=['.bar.save','#outMore','.preview > .tip','.bar.sub','.preview > .tip:last-of-type'];
@@ -5876,7 +5876,7 @@ input[type=text],textarea,select{font-weight:500}
     var row=s2.querySelector('#smpRow'), pu=(state.v||{}).purpose; if(row && window.POPSAMPLE){ var Ls=POPSAMPLE.list||[]; [].slice.call(row.children).sort(function(a,b){ var A=Ls[+a.dataset.smp]||{}, B=Ls[+b.dataset.smp]||{}; return ((B.a||{}).purpose===pu)-((A.a||{}).purpose===pu); }).forEach(function(x){ row.appendChild(x); }); } }
   function open(k){ var c=CATS.filter(function(x){ return x.k===k; })[0]; if(!c) return;
     bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.cat===k && k!=='save'); });
-    sh.dataset.cat=k; sh.querySelector('.hd b').textContent=c.h; var ld=sh.querySelector('.lead'); ld.textContent=c.d; ld.hidden=!c.d;
+    sh.dataset.cat=k; sh.querySelector('.shd b').textContent=c.h; var ld=sh.querySelector('.lead'); ld.textContent=c.d; ld.hidden=!c.d;
     if(form.parentNode!==bd){ bd.appendChild(form); }
     putBack(); restore(); bd.querySelectorAll('.smpwrap,.savewrap,.moreb,.fpanel,.sgrid').forEach(function(e){ e.remove(); });
     form.style.display=''; form.querySelectorAll('details').forEach(function(d){ d.open=true; });
@@ -5930,6 +5930,9 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sSheet .bd{flex:1;min-height:0;border-top:1px solid var(--line);margin-top:8px}html.simple2 #mpPanel{z-index:90}html.simple2 #toast{z-index:95}'+
   'html.simple2 #sSheet #form{flex-direction:column}html.simple2 #sSheet #form details,html.simple2 #sSheet #form .qs{display:contents!important}html.simple2 #sSheet #form>.sgrid{display:flex!important;flex-direction:column;gap:6px}html.simple2 #sSheet .sgrid>.smpwrap{display:block}html.simple2 #sSheet .fqwrap .q .no{display:none}html.simple2 #sSheet .fqwrap .q{display:block;border-bottom:1px solid var(--line);padding:8px 2px}'+
   'html.simple2 #sSheet .smphd{padding:12px 2px 0}html.simple2 #sSheet .smphd b{display:block;font:800 15px var(--ui)}html.simple2 #sSheet .smphd span{font:500 12px/1.6 var(--ui);color:var(--muted)}'+
+  'html.simple2 #sSheet .bd>.shd{border-bottom:0;padding:12px 2px 2px}html.simple2 #sSheet .bd>.shd button{display:none}html.simple2 #sSheet .bd>.lead{padding:2px 2px 6px}'+
+  'html.simple2 #sSheet .bd{border-top:0;margin-top:0;padding-top:4px}html.simple2 #sSheet .donebtn{display:block;width:100%;margin:16px 0 8px;font:800 16px var(--ui);border:0;background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px}'+
+  'html.simple2 #sSheet{padding-top:6px}html.simple2 #sSheet:before{content:"";display:block;width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 4px}'+
   'html.simple2 #sNote{display:none}html.simple2 #sSheet #form>#sidetabs{display:none!important}'+
   'html.simple2 #sStrip #lint:not(.full){max-height:1.6em;white-space:nowrap;text-overflow:ellipsis}'+
   /* 変わった所を、少しのあいだ枠で知らせる */
@@ -6012,7 +6015,11 @@ input[type=text],textarea,select{font-weight:500}
   gd.querySelector('button').onclick=function(){ gd.classList.remove('on'); try{ localStorage.setItem(GK,9); }catch(e){} };
   function stepSeen(k){ if(gd.classList.contains('on')) gd.classList.remove('on'); }
   /* 開く・閉じる・キーボードのたびに並べ直す */
-  var o0=open, c0=close; open=function(k){ o0(k); if(window.POPFREE && POPFREE.on() && (k==='text'||k==='photo')){ form.style.display='none'; bd.querySelectorAll('.moreb').forEach(function(m){ m.remove(); }); sh.querySelector('.lead').hidden=true; POPFREE.panel(k,bd); } stepSeen(k); lay2(); }; close=function(){ c0(); lay2(); };
+  var o0=open, c0=close; open=function(k){ o0(k); if(window.POPFREE && POPFREE.on() && (k==='text'||k==='photo')){ form.style.display='none'; bd.querySelectorAll('.moreb').forEach(function(m){ m.remove(); }); sh.querySelector('.lead').hidden=true; POPFREE.panel(k,bd); } stepSeen(k);
+    /* 見出しと説明も一緒に動くようにし、「できた」は一番下へ（2027/01/01 SHOTA氏「これがあることで、見づらい」「これも動くようにして、できたのボタンは一番下に移動させればいい」） */
+    var hd0=sh.querySelector('.shd'), ld0=sh.querySelector('.lead'); bd.insertBefore(ld0, bd.firstChild); bd.insertBefore(hd0, bd.firstChild);
+    bd.querySelectorAll('.donebtn').forEach(function(x){ x.remove(); }); var dn=document.createElement('button'); dn.type='button'; dn.className='donebtn'; dn.setAttribute('data-close',''); dn.textContent='できた'; bd.appendChild(dn);
+    bd.scrollTop=0; lay2(); }; close=function(){ c0(); lay2(); };
   if(vv){ vv.addEventListener('resize',lay2); vv.addEventListener('scroll',lay2); } addEventListener('resize',lay2);
   form.addEventListener('focusin',function(e){ setTimeout(function(){ lay2(); var el=e.target, r=el.getBoundingClientRect(), b=bd.getBoundingClientRect(); if(r.top<b.top+8||r.bottom>b.bottom-8) bd.scrollTop+=r.top-b.top-40; },350); });
   setTimeout(lay2,50); setTimeout(lay2,800);
@@ -6057,7 +6064,7 @@ input[type=text],textarea,select{font-weight:500}
   '.fpanel .row button{font:700 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 12px}.fpanel .row button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}'+
   '.fpanel .sw{width:30px;height:30px;border-radius:50%;padding:0!important;border:2px solid var(--line)!important}.fpanel .sw.on{outline:3px solid var(--accent);outline-offset:1px}'+
   '.fpanel p{margin:0;font:500 12.5px/1.6 var(--ui);color:var(--muted)}'+
-  'html.simple2.free-on #sSheet #form .q[data-q="purposeOther"]{display:none!important}';
+  'html.simple2.free-on #sSheet .sub-field:has(#f_purposeOther){display:none!important}';
   document.head.appendChild(css);
 
   /* ここから下は、スマホのシンプル画面だけ（指で動かす・入れる） */
@@ -6072,7 +6079,12 @@ input[type=text],textarea,select{font-weight:500}
     if(sel && !find(sel)) sel=null;
     p.querySelectorAll('.fi').forEach(function(el){ el.removeAttribute('contenteditable'); if(el.dataset.fi===sel){ el.classList.add('sel'); var h=document.createElement('i'); h.className='fh'; el.appendChild(h); } });
     if(sel){ var it=find(sel); tool.innerHTML=(it.t==='txt'?'<button data-a="edit">文字を直す</button>':'<button data-a="photo">写真を変える</button><button data-a="fit">'+(it.fit==='cover'?'全体を見せる':'枠いっぱい')+'</button>')+'<button data-a="front">いちばん前へ</button><button data-a="dup">複製</button><button data-a="del" class="del">消す</button><button data-a="done">選ぶのをやめる</button>'; tool.classList.add('on'); } }
-  if(typeof render==='function'){ var r0=render; render=function(){ var o=r0.apply(this,arguments); try{ decorate(); }catch(e){} return o; }; }
+  /* スマホのシンプル画面では、「自由に作る」はいつも真っ白な紙（2027/01/01 SHOTA氏「自由に作るが白紙じゃないから、自由に作るは白紙でいいんじゃないのかな」）。
+     質問のボタンからでも、見本からでも、前の答えが残っていても同じ */
+  function force(){ if(state.v && state.v.purpose==='その他' && state.v.freeMode!=='1'){ state.v.freeMode='1'; state.v.backSide='作らない'; var r=document.querySelector('[name="backSide"][value="作らない"]'); if(r) r.checked=true; try{ save(); }catch(e){} } }
+  if(typeof render==='function'){ var r0=render; render=function(){ force(); var o=r0.apply(this,arguments); try{ decorate(); }catch(e){} return o; }; }
+  /* 見本の「自由に作る」（文章入りの絵）は、この画面では出さない（①の「自由に作る」で白紙から始める） */
+  (function(){ var L=(window.POPSAMPLE&&POPSAMPLE.list)||[]; var i=L.findIndex(function(x){ return x.a && x.a.purpose==='その他'; }); if(i>=0){ var b=document.querySelector('#smpRow [data-smp="'+i+'"]'); if(b) b.style.display='none'; } })();
   tool.addEventListener('click',function(e){ var b=e.target.closest('[data-a]'); if(!b||!sel) return; var a=b.dataset.a, id=sel;
     if(a==='edit') POPSIMPLE.open('text');
     else if(a==='photo') pick(id);
@@ -6140,7 +6152,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101062615";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101114148";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
