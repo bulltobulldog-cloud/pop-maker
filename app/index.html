@@ -5889,10 +5889,112 @@ input[type=text],textarea,select{font-weight:500}
   /* 今の仕組みが「POPを見る」「質問に答える」を切り替えても、この画面ではPOPを出したまま */
   if(typeof setMTab==='function'){ var o=setMTab; setMTab=function(t){ var r=o.apply(this,arguments); document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); }); return r; }; }
   document.body.classList.add('m-pop'); if(typeof render==='function') requestAnimationFrame(function(){ render(); });
-  window.POPSIMPLE={open:open, close:close};
+
+  /* ===== 2027/01/01 午後：POPを見る場所を画面の大部分に（SHOTA氏「そもそも画面が小さい」「編集してこういう風に変わってるよって、スマホで見ながらできる方がいい」「拡大・縮小と、上下左右に動かせるのはいい」）
+     画面を3段に分ける：上の細い帯（元に戻す・やり直す）／POPを見る場所（最初は1枚全体が収まる）／下のボタン。質問を開くと下から出て、POPの場所は上に残る。
+     キーボードが出た時も、見えている高さ（visualViewport）に合わせて並べ直す */
+  var css2=document.createElement('style'); css2.textContent=
+  'html.simple2,html.simple2 body{overflow:hidden;overscroll-behavior:none}'+
+  'html.simple2 body.simple{padding:0;margin:0}'+
+  'html.simple2 .layout,html.simple2 main>.hero{display:none!important}'+
+  'html.simple2 #sTop{position:fixed;left:0;right:0;z-index:82;height:52px;margin:0;padding:0 10px;background:var(--panel);border-bottom:1px solid var(--line);box-sizing:border-box}'+
+  'html.simple2 #sTop .l{display:flex;gap:2px;align-items:center}'+
+  'html.simple2 #sTop .ur{border:0;background:none;padding:6px 8px;display:flex;flex-direction:column;align-items:center;gap:1px;font:700 10px var(--ui);color:var(--fg);border-radius:10px}'+
+  'html.simple2 #sTop .ur svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}'+
+  'html.simple2 #sTop .ur:disabled{opacity:.3}'+
+  'html.simple2 #sTop b{font-size:14px}'+
+  '#sStage{display:none}html.simple2 #sStage{display:flex;flex-direction:column;position:fixed;left:0;right:0;z-index:70;background:color-mix(in srgb,var(--line) 55%,var(--bg));overflow:hidden}'+
+  'html.simple2 #sStage>#sidetabs2{flex:none;margin:6px 8px 0;padding:6px 8px}html.simple2 #sStage>#sidetabs2 small{display:none}'+
+  'html.simple2 #sView{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}'+
+  'html.simple2 #sView .stagewrap{position:absolute;left:0;top:0;border:0;border-radius:0;padding:0;background:none;box-shadow:none;transform-origin:0 0}'+
+  'html.simple2 #sView .stage{margin:0;box-shadow:0 6px 22px rgba(0,0,0,.18)}'+
+  'html.simple2 #sFit{position:absolute;right:10px;bottom:10px;z-index:3;border:0;border-radius:999px;background:var(--fg);color:var(--bg);font:700 13px var(--ui);padding:9px 14px;box-shadow:0 4px 14px rgba(0,0,0,.25)}'+
+  'html.simple2 #sStrip{flex:none;display:flex;flex-direction:column;gap:4px;padding:4px 8px 6px}'+
+  'html.simple2 #sStrip #variants{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding:2px 0;-webkit-overflow-scrolling:touch}'+
+  'html.simple2 #sStrip #variants[hidden]{display:none}'+
+  'html.simple2 #sStrip #variants .vcard{flex:none;zoom:.42;margin:0}html.simple2 #sStrip #variants .vcard .cap{font-size:22px}'+
+  'html.simple2 #sStrip #vmore{display:none!important}'+
+  'html.simple2 #sStrip #lint{margin:0;max-height:2.9em}'+
+  'html.simple2 .sheetopen #sStrip{display:none}'+
+  'html.simple2 #sBar{top:auto}'+
+  'html.simple2 #sSheet.open{bottom:auto;max-height:none}'+
+  'html.simple2 #sSheet .bd{flex:1;min-height:0;border-top:1px solid var(--line);margin-top:8px}html.simple2 #mpPanel{z-index:90}html.simple2 #toast{z-index:95}'+
+  'html.simple2 #sNote{display:none}html.simple2 #sSheet #form>#sidetabs{display:none!important}'+
+  'html.simple2 #sStrip #lint:not(.full){max-height:1.6em;white-space:nowrap;text-overflow:ellipsis}'+
+  /* 変わった所を、少しのあいだ枠で知らせる */
+  '.sChg{animation:sChg 1.6s ease-out}@keyframes sChg{0%{box-shadow:0 0 0 3px #f0b429,0 0 0 9px rgba(240,180,41,.45)}100%{box-shadow:0 0 0 3px rgba(240,180,41,0),0 0 0 16px rgba(240,180,41,0)}}';
+  document.head.appendChild(css2);
+  document.documentElement.classList.add('simple2');
+  var U='<path d="M9 14 4 9l5-5"/><path d="M4 9h11a6 6 0 0 1 0 12h-3"/>', R='<path d="M15 14l5-5-5-5"/><path d="M20 9H9a6 6 0 0 0 0 12h3"/>';
+  var lft=document.createElement('div'); lft.className='l'; lft.innerHTML='<button type="button" class="ur" id="sUndo" disabled><svg viewBox="0 0 24 24">'+U+'</svg>元に戻す</button><button type="button" class="ur" id="sRedo" disabled><svg viewBox="0 0 24 24">'+R+'</svg>やり直す</button>';
+  top.insertBefore(lft, top.firstChild); top.querySelector('b').remove();
+  var stg=document.createElement('section'); stg.id='sStage'; stg.setAttribute('aria-label','POP');
+  stg.innerHTML='<div id="sView"><button type="button" id="sFit" hidden>全体を見る</button></div><div id="sStrip"></div>';
+  document.body.appendChild(stg);
+  setTimeout(function(){ var mp=document.getElementById('mpPanel'); if(mp && mp.parentNode!==document.body) document.body.appendChild(mp); },0);
+  var view=stg.querySelector('#sView'), strip=stg.querySelector('#sStrip'), fitB=stg.querySelector('#sFit');
+  var wrap=prev.querySelector('.stagewrap'); view.insertBefore(wrap, fitB);
+  function moveSide(){ var s=document.getElementById('sidetabs2'); if(s && s.parentNode!==stg) stg.insertBefore(s, view); }
+  var vb=document.getElementById('variants'), lintEl=document.getElementById('lint');
+  if(vb) strip.appendChild(vb); if(lintEl) strip.appendChild(lintEl);
+  /* 並べ方：見えている高さに合わせて、上の帯・POP・質問・下のボタンの場所を決める */
+  var vv=window.visualViewport;
+  function lay2(){ var H=vv?vv.height:innerHeight, T=vv?vv.offsetTop:0, kb=H<innerHeight*0.78;
+    var tH=52, bH=kb?0:bar.offsetHeight, open=sh.classList.contains('open');
+    top.style.top=T+'px'; bar.style.display=kb?'none':''; bar.style.top=(T+H-bH)+'px'; bar.style.bottom='auto';
+    var room=H-tH-bH, sH=0;
+    if(open){ sH=kb?Math.round(room*0.55):Math.round(room*(sh.dataset.cat==='smp'||sh.dataset.cat==='save'?0.58:0.5)); sh.style.top=(T+tH+room-sH)+'px'; sh.style.height=sH+'px'; sh.style.bottom='auto'; }
+    document.body.classList.toggle('sheetopen',open);
+    stg.style.top=(T+tH)+'px'; stg.style.height=(room-sH)+'px'; moveSide(); fitView(); }
+  /* POPを、見る場所に1枚まるごと収める（余白は少しだけ） */
+  var z={s:1,x:0,y:0}, base=1;
+  function fitView(){ var st=document.getElementById('stage'), pop=st&&st.querySelector('.pop'); if(!pop) return;
+    var pw=pop.offsetWidth, ph=pop.offsetHeight, W=view.clientWidth-16, Hh=view.clientHeight-16; if(W<20||Hh<20) return;
+    base=Math.min(W/pw, Hh/ph); pop.style.transform='scale('+base+')'; st.style.width=(pw*base)+'px'; st.style.height=(ph*base)+'px';
+    z={s:1,x:(view.clientWidth-pw*base)/2,y:(view.clientHeight-ph*base)/2}; paint(); }
+  function paint(){ wrap.style.transform='translate('+z.x+'px,'+z.y+'px) scale('+z.s+')'; fitB.hidden=z.s<1.02; }
+  if(typeof fitStage==='function'){ fitStage=function(){ fitView(); }; }
+  /* 指で広げる・縮める・動かす（文字を押して直すのは、今まで通り） */
+  var pts={}, g=null;
+  view.addEventListener('pointerdown',function(e){ if(e.target.closest('#sFit')) return; pts[e.pointerId]={x:e.clientX,y:e.clientY}; var k=Object.keys(pts);
+    if(k.length===2){ var a=pts[k[0]], b=pts[k[1]]; g={d:Math.hypot(a.x-b.x,a.y-b.y), cx:(a.x+b.x)/2, cy:(a.y+b.y)/2, z:Object.assign({},z)}; }
+    else if(k.length===1 && z.s>1.02){ g={pan:true, sx:e.clientX, sy:e.clientY, z:Object.assign({},z), moved:false}; } });
+  view.addEventListener('pointermove',function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId]={x:e.clientX,y:e.clientY}; var k=Object.keys(pts); if(!g) return;
+    var r=view.getBoundingClientRect();
+    if(k.length===2 && g.d){ var a=pts[k[0]], b=pts[k[1]], d=Math.hypot(a.x-b.x,a.y-b.y), s=Math.max(1,Math.min(5,g.z.s*d/g.d)), cx=(a.x+b.x)/2-r.left, cy=(a.y+b.y)/2-r.top, ox=g.cx-r.left, oy=g.cy-r.top;
+      z.s=s; z.x=cx-(ox-g.z.x)*s/g.z.s; z.y=cy-(oy-g.z.y)*s/g.z.s; paint(); e.preventDefault(); }
+    else if(g.pan){ var dx=e.clientX-g.sx, dy=e.clientY-g.sy; if(Math.abs(dx)+Math.abs(dy)>6) g.moved=true; if(g.moved){ z.x=g.z.x+dx; z.y=g.z.y+dy; paint(); } } });
+  function up(e){ delete pts[e.pointerId]; if(Object.keys(pts).length<2 && g && g.d) g=null; if(!Object.keys(pts).length) g=null; if(z.s<1.02) fitView(); }
+  view.addEventListener('pointerup',up); view.addEventListener('pointercancel',up);
+  view.addEventListener('click',function(e){ if(g&&g.moved){ e.preventDefault(); e.stopPropagation(); } },true);
+  fitB.onclick=function(){ fitView(); };
+  /* 変わった所を知らせる：質問を変えた直後の描き直しで、文字が変わった部分に枠を出す */
+  var lastIn=0; form.addEventListener('input',function(){ lastIn=Date.now(); },true); form.addEventListener('change',function(){ lastIn=Date.now(); },true);
+  function leaves(){ var st=document.getElementById('stage'); if(!st) return []; return [].slice.call(st.querySelectorAll('.pop *')).filter(function(e){ return !e.children.length && e.textContent.trim(); }); }
+  if(typeof render==='function'){ var r0=render; render=function(){ var fresh=Date.now()-lastIn<2500, before=fresh?leaves().map(function(e){ return e.textContent; }):null; var out=r0.apply(this,arguments);
+      if(fresh){ var now=leaves(), ch=[]; if(now.length===before.length){ now.forEach(function(e,i){ if(e.textContent!==before[i]) ch.push(e); }); }
+        if(ch.length && ch.length<=Math.max(3,now.length*0.5)){ ch.forEach(function(e){ var t=e.closest('p,h1,h2,h3,li,div,span')||e; t.classList.remove('sChg'); void t.offsetWidth; t.classList.add('sChg'); setTimeout(function(){ t.classList.remove('sChg'); },1700); }); }
+        else if(now.length!==before.length || ch.length){ wrap.classList.remove('flash'); void wrap.offsetWidth; wrap.classList.add('flash'); } }
+      return out; }; }
+  /* 元に戻す・やり直す：答えと手直しを、変えるたびに覚えておく（50回まで） */
+  var hist=[], hi=-1, quiet=false, ht=null, uB=top.querySelector('#sUndo'), rB=top.querySelector('#sRedo');
+  function sg(d){ try{ return JSON.stringify([d.answers,d.back,d.edits,d.sel,Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }),Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; })]); }catch(e){ return String(Math.random()); } }
+  function mark(){ if(quiet||!window.POPMY) return; clearTimeout(ht); ht=setTimeout(function(){ var d=POPMY.snap(), s=sg(d); if(hi>=0 && hist[hi].s===s) return; hist=hist.slice(0,hi+1); hist.push({d:JSON.parse(JSON.stringify(d)),s:s,side:state.side}); if(hist.length>50) hist.shift(); hi=hist.length-1; btns(); },700); }
+  function btns(){ uB.disabled=hi<=0; rB.disabled=hi>=hist.length-1; }
+  function go(i){ if(i<0||i>=hist.length) return; quiet=true; hi=i; var h=hist[i]; try{ POPMY.apply(JSON.parse(JSON.stringify(h.d))); if(h.side==='B' && typeof switchSide==='function') switchSide('B'); }catch(e){} setTimeout(function(){ quiet=false; },900); btns(); if(sh.classList.contains('open')) open(sh.dataset.cat); }
+  uB.onclick=function(){ go(hi-1); }; rB.onclick=function(){ go(hi+1); };
+  if(typeof save==='function'){ var s0=save; save=function(){ var o=s0.apply(this,arguments); mark(); return o; }; }
+  document.getElementById('stage').addEventListener('input',function(){ mark(); },true);
+  setTimeout(mark,1200);
+  /* 開く・閉じる・キーボードのたびに並べ直す */
+  var o0=open, c0=close; open=function(k){ o0(k); lay2(); }; close=function(){ c0(); lay2(); };
+  if(vv){ vv.addEventListener('resize',lay2); vv.addEventListener('scroll',lay2); } addEventListener('resize',lay2);
+  form.addEventListener('focusin',function(e){ setTimeout(function(){ lay2(); var el=e.target, r=el.getBoundingClientRect(), b=bd.getBoundingClientRect(); if(r.top<b.top+8||r.bottom>b.bottom-8) bd.scrollTop+=r.top-b.top-40; },350); });
+  setTimeout(lay2,50); setTimeout(lay2,800);
+  window.POPSIMPLE={open:function(k){ open(k); }, close:function(){ close(); }};
 })();
 </script>
-<script>window.POP_VER="20270101032931";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101051632";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
