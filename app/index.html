@@ -5795,9 +5795,10 @@ input[type=text],textarea,select{font-weight:500}
    「POPメーカーの元々の良さは崩さないように」＝質問に答えると文章まで入ったPOPができる流れはそのまま。
    見せ方だけ変える：真ん中に大きくPOP、下に絵つきのボタンを1列。押すと、その項目の質問だけが下から出る。
    質問・答え・POPを作る仕組みは今のもの（#form）をそのまま使い、見える質問を絞るだけ。
-   今は ?ui=simple を付けたときだけ動く（SHOTA氏のOK待ち） */
+   2027/01/01 SHOTA氏「本番にしていいです」→ スマホ（幅900px以下）ではいつもこの画面。パソコンは今まで通り。
+   前の画面を見たい時だけ ?ui=classic を付ける。?ui=simple のリンクもそのまま開ける */
 (function(){
-  var on=/[?&]ui=simple/.test(location.search) || window.POP_SIMPLE===true;
+  var on=!/[?&]ui=classic/.test(location.search) || window.POP_SIMPLE===true;
   if(!on || typeof QUESTIONS==='undefined') return;
   var mq=matchMedia('(max-width:900px)'); if(!mq.matches) return;
   var D=QUESTIONS.filter(function(q){ return q.sec==='D'; }).map(function(q){ return q.id; });
@@ -6189,7 +6190,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101131931";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101133153";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
