@@ -5792,7 +5792,7 @@ input[type=text],textarea,select{font-weight:500}
   var BASIC=(typeof BASIC_Q!=='undefined')?BASIC_Q:[];
   var CATS=[
     /* 2027/01/01 SHOTA氏「最初の部分はベースにした方がいい」「何のポップを作りたいのか、裏表作るのか、あとサイズ」「その下には見本が来る」「見本のところにベースになるポップはあるかどうか」＝見本と種類を1つに */
-    {k:'base',t:'ベース', h:'まずはベースを決める', ids:['purpose','size','backSide','backForm','base','user'], smpAt:4, d:'何のPOP・サイズ・裏面を選んで、下の見本から始めることもできます。'},
+    {k:'base',t:'ベース', h:'まずはベースを決める', ids:['purpose','size','backSide','backForm','base','user'], varAt:4, d:'何のPOP・サイズ・裏面を選ぶと、下にそのPOPの案が出ます。'},
     {k:'text',t:'文字', h:'POPに入れる文字', ids:D.filter(function(i){ return BASIC.indexOf(i)>=0; }), more:D.filter(function(i){ return BASIC.indexOf(i)<0; }), d:'メニュー名を入れると、お悩み・原因・特徴の例文が自動で入ります。あとは直すだけ。POPの文字を押しても、その場で直せます。'},
     {k:'mood',t:'雰囲気', h:'雰囲気と色', ids:['mood','color','bgColor','illFig'], d:'選ぶだけで、色と書体が変わります。並び順や大事な言葉の線は同じです。'},
     {k:'photo',t:'写真', h:'写真を入れる', ids:['photo'], d:'商品の写真は、背景を自動で消して切り抜きます。写真なしでも、文字で伝わる形に組み替えます。'},
@@ -5866,26 +5866,35 @@ input[type=text],textarea,select{font-weight:500}
   document.body.appendChild(sh);
   var bd=sh.querySelector('.bd'), home=form.parentNode, homeNext=form.nextSibling;
   var saveEls=['.bar.save','#outMore','.preview > .tip','.bar.sub','.preview > .tip:last-of-type'];
-  function putBack(){ var s=document.getElementById('startBar'); if(s && s.parentNode!==lay.parentNode) lay.parentNode.insertBefore(s,lay); if(s) s.style.display='none';
+  function putBack(){ var vb0=document.getElementById('variants'), vm0=document.getElementById('vmore'), st0=document.getElementById('sStrip'); if(st0 && vb0 && vb0.parentNode!==st0){ st0.insertBefore(vb0, st0.firstChild); if(vm0) vb0.after(vm0); }
+    var s=document.getElementById('startBar'); if(s && s.parentNode!==lay.parentNode) lay.parentNode.insertBefore(s,lay); if(s) s.style.display='none';
     var sv=bd.querySelector('.savewrap'); if(sv){ var anchor=prev.querySelector('#memo'); while(sv.firstChild) prev.insertBefore(sv.firstChild, anchor?anchor.nextSibling:null); } }
-  function close(){ sh.classList.remove('open'); bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); }
+  function close(){ var vb2=document.getElementById('variants'), vm2=document.getElementById('vmore'), st2=document.getElementById('sStrip'); if(st2 && vb2 && vb2.parentNode!==st2){ st2.insertBefore(vb2, st2.firstChild); if(vm2) vb2.after(vm2); } sh.classList.remove('open'); bar.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); }); }
   var moved=[];
   function restore(){ moved.forEach(function(m){ if(m.ph.parentNode){ m.ph.parentNode.insertBefore(m.el,m.ph); m.ph.remove(); } }); moved=[]; }
   function addSmp(grid){ var s2=document.getElementById('startBar'); if(!s2) return; var hd=document.createElement('div'); hd.className='smpwrap smphd'; hd.innerHTML='<b>見本から始める</b><span>押すと、その見本の中身で作り直します（上で選んだサイズはそのまま）。手持ちのPOPをベースにする時は、下の「ベースにしたいPOPはありますか？」へ。</span>';
     var w3=document.createElement('div'); w3.className='smpwrap'; s2.style.display=''; w3.appendChild(s2); grid.appendChild(hd); grid.appendChild(w3);
     var row=s2.querySelector('#smpRow'), pu=(state.v||{}).purpose; if(row && window.POPSAMPLE){ var Ls=POPSAMPLE.list||[]; [].slice.call(row.children).sort(function(a,b){ var A=Ls[+a.dataset.smp]||{}, B=Ls[+b.dataset.smp]||{}; return ((B.a||{}).purpose===pu)-((A.a||{}).purpose===pu); }).forEach(function(x){ row.appendChild(x); }); } }
+  /* 案を選ぶ：「何のPOPですか？」と重なる見本の代わりに、選んだPOPの案を絵で出す。最初は3つ、残りは「ほかの形を見る」。
+     案は同じ答え・同じ文字のまま形だけを変えたものなので、切り替えても入れた文字は消えない。ベースを閉じるとPOPの下の帯へ戻る
+     （2027/01/01 SHOTA氏「見本から始めるが…メニュー紹介とか商品紹介とか…被ってる」「メニュー紹介って押したら、メニュー紹介の案が何個か出てくる」） */
+  function addVar(grid){ var vb1=document.getElementById('variants'); if(!vb1) return; var w=document.createElement('div'); w.className='varwrap';
+    w.innerHTML='<div class="smphd"><b>案を選ぶ</b><span>上で選んだPOPの案です。押すとPOPが変わります。入れた文字はそのまま残り、あとからでも選び直せます。選ばなければ案1で進みます。</span></div>';
+    w.appendChild(vb1); var vm1=document.getElementById('vmore'); if(vm1) w.appendChild(vm1); grid.appendChild(w);
+    /* 「ほかの形を見る」を押しても、案の所を見たままにする */
+    w.addEventListener('click',function(e){ if(!e.target.closest('[data-vm]')) return; [60,250,600].forEach(function(t){ setTimeout(function(){ var r=w.getBoundingClientRect(), r0=bd.getBoundingClientRect(); bd.scrollTop+=r.top-r0.top-4; },t); }); },true); }
   function open(k){ var c=CATS.filter(function(x){ return x.k===k; })[0]; if(!c) return;
     bar.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b.dataset.cat===k && k!=='save'); });
     sh.dataset.cat=k; sh.querySelector('.shd b').textContent=c.h; var ld=sh.querySelector('.lead'); ld.textContent=c.d; ld.hidden=!c.d;
     if(form.parentNode!==bd){ bd.appendChild(form); }
-    putBack(); restore(); bd.querySelectorAll('.smpwrap,.savewrap,.moreb,.fpanel,.sgrid').forEach(function(e){ e.remove(); });
+    putBack(); restore(); bd.querySelectorAll('.smpwrap,.varwrap,.savewrap,.moreb,.fpanel,.sgrid').forEach(function(e){ e.remove(); });
     form.style.display=''; form.querySelectorAll('details').forEach(function(d){ d.open=true; });
     if(k==='smp'){ form.style.display='none'; var w=document.createElement('div'); w.className='smpwrap'; var s=document.getElementById('startBar'); s.style.display=''; w.appendChild(s); bd.appendChild(w); }
     else if(k==='save'){ form.style.display='none'; restore(); var fq=form.querySelector('.q[data-q="format"]'); var w2=document.createElement('div'); w2.className='savewrap'; if(fq){ var fw=document.createElement('div'); fw.className='fqwrap'; var ph2=document.createComment('q'); fq.parentNode.insertBefore(ph2,fq); fq.classList.add('son'); fw.appendChild(fq); moved.push({el:fq,ph:ph2}); w2.appendChild(fw); } prev.querySelectorAll('.bar.save,#outMore,.tip,.bar.sub,#memo').forEach(function(e){ w2.appendChild(e); }); bd.appendChild(w2); }
     else { var ids=(c.ids||[]); form.querySelectorAll('.q[data-q]').forEach(function(q){ q.classList.toggle('son', ids.indexOf(q.dataset.q)>=0); q.style.order=''; });
       /* 並び順どおりに見せるため、その項目の質問を一時的に並べ直す（答えや仕組みはそのまま。次に開く時に元の場所へ戻す） */
       var grid=document.createElement('div'); grid.className='sgrid'; form.insertBefore(grid, form.firstChild);
-      ids.forEach(function(id,i){ if(c.smpAt===i) addSmp(grid); var q=form.querySelector('.q[data-q="'+id+'"]'); if(!q) return; var ph=document.createComment('q'); q.parentNode.insertBefore(ph,q); grid.appendChild(q); moved.push({el:q,ph:ph}); });
+      ids.forEach(function(id,i){ if(c.smpAt===i) addSmp(grid); if(c.varAt===i) addVar(grid); var q=form.querySelector('.q[data-q="'+id+'"]'); if(!q) return; var ph=document.createComment('q'); q.parentNode.insertBefore(ph,q); grid.appendChild(q); moved.push({el:q,ph:ph}); });
       if(c.smpAt!=null && c.smpAt>=ids.length) addSmp(grid);
       if(c.more && c.more.length){ var m=document.createElement('button'); m.type='button'; m.className='moreb'; m.textContent='＋ もっと細かく直す（見出し・価格・お客様の声など）';
         m.onclick=function(){ form.querySelectorAll('.q[data-q]').forEach(function(q){ if(c.more.indexOf(q.dataset.q)>=0) q.classList.add('son'); }); m.remove(); }; bd.appendChild(m); } }
@@ -5923,6 +5932,10 @@ input[type=text],textarea,select{font-weight:500}
   'html.simple2 #sStrip #variants[hidden]{display:none}'+
   'html.simple2 #sStrip #variants .vcard{flex:none;zoom:.42;margin:0}html.simple2 #sStrip #variants .vcard .cap{font-size:22px}'+
   'html.simple2 #sStrip #vmore{display:none!important}'+
+  'html.simple2 #sSheet .varwrap{display:block}html.simple2 #sSheet .varwrap:has(>#variants[hidden]){display:none}'+
+  'html.simple2 #sSheet .varwrap #variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0 4px;overflow:visible}'+
+  'html.simple2 #sSheet .varwrap .vcard{zoom:.6;margin:0;width:auto}html.simple2 #sSheet .varwrap .vcard .cap{font-size:19px;line-height:1.35}html.simple2 #sSheet .varwrap .vcard[aria-pressed=true]{border-width:4px;box-shadow:0 0 0 3px var(--accent)}'+
+  'html.simple2 #sSheet .varwrap #vmore{margin:4px 0 8px}html.simple2 #sSheet .varwrap #vmore[hidden]{display:none}html.simple2 #sSheet .varwrap #vmore .btn{font:700 14px var(--ui);padding:10px 14px}'+
   'html.simple2 #sStrip #lint{margin:0;max-height:2.9em}'+
   'html.simple2 .sheetopen #sStrip{display:none}'+
   'html.simple2 #sBar{top:auto}'+
@@ -6162,7 +6175,7 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270101115146";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270101123532";window.POP_NEWS=[{"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
