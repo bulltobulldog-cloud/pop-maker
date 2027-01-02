@@ -4166,7 +4166,7 @@ function replicaPOP(v, vt, t, k){
     const px=it.x-it.fs*.18, py=it.y-it.fs*1.08, pw=it.w+it.fs*.36, ph=it.fs*1.36;
     const bgs = (pg.clean && it.cleanOk) ? `background-image:url(${pg.clean});background-repeat:no-repeat;background-size:${(pg.w/pw*100).toFixed(3)}% ${(pg.h/ph*100).toFixed(3)}%;background-position:${(px/Math.max(1,pg.w-pw)*100).toFixed(3)}% ${(py/Math.max(1,pg.h-ph)*100).toFixed(3)}%` : `background:${it.bgc||'#fff'}`;
     return `<div class="rp${on?' on':''}" data-rp="${key}" style="left:${(px/pg.w*100).toFixed(3)}%;top:${(py/pg.h*100).toFixed(3)}%;width:${(pw/pg.w*100).toFixed(3)}%;height:${(ph/pg.h*100).toFixed(3)}%;${bgs}"></div>`; }).join('');
-  const shp=pg.items.map((it,i)=>{ if(!it.kind) return ''; const key=k+'r'+i, g=state.rgeo[key]||{}; if(g.del) return '';
+  const shp=pg.items.map((it,i)=>{ if(!it.kind||it.kind==='gone') return ''; const key=k+'r'+i, g=state.rgeo[key]||{}; if(g.del) return '';
     const kk=(g.k||1), W=it.w*kk*(g.kw||1), Hh=it.h*kk*(g.kh||1);
     return `<div class="rs${it.ghost&&!it.img?' ghost':''}${state.rsel===key?' sel':''}" data-rk="${key}" style="left:${((it.x/pg.w+(g.dx||0))*100).toFixed(3)}%;top:${((it.y/pg.h+(g.dy||0))*100).toFixed(3)}%;width:${(W/pg.w*100).toFixed(3)}%;height:${(Hh/pg.h*100).toFixed(3)}%;${it.kind==='img'?(it.img?`background-image:url(${it.img});`:'')+`background-size:cover;background-position:center`:`background:${g.c||it.c}`}"${it.ghost&&!it.img?' title="クリックで写真を差し替え"':''}></div>`; }).join('');
   const ff=pg.items.map((it,i)=>{
@@ -5153,7 +5153,7 @@ function imgReplica(src){ const im=new Image(); im.onload=()=>{ if(state.imgs.ba
     state.replica={pages:[{w:im.naturalWidth,h:im.naturalHeight,bg:src,items:ph,img:true}]}; state.sel=0; render(); try{ syncVisibility(); }catch(e){} }; im.src=src; }
 function runOcr(src){ const tok=state._ocrTok=(state._ocrTok||0)+1; showMsg('画像の文字を読み取っています。初回は少し時間がかかります…');
   readText(src).then(async t=>{ if(tok!==state._ocrTok||state.imgs.baseImg!==src) return; if(t.items.length){ state.pdfText=state.pdfText||{}; state.pdfText.baseImg=t;
-      const rp=await ocrToReplica(src,t); if(rp && tok===state._ocrTok){ if(!state.replica) state.replica={pages:[{w:rp.w,h:rp.h,bg:src,items:[],img:true}]}; const pg=state.replica.pages[0]; if(pg&&pg.img){ pg.items=pg.items.filter(it=>it.kind?!(it.kind==='img'&&it.ghost&&!it.img):!it.ocr).concat(rp.items); } } const st=state.v.baseStruct; if(st) fillFromText(st); writeForm(); save(); render(); showMsg('文字を読み取りました（'+t.items.length+'行）。POPの文字をクリックすると、その場で直せます（直した文字だけ置きかわります）。'); } else showMsg('文字を読み取れませんでした。構成だけ真似します。'); })
+      const rp=await ocrToReplica(src,t); while(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#stage [contenteditable]')) await new Promise(r=>setTimeout(r,300)); /* 文字を書いている途中なら、書き終わるまで待つ */ if(rp && tok===state._ocrTok){ if(!state.replica) state.replica={pages:[{w:rp.w,h:rp.h,bg:src,items:[],img:true}]}; const pg=state.replica.pages[0]; if(pg&&pg.img){ pg.items=pg.items.map(it=>(it.kind?!(it.kind==='img'&&it.ghost&&!it.img):!it.ocr)?it:{kind:'gone',x:0,y:0,w:0,h:0}).concat(rp.items); /* 番号をずらさない。読み取り中に足した文字の手直しが、別の物に付いて消えていた（2027/01/02） */ } } const st=state.v.baseStruct; if(st) fillFromText(st); writeForm(); save(); render(); showMsg('文字を読み取りました（'+t.items.length+'行）。POPの文字をクリックすると、その場で直せます（直した文字だけ置きかわります）。'); } else showMsg('文字を読み取れませんでした。構成だけ真似します。'); })
    .catch(e=>{ if(tok===state._ocrTok) showMsg('文字を読み取れませんでした（'+((e&&(e.code||e.message))||'通信エラー')+'）。構成だけ真似します。'); }); }
 function renderBasePal(){
   const el=$('#pal_baseImg'); if(!el) return; const p=state.v.basePal;
@@ -6074,7 +6074,7 @@ input[type=text],textarea,select{font-weight:500}
       if(open){ sH=kb?Math.round(room*0.55):Math.round(room*(sh.dataset.cat==='base'||sh.dataset.cat==='save'?0.58:0.5)); sh.style.top=(T+tH+room-sH)+'px'; sh.style.height=sH+'px'; sh.style.bottom='auto'; } }
     document.body.classList.toggle('sheetopen',open);
     stg.style.top=(T+tH)+'px'; stg.style.height=(room-sH)+'px'; stg.style.left=sW+'px'; moveSide(); fitView(); toastPos(); }
-  function toastPos(){ var s=document.getElementById('sidetabs2'), h=(s&&!s.hidden)?s.offsetHeight+8:0, d=document.documentElement.style; d.setProperty('--toastTop',(stg.offsetTop+10+h)+'px'); d.setProperty('--toastLeft',(stg.offsetLeft+10)+'px'); }
+  function toastPos(){ var s=document.getElementById('sidetabs2'), rt=document.getElementById('rtools'), h=((s&&!s.hidden)?s.offsetHeight+8:0)+((rt&&!rt.hidden&&rt.parentNode===stg)?rt.offsetHeight+8:0), d=document.documentElement.style; d.setProperty('--toastTop',(stg.offsetTop+10+h)+'px'); d.setProperty('--toastLeft',(stg.offsetLeft+10)+'px'); }
   /* POPを、見る場所に1枚まるごと収める（余白は少しだけ） */
   var z={s:1,x:0,y:0}, base=1;
   /* 拡大したまま保てるように：描き直し・質問の開け閉め・画面の高さが変わった時は、拡大の倍率をそのまま残す。
@@ -6428,7 +6428,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102132016";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102132506";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
