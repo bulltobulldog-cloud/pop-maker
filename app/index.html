@@ -3128,7 +3128,7 @@ input[type=file]{font-size:12px;max-width:100%}
     <div class="hero-in">
       <p class="hero-eye">Salon POP Maker</p>
       <h1><span class="hero-en">POP MAKER</span><span class="hero-ja">お客様の心が動くPOPを、質問に答えるだけで。</span></h1>
-      <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PNG・PDFで保存</li></ol>
+      <ol class="hero-steps"><li><b>01</b>質問に答える</li><li><b>02</b>案を選ぶ</li><li><b>03</b>PDF・PNGで保存</li></ol>
       <p class="hero-note">質問に上から答えるだけで、例文入りのPOPができます。あとは直すだけ。</p>
     </div>
     <div class="hero-deco" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -3209,7 +3209,7 @@ const QUESTIONS = [
 
   {sec:'C', id:'mood', label:'どんな雰囲気（テイスト）にしますか？', type:'radio', required:true,
    options:['高級感','ファミリー','ポップ','上品','ゴージャス','シンプル','ナチュラル','カラフル','クール','かわいい','モード','メンズ','エディトリアル','ストリート'], def:'上品',
-   help:'商品・メニューに合わせて選びます。どのテイストでも、並び順・文字の大きさ・大事な言葉の下の筆の線（売れる土台）は同じで、色と書体だけが変わります。筆の線の色も、テイストに合った色になります。迷ったら：上質なホームケア商品＝高級感、親子・家族向け＝ファミリー、若い方・気軽なメニュー＝ポップ。色の丸は背景と強調の色の目安です。強調色・背景色は下の欄で変えられます（読みにくい色の組み合わせのときは、プレビューの上に注意が出ます）。'},
+   help:'商品・メニューに合わせて選びます。どのテイストでも、並び順・文字の大きさ・大事な言葉の下の筆の線（売れる土台）は同じで、色と書体だけが変わります。筆の線の色も、テイストに合った色になります。迷ったら：上質なホームケア商品＝高級感、親子・家族向け＝ファミリー、若い方・気軽なメニュー＝ポップ。色の丸は背景と強調の色の目安です。強調色・背景色は下の欄で変えられます（読みにくい色の組み合わせのときは、「プロの目でチェック」に注意が出ます）。'},
   {sec:'C', id:'color', label:'強調の色を指定しますか？', type:'color',
    help:'価格・ボタン・強調の文字に使う色です。おまかせなら、雰囲気に合った色で作ります。'},
   {sec:'C', id:'bgColor', label:'背景の色を指定しますか？', type:'color',
@@ -3777,7 +3777,7 @@ function buildForm(){
       (q.sub||[]).forEach(s=>{ html+=`<div class="sub-field" data-sub="${s.id}"><small>${esc(s.label)}</small>${fieldHTML(s)}</div>`; });
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
-  html+=`<details class="sec start" open><summary><span class="letter">★</span>基本の質問<span class="hint">上から順に答えてください</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは「POPを見る」）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
+  html+=`<details class="sec start" open><summary><span class="letter">★</span>基本の質問<span class="hint">上から順に答えてください</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは上）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
   BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return;  if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='backSide') html+='<hr class="bsep">'+NEED_THEMEBOX; }); // 形を決める質問（〜裏面）と中身の質問のあいだに区切り線
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
@@ -5552,16 +5552,17 @@ input[type=text],textarea,select{font-weight:500}
    押すと、その見本の答えで最初から作る（ロゴ・お店の設定は残す）。見本の絵は scripts/make_samples.js で作る */
 (function(){
   if(typeof state==='undefined') return;
+  /* 名前と並び順は、質問「何のPOPですか？」のボタンと同じにする（2027/01/02 SHOTA氏「左で書き方が合ってないと、それ直さない理由があるの？」）。絵のファイルは im で指定 */
   var S=[
-    {t:'メニューを紹介',d:'施術の良さを順番に',a:{purpose:'メニュー紹介',mood:'上品'}},
-    {t:'商品を紹介',d:'写真を入れると背景を自動で消します',a:{purpose:'商品紹介',mood:'ナチュラル',photo:'使う'}},
-    {t:'必要性を伝える（表裏）',d:'表で必要性、裏で解決する商品',a:{purpose:'必要性を伝える',mood:'高級感',backSide:'作る'}},
-    {t:'キャンペーン',d:'期間限定・特典のお知らせ',a:{purpose:'キャンペーン',mood:'カラフル'}},
-    {t:'お悩み診断',d:'当てはまる人に気づかせる',a:{purpose:'お悩み診断',mood:'シンプル'}},
-    {t:'メニュー表',d:'料金と内容を一覧に',a:{purpose:'メニュー表',mood:'高級感'}},
-    {t:'口コミ・QR案内',d:'URLを入れるとQRコードを自動で作ります',a:{purpose:'QR案内',mood:'ファミリー'}},
-    {t:'お知らせ・案内書',d:'感謝祭・休業日などのご案内',a:{purpose:'案内書',mood:'ゴージャス'}},
-    {t:'自由に作る',d:'スタッフのおすすめ・季節のご案内',a:{purpose:'その他',mood:'ポップ'}}
+    {t:'メニュー紹介',im:'s1',d:'施術の良さを順番に',a:{purpose:'メニュー紹介',mood:'上品'}},
+    {t:'商品紹介',im:'s2',d:'写真を入れると背景を自動で消します',a:{purpose:'商品紹介',mood:'ナチュラル',photo:'使う'}},
+    {t:'キャンペーン',im:'s4',d:'期間限定・特典のお知らせ',a:{purpose:'キャンペーン',mood:'カラフル'}},
+    {t:'お悩み診断',im:'s5',d:'当てはまる人に気づかせる',a:{purpose:'お悩み診断',mood:'シンプル'}},
+    {t:'必要性を伝える',im:'s3',d:'表で必要性、裏で解決する商品（表裏）',a:{purpose:'必要性を伝える',mood:'高級感',backSide:'作る'}},
+    {t:'メニュー表',im:'s6',d:'料金と内容を一覧に',a:{purpose:'メニュー表',mood:'高級感'}},
+    {t:'案内書',im:'s8',d:'感謝祭・休業日などのお知らせ',a:{purpose:'案内書',mood:'ゴージャス'}},
+    {t:'QR案内',im:'s7',d:'口コミなど。URLを入れるとQRコードを自動で作ります',a:{purpose:'QR案内',mood:'ファミリー'}},
+    {t:'自由に作る',im:'s9',d:'スタッフのおすすめ・季節のご案内',a:{purpose:'その他',mood:'ポップ'}}
   ];
   function radio(name,val){ var r=document.querySelector('#form [name="'+name+'"][value="'+val+'"]'); if(!r) return false; if(r.checked) return true; r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); return true; }
   function apply(i){ var s=S[i]; if(!s) return;
@@ -5591,7 +5592,7 @@ input[type=text],textarea,select{font-weight:500}
   document.head.appendChild(css);
   var bar=document.createElement('section'); bar.id='startBar'; bar.setAttribute('aria-label','見本から選んで始める');
   var base=(window.POP_LIB||'lib/').replace(/lib\/$/,'');
-  bar.innerHTML='<div class="hd"><h2>見本から選んで始める<small>押すと、その中身で作り始めます</small></h2></div><div id="smpRow">'+S.map(function(s,i){ return '<button type="button" data-smp="'+i+'"><i class="im" style="background-image:url('+base+'samples/s'+(i+1)+'.jpg)"></i><b>'+s.t+'</b><span class="d">'+s.d+'</span></button>'; }).join('')+'</div>'+
+  bar.innerHTML='<div class="hd"><h2>見本から選んで始める<small>押すと、その中身で作り始めます</small></h2></div><div id="smpRow">'+S.map(function(s,i){ return '<button type="button" data-smp="'+i+'"><i class="im" style="background-image:url('+base+'samples/'+(s.im||('s'+(i+1)))+'.jpg)"></i><b>'+s.t+'</b><span class="d">'+s.d+'</span></button>'; }).join('')+'</div>'+
     '<p class="can"><span><b>写真の切り抜き</b>：商品の写真を入れると、背景を自動で消します</span><span><b>QRコード</b>：URLを入れるだけで自動で作ります</span><span><b>作ったPOP</b>：この端末に自動で残ります</span></p>';
   function place(){ var lay=document.querySelector('.layout'); if(!lay||bar.parentNode) return; lay.parentNode.insertBefore(bar,lay); var mp=document.getElementById('mpBar'); if(mp) bar.querySelector('.hd').appendChild(mp); }
   place(); addEventListener('load',place);
@@ -6216,7 +6217,65 @@ input[type=text],textarea,select{font-weight:500}
   decorate();
 })();
 </script>
-<script>window.POP_VER="20270102042637";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>/* パソコンの画面で、作っているPOPを大きく見る（2027/01/02 SHOTA氏「パソコンの時、すごいポップが小さい、画面で確認する時の。どうにかなんないの？」）
+   1) 右のPOPの表示を大きくする：今までは画面の高さの62%までだったのを、右の列の幅と画面の高さいっぱいまで使う（右の列はそれだけで上下に動かせる）
+   2) 「大きく見る」ボタン：画面いっぱいにPOPだけを出す。裏面もある時は、表面・裏面を切り替えられる
+   画面に見せる大きさだけを変える。保存するPDF・画像と、スマホの画面（幅900px以下）は変えない */
+(function(){
+  if(typeof fitStage!=='function') return;
+  var PC=window.matchMedia('(min-width:901px)');
+  var isPC=function(){ return PC.matches && !document.documentElement.classList.contains('simple2'); };
+  var f0=fitStage;
+  fitStage=function(){
+    if(!isPC()) return f0.apply(this,arguments);
+    var stage=document.getElementById('stage'), pop=stage&&stage.querySelector('.pop'); if(!pop) return;
+    var wrapW=stage.parentElement.clientWidth-28, pw=pop.offsetWidth, ph=pop.offsetHeight; if(!pw||!ph) return;
+    var maxH=Math.max(360, window.innerHeight-150); /* 上下の余白と保存ボタンの分だけ残す */
+    var sc=Math.min(wrapW/pw, maxH/ph);
+    pop.style.transform='scale('+sc+')'; stage.style.width=(pw*sc)+'px'; stage.style.height=(ph*sc)+'px';
+  };
+  var css=document.createElement('style'); css.textContent=
+    '.stagewrap{position:relative}'+
+    '#pcBig{position:absolute;top:8px;right:8px;z-index:3;display:none;align-items:center;gap:6px;border:1px solid var(--line,#ddd);background:rgba(255,255,255,.95);color:var(--ink,#222);border-radius:999px;padding:7px 14px;font:700 13px var(--ui,sans-serif);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}'+
+    '#pcBig:hover{background:#fff}'+
+    '@media (min-width:901px){html:not(.simple2) #pcBig{display:inline-flex}}'+
+    '#pcView{position:fixed;inset:0;z-index:9999;background:rgba(30,26,24,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}'+
+    '#pcView.on{display:flex}'+
+    '#pcView .pvbar{display:flex;gap:8px;align-items:center}'+
+    '#pcView .pvbar button{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:8px 18px;font:700 14px var(--ui,sans-serif);cursor:pointer}'+
+    '#pcView .pvbar button.on{background:#fff;color:#222}'+
+    '#pcView .pvbox{position:relative;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.45);background:#fff}'+
+    '#pcView .pvbox .pop{position:absolute;left:0;top:0;transform-origin:0 0}'+
+    '#pcView .pvx{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#222;font:700 22px/44px sans-serif;cursor:pointer}'+
+    '#pcView .pvhint{color:rgba(255,255,255,.75);font:500 12px var(--ui,sans-serif)}';
+  document.head.appendChild(css);
+  var ov=document.createElement('div'); ov.id='pcView'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','POPを大きく見る');
+  ov.innerHTML='<button type="button" class="pvx" aria-label="閉じる">×</button><div class="pvbar"></div><div class="pvbox"></div><div class="pvhint">閉じる：×・Escキー・まわりの暗い所を押す（文字を直す時は、閉じてから右のPOPを押します）</div>';
+  document.body.appendChild(ov);
+  var box=ov.querySelector('.pvbox'), bar=ov.querySelector('.pvbar');
+  function show(){
+    var sp=document.querySelector('#stage .pop'); if(!sp) return;
+    var c=sp.cloneNode(true); c.querySelectorAll('[contenteditable]').forEach(function(e){ e.removeAttribute('contenteditable'); }); c.querySelectorAll('.sChg').forEach(function(e){ e.classList.remove('sChg'); });
+    c.style.transform='none'; box.innerHTML=''; box.appendChild(c);
+    var two=typeof hasBack==='function' && typeof curF==='function' && hasBack(curF());
+    bar.innerHTML=two?'<button type="button" data-pv="F" class="'+(state.side!=='B'?'on':'')+'">表面</button><button type="button" data-pv="B" class="'+(state.side==='B'?'on':'')+'">裏面</button>':'';
+    var pw=sp.offsetWidth, ph=sp.offsetHeight, sc=Math.min((window.innerWidth-80)/pw, (window.innerHeight-(two?130:90))/ph);
+    c.style.transform='scale('+sc+')'; box.style.width=(pw*sc)+'px'; box.style.height=(ph*sc)+'px';
+  }
+  function open(){ ov.classList.add('on'); show(); }
+  function close(){ ov.classList.remove('on'); box.innerHTML=''; }
+  ov.addEventListener('click',function(e){ var b=e.target.closest('[data-pv]');
+    if(b){ if(typeof switchSide==='function') switchSide(b.dataset.pv); setTimeout(show,350); return; }
+    if(e.target===ov || e.target.closest('.pvx')) close(); });
+  addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('on')) close(); });
+  addEventListener('resize',function(){ if(ov.classList.contains('on')) show(); else if(isPC()) fitStage(); });
+  function addBtn(){ var sw=document.querySelector('.stagewrap'); if(!sw || document.getElementById('pcBig')) return;
+    var b=document.createElement('button'); b.type='button'; b.id='pcBig'; b.innerHTML='⤢ 大きく見る'; b.addEventListener('click',open); sw.appendChild(b); }
+  addBtn(); setTimeout(addBtn,800);
+  setTimeout(function(){ if(isPC()) fitStage(); },300);
+})();
+</script>
+<script>window.POP_VER="20270102053506";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
