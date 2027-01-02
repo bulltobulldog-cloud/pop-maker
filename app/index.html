@@ -2547,7 +2547,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .sw1{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(0,0,0,.2)}
 .stagewrap.flash{animation:flash 1.2s ease}@keyframes flash{0%{box-shadow:0 0 0 0 rgba(160,71,90,.6)}100%{box-shadow:0 0 0 18px rgba(160,71,90,0)}}
 .variants[hidden],[hidden].colorpick{display:none!important}
-@media (min-width:901px){#sidetabs2{display:none!important}}
+@media (min-width:901px){html:not(.simple2) #sidetabs2{display:none!important}}
 @media (max-width:900px){.toast{bottom:92px!important;font-size:13px;padding:8px 12px;max-width:calc(100vw - 48px)}}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:50;max-width:min(560px,calc(100vw - 32px));background:#231C1F;color:#FBF7F3;border-radius:10px;padding:12px 16px;font-size:14px;line-height:1.6;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .help.opt{font-size:12.5px!important}
@@ -5930,6 +5930,15 @@ input[type=text],textarea,select{font-weight:500}
         m.onclick=function(){ form.querySelectorAll('.q[data-q]').forEach(function(q){ if(c.more.indexOf(q.dataset.q)>=0) q.classList.add('son'); }); m.remove(); }; bd.appendChild(m); } }
     sh.classList.add('open'); bd.scrollTop=0; }
   bar.addEventListener('click',function(e){ var b=e.target.closest('[data-cat]'); if(!b) return; if(sh.classList.contains('open') && sh.dataset.cat===b.dataset.cat){ close(); return; } open(b.dataset.cat); });
+  /* 下から出た欄は、外側（POPの見えている所）を押しても閉じる（2027/01/02 SHOTA氏「できるボタンを押さないと閉じない」「余白を押しても閉じるようにしてほしい」）。
+     指で動かした・広げた時は閉じない。POPの上を押した1回目は閉じるだけ（文字の直しは始めない）。表面・裏面の切り替え、「全体を見る」、自由に作るの道具の帯は今まで通り */
+  var od=null;
+  document.addEventListener('pointerdown',function(e){ od={x:e.clientX,y:e.clientY}; },true);
+  document.addEventListener('mousedown',function(e){ if(sh.classList.contains('open') && e.target.closest && e.target.closest('#sView') && !e.target.closest('#sFit,#fTool')) e.preventDefault(); },true);
+  document.addEventListener('click',function(e){ if(!sh.classList.contains('open')) return; var t=e.target; if(!t.closest || !t.closest('#sStage')) return;
+    if(t.closest('#sidetabs2,#sFit,#fTool,button,a,input,select,textarea')) return;
+    if(od && Math.abs(e.clientX-od.x)+Math.abs(e.clientY-od.y)>8) return;
+    close(); if(t.closest('#sView')){ e.preventDefault(); e.stopPropagation(); } },true);
   sh.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) close(); if(sh.dataset.cat==='base' && e.target.closest('[data-smp]')) setTimeout(close,300); });
   var li=document.getElementById('lint'); if(li) li.addEventListener('click',function(){ li.classList.toggle('full'); li.scrollTop=0; setTimeout(function(){ dispatchEvent(new Event('resize')); },0); });
   /* 見本の段は最初は隠す（「見本」ボタンから開く） */
@@ -6322,7 +6331,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102055843";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102062958";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：

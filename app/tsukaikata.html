@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>POPメーカーの使い方</title>
+<title>POP MAKERの使い方</title>
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <!-- POPメーカーの使い方（アプリの右上「使い方」から開く。A4で印刷もできる）
      2027/01/01 SHOTA氏「最初に配って使い方わかんねえとか言う人いそうだから」。画面の写真は試し用のシンプルな画面（?ui=simple）。画面が変わったら tsukaikata/ の写真を撮り直す -->
@@ -65,6 +65,7 @@ dl{margin-top:12px}
   ol.flow li{break-inside:avoid}
   .row{grid-template-columns:42mm 1fr;break-inside:avoid}
 }
+.pcurl{display:inline-block;margin:6px 0 4px;padding:6px 10px;border-radius:8px;background:#fff;border:1px solid #e3dcd3;font-weight:700;word-break:break-all;user-select:all}.pcbtn{margin:4px 8px 6px 0;padding:8px 14px;border-radius:999px;border:1px solid #8a2f45;background:#fff;color:#8a2f45;font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}@media print{.pcbtn{display:none}}
 </style>
 </head>
 <body>
@@ -73,7 +74,7 @@ dl{margin-top:12px}
 <header class="hero">
   <div class="wrap">
     <small>POP MAKER</small>
-    <h1>POPメーカーの使い方</h1>
+    <h1>POP MAKERの使い方</h1>
     <div class="lines">
       <p>お店のPOPを、スマホで自分たちで作れます。</p>
       <p>下のボタンを、左から順に押していくだけです。</p>
@@ -225,6 +226,7 @@ dl{margin-top:12px}
       <div class="row"><dt>印刷したい</dt><dd>「PDFで保存」して、そのPDFを印刷します。<br>裏面もある時は、両面印刷にします。</dd></div>
       <div class="row"><dt>真っ白な紙から作りたい</dt><dd>「ベース」の「何のPOPですか？」で「自由に作る」を選びます。<br>写真と文字を入れて、指で動かせます。</dd></div>
       <div class="row"><dt>黄色い「プロの目でチェック」が出た</dt><dd>見出しが長い、文字がはみ出しそうなど、直すとよくなる所を教えています。<br>押すと全文が読めます。POPには入らず、直さなくても保存できます。</dd></div>
+      <div class="row"><dt>パソコンでも使いたい</dt><dd>パソコンのブラウザ（Chrome・Edge・Safari）で、下のアドレスを開きます。スマホと同じように使えます。<br><span class="pcurl">https://bulltobulldog-cloud.github.io/pop-maker/app/</span><br><button type="button" class="pcbtn" id="pcCopy">アドレスをコピー</button><button type="button" class="pcbtn" id="pcShare">LINE・メールで自分に送る</button><br>パソコンで開いたら、ブックマーク（お気に入り）に入れておくと、次からすぐ開けます。<br>※「作ったPOP」は作った端末の中にだけ残ります。スマホで作ったPOPをパソコンで直したい時は、「このPOPを送るリンク」で送ります（写真とロゴは入れ直します）。</dd></div>
       <div class="row"><dt>使い方をもう一度見たい</dt><dd>POPを作る画面の右上「使い方」から、いつでもこのページが開きます。</dd></div>
     </dl>
   </div>
@@ -237,6 +239,15 @@ dl{margin-top:12px}
   </div>
 </footer>
 
+<script>
+(function(){ var U='https://bulltobulldog-cloud.github.io/pop-maker/app/';
+  var c=document.getElementById('pcCopy'), sh=document.getElementById('pcShare'); if(!c) return;
+  c.addEventListener('click',function(){ var ok=function(){ c.textContent='コピーしました'; setTimeout(function(){ c.textContent='アドレスをコピー'; },2000); };
+    if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(U).then(ok,function(){ prompt('このアドレスをコピーしてください',U); }); else prompt('このアドレスをコピーしてください',U); });
+  if(!navigator.share) sh.style.display='none';
+  sh.addEventListener('click',function(){ navigator.share({title:'POP MAKER（パソコンで開く）',text:'POP MAKER をパソコンで開くアドレス',url:U}).catch(function(){}); });
+})();
+</script>
 <script>
 // 戻る：POPを作る画面から来た時は、その画面へそのまま戻る（作りかけの状態も残る）
 document.querySelectorAll('.js-back').forEach(function(a){ a.addEventListener('click',function(e){
