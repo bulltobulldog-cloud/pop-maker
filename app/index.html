@@ -3197,7 +3197,7 @@ const QUESTIONS = [
    showIf:v=>!!v._isBack && (curF()||{}).purpose===NEED,
    help:'表で必要性を伝えたあと、裏でその答えになる商品・メニューを紹介する形が「解決策型」です。読み順型・商品メイン・写真メイン・チェック診断・比較・QR案内なども選べます。'},
   {sec:'A', id:'purpose', label:'何のPOPですか？', type:'radio', required:true, showIf:v=>!baseOn(v),
-   help:'選ぶと、合った案を作ります。「必要性を伝える」は、なぜケアが必要かを伝えるPOPです。どれにも当てはまらないとき（スタッフのおすすめ・季節のご案内・ご相談受付中など）は「自由に作る」を選び、どんなPOPかを書いてください。',
+   help:'選ぶと、合った案を作ります。「必要性を伝える」は、なぜケアが必要かを伝えるPOPです。どれにも当てはまらないとき（スタッフのおすすめ・季節のご案内・ご相談受付中など）は「自由に作る」を選ぶと、真っ白な紙に写真や文字を自分で入れて作れます。',
    options:['メニュー紹介','商品紹介','キャンペーン','お悩み診断','必要性を伝える','メニュー表','案内書','QR案内','その他'], optLabel:{'その他':'自由に作る'}, def:'メニュー紹介',
    sub:[{id:'purposeOther', label:'どんなPOPですか？（例：スタッフのおすすめ、季節のご案内、ご相談受付中）書いた言葉がPOPのタイトルになります。空欄なら「おすすめのご案内」で作ります', type:'text', showIf:v=>v.purpose==='その他'}]},
   {sec:'A', id:'user', label:'お店として使いますか？個人で使いますか？', type:'radio', showIf:v=>false,
@@ -3373,8 +3373,8 @@ QUESTIONS.forEach((q,i)=>q.no=i+1);
 const SECTIONS = {A:'ベースにするPOP', B:'ベース', C:'見た目', D:'POPに入れる文字（場所ごと）', E:'仕上げ'};
 // 「D」の最初に出す配置図（1案目＝読み順型の場所。番号は下の質問の番号と同じ）
 const NEED_THEMEBOX = `<div class="needintro" hidden><div class="themebox"><p class="help" style="margin:0 0 6px"><b>テーマを選ぶと、POPの文（見出し・悩みチェック・理由・締め）の下書きがまとめて入ります。</b>テーマにないことは、下の質問に自分で書けます。入った文もすべて直せます。</p><div class="nbrow" id="needThemes"></div></div></div>`;
-// 最初の3問（サイズ・ベースのPOP・写真）で、POPの形がおおよそ決まります。そのあとに中身を聞きます（SHOTA氏 2026/12/23）
-const BASIC_Q = ['size','base','purpose','photo','backSide','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge'];
+// 最初の5問（何のPOP・サイズ・裏面・ベースのPOP・写真）で、POPの形がおおよそ決まります。そのあとに中身を聞きます（SHOTA氏 2026/12/23。順番は2027/01/01 SHOTA氏「何のポップを作りたいのか、裏表作るのか、あとサイズ」「表だけか裏も作るかは、3番目」「サイズを2番」に合わせ、スマホと同じ順に）
+const BASIC_Q = ['purpose','size','backSide','base','photo','name','checks','cause','needQ','appeal','needChecks','needReasons','needClose','benefits','badge'];
 const SECTION_INTRO = {D:`<div class="guideintro" hidden><p class="help" style="margin:0 0 6px">案内書は、次の順に並びます。上から順に答えてください。</p><ol class="gorder"><li>大きな写真と、その上の打ち出し</li><li>タイトルと日時・場所</li><li>案内の文章</li><li>お知らせ・申込みの丸い囲み・QRコード</li><li>いちばん下の連絡先</li></ol></div>
 <div class="needintro" hidden><p class="help" style="margin:0 0 6px">必要性を伝えるPOPの表面は、読む順に並びます（横向き：左→右→下の帯）。商品名は出さず「なぜ必要か」だけを書きます。答え（メニュー・商品・価格）を見せたいときは、裏面を作って入れます。</p><ol class="gorder"><li>見出し（数字や問いかけ。【】の部分が大きく、アンダーライン付きになります）</li><li>見出しの下の根拠のひとこと</li><li>お悩みチェック（タイプ診断）</li><li>理由3つ（アイコン付き）</li><li>下の帯：締めのひとこと＋「答えは裏面へ」ボタン</li><li>小さな注記（出典と数字の範囲）</li></ol><p class="help" style="margin:6px 0 0">言葉の注意：一般のお客様向けに、やさしい言葉で。「老け」や、「消す」「殺菌」「消臭」「元から」のような効能に見える言い方は避けます。</p></div>
 <div class="qrintro" hidden><p class="help" style="margin:0 0 6px">QR案内は、中央のQRコードを読み取ってもらうPOPです。上から順に答えてください。</p><ol class="gorder"><li>英字のひとことと、大きなタイトル</li><li>読み取りの案内文</li><li>QRコード（「QRコードを入れますか？」でURLを入れます）</li><li>クーポンの飾りと、特典の文</li></ol></div>
@@ -3778,7 +3778,7 @@ function buildForm(){
       html+='</div>'; return html; };
   // まずはこの3つだけ（残りは「もっと細かく決める」の中）
   html+=`<details class="sec start" open><summary><span class="letter">★</span>基本の質問<span class="hint">上から順に答えてください</span></summary><div class="qs"><p class="help" style="margin:0 0 4px">答えると、右（スマホは上）にPOPができます。文字はPOPを押してその場で直せます。</p>`;
-  BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return;  if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='backSide') html+='<hr class="bsep">'+NEED_THEMEBOX; }); // 形を決める質問（〜裏面）と中身の質問のあいだに区切り線
+  BASIC_Q.forEach(id=>{ const q=QUESTIONS.find(x=>x.id===id); if(!q) return;  if(id==='checks') html+=STORY_BOX; html+=qHTML(q); if(id==='photo') html+='<hr class="bsep">'+NEED_THEMEBOX; }); // 形を決める質問（〜写真）と中身の質問のあいだに区切り線
   html+=`</div></details><details class="more" id="moreBox"><summary>もっと細かく決める<small>雰囲気・色・ロゴ・イラストの絵柄・QRコード・POPの細かい文字・価格・保存の形式など（空欄ならおまかせ）</small></summary>`;
   let secN=0; Object.entries(SECTIONS).forEach(([k,title],i)=>{
     const qs=QUESTIONS.filter(q=>q.sec===k && !BASIC_Q.includes(q.id)); if(!qs.length) return; const letter=String.fromCharCode(65+secN++);
@@ -5627,7 +5627,9 @@ input[type=text],textarea,select{font-weight:500}
   function apply(d){
     if(state.side==='B') switchSide('F');
     var an=d.answers||{}; state.v=Object.assign(defaults(),an); delete state.v._isBack; if(!an._unset) state.v._unset=[];
-    state.vF=null; state.vB=d.back?Object.assign(defaults(),d.back,{_isBack:true}):null; state._bInit=!!state.vB;
+    /* 前に残した文章入りの「自由に作る」（白紙にする前の形）は、開いてもそのままにする（2027/01/02） */
+    if(state.v.purpose==='その他' && state.v.freeMode==null) state.v.freeMode='0';
+    state.vF=null; state.vB=d.back?Object.assign(defaults(),d.back,{_isBack:true}):null; if(state.vB && state.vB.purpose==='その他' && state.vB.freeMode==null) state.vB.freeMode='0'; state._bInit=!!state.vB;
     state.edits=d.edits||{}; state.imgs=Object.assign({},d.fImgs||{});
     state.other={imgs:Object.assign({},d.bImgs||{}),replica:null,pdfText:{},rgeo:{}};
     state.replica=null; state.rgeo={}; state.raw={}; state.cutSt={};
@@ -6091,7 +6093,7 @@ input[type=text],textarea,select{font-weight:500}
 </script>
 <script>/* 「自由に作る」を真っ白な紙から（アプリ版だけ）。2027/01/01 SHOTA氏「自由に作るのところなんだけど、あれはもう逆に真っ白でいいんじゃない？
    でそこに自分で写真入れたりとかテキストで文字入れたりとかできるようにしてあげた方がいい」
-   見本や質問から作る方（文章まで自動で入る）はそのまま。スマホのシンプル画面で「自由に作る」を選んだ時だけ、真っ白な紙になる（state.v.freeMode='1'）。
+   見本や質問から作る方（文章まで自動で入る）はそのまま。「自由に作る」を選んだ時だけ（2027/01/02 からパソコンも）、真っ白な紙になる（state.v.freeMode='1'）。
    入れた物は state.v.freeItems（文字と位置。JSON）と state.imgs['free_…']（写真）に持つので、自動で残す・送るリンク（写真は入らない）・元に戻す・保存がそのまま使える。
    位置と大きさは紙に対する割合（%）、文字の大きさは紙の横幅に対する割合で持つ（紙の大きさを変えても崩れない） */
 (function(){
@@ -6108,7 +6110,7 @@ input[type=text],textarea,select{font-weight:500}
       if(it.t==='img'){ var src=imgs['free_'+it.id]; return '<div class="fi fimg" data-fi="'+it.id+'" style="'+st+'">'+(src?'<img src="'+src+'" alt="" style="width:100%;height:100%;object-fit:'+(it.fit||'contain')+';display:block">':'<span class="ph-empty">写真</span>')+'</div>'; }
       var fs=(it.fs||6)*W/100;
       return '<div class="fi ftxt" data-fi="'+it.id+'" style="'+st+'font-size:'+fs.toFixed(2)+'mm;color:'+esc(it.c||'#1C1A17')+';font-weight:'+(it.b?800:500)+';text-align:'+(it.al||'center')+';font-family:'+(FONTS[it.f]||FONTS['ゴシック'])+(it.bg?';background:'+esc(it.bg)+';padding:.2em .4em':'')+'">'+esc(it.txt||'').replace(/\n/g,'<br>')+'</div>'; }).join('');
-    var hint=list.length?'':'<div class="fhint ph-empty">真っ白な紙です。下の「文字」「写真」から入れます。入れた物は、指で動かしたり、大きさを変えたりできます。</div>';
+    var sp=document.documentElement.classList.contains('simple2'), hint=list.length?'':'<div class="fhint ph-empty">'+(sp?'真っ白な紙です。下の「文字」「写真」から入れます。入れた物は、指で動かしたり、大きさを変えたりできます。':'真っ白な紙です。左の「＋ 文字を入れる」「＋ 写真を入れる」から入れます。入れた物は、マウスで動かしたり、大きさを変えたりできます。')+'</div>';
     return '<div class="pop '+(P?'P':'L')+' free" data-type="free" style="width:'+W+'mm;height:'+H+'mm;background:'+bg+';position:relative;overflow:hidden">'+hint+inner+'</div>'; }
   var p0=popHTML; popHTML=function(v,vt){ if(on(v)) return freeHTML(v); return p0.apply(this,arguments); };
   /* 保存するファイルの名前も、白紙から作った時は「自由に作る」に（元の見本の名前「おすすめのご案内_ストーリー型」が付いていた） */
@@ -6129,51 +6131,106 @@ input[type=text],textarea,select{font-weight:500}
   '.fpanel .row button{font:700 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 12px}.fpanel .row button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}'+
   '.fpanel .sw{width:30px;height:30px;border-radius:50%;padding:0!important;border:2px solid var(--line)!important}.fpanel .sw.on{outline:3px solid var(--accent);outline-offset:1px}'+
   '.fpanel p{margin:0;font:500 12.5px/1.6 var(--ui);color:var(--muted)}'+
+  'html.free-on:not(.simple2) #form .fhide{display:none!important}html.free-on:not(.simple2) #form .sub-field:has(#f_purposeOther){display:none!important}'+
+  'html.free-on:not(.simple2) #vmore,html.free-on:not(.simple2) #edithint,html.free-on:not(.simple2) #form [data-story]{display:none!important}'+
+  'html.free-on:not(.simple2) .stagewrap{background:#F1ECE6}html.free-on:not(.simple2) #stage{box-shadow:0 0 0 1px #d8d0c6,0 6px 22px rgba(0,0,0,.12)}'+
+  'html:not(.simple2) .pop.free .fi{cursor:move}html:not(.simple2) .pop.free .fi .fh{cursor:nwse-resize}'+
+  '#fPc{margin:4px 0 14px;padding:14px;border:2px solid var(--accent);border-radius:14px;background:var(--panel)}#fPc .ttl{font:800 16px var(--ui)}#fPc .ttl2{display:block;font:800 14px var(--ui);margin-bottom:2px}'+
+  '#fPc .add2{flex-wrap:nowrap}#fPc .add2 .add{flex:1;padding:11px 8px;font-size:14px}#fPc .fsel{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line);padding-top:10px}#fPc .row button.del{color:#c0392b}#fPc textarea{min-height:70px}'+
   'html.simple2.free-on #sSheet .sub-field:has(#f_purposeOther){display:none!important}';
   document.head.appendChild(css);
 
-  /* ここから下は、スマホのシンプル画面だけ（指で動かす・入れる） */
-  var view=document.getElementById('sView'); if(!view || !window.POPSIMPLE) { window.POPFREE={on:on}; return; }
-  var sel=null, tool=document.createElement('div'); tool.id='fTool'; view.appendChild(tool);
+
+  /* ここから下は、入れた物を選ぶ・動かす・直す。スマホのシンプル画面（指で）とパソコン（マウスで、左に直す欄）の両方
+     （2027/01/02 パソコンもスマホと同じく真っ白な紙から。前はスマホだけで、パソコンは文章入りの「おすすめのご案内」だった） */
+  function isSP(){ return document.documentElement.classList.contains('simple2') && !!document.getElementById('sView') && !!window.POPSIMPLE; }
+  var sel=null, view=document.getElementById('sView'), tool=document.createElement('div'); tool.id='fTool'; if(view) view.appendChild(tool);
   function commit(rerender){ save(); if(rerender!==false) render(); }
   function find(id){ return items().filter(function(x){ return x.id===id; })[0]; }
   function upd(id,fn,rerender){ var a=items(); a.forEach(function(x){ if(x.id===id) fn(x); }); setItems(a); commit(rerender); }
   function newId(){ return 'f'+Date.now().toString(36)+Math.random().toString(36).slice(2,5); }
   function pop(){ return document.querySelector('#stage .pop.free'); }
-  function decorate(){ document.documentElement.classList.toggle('free-on', on()); var p=pop(); tool.classList.remove('on'); if(!p) return;
-    if(sel && !find(sel)) sel=null;
-    p.querySelectorAll('.fi').forEach(function(el){ el.removeAttribute('contenteditable'); if(el.dataset.fi===sel){ el.classList.add('sel'); var h=document.createElement('i'); h.className='fh'; el.appendChild(h); } });
-    if(sel){ var it=find(sel); tool.innerHTML=(it.t==='txt'?'<button data-a="edit">文字を直す</button>':'<button data-a="photo">写真を変える</button><button data-a="fit">'+(it.fit==='cover'?'全体を見せる':'枠いっぱい')+'</button>')+'<button data-a="front">いちばん前へ</button><button data-a="dup">複製</button><button data-a="del" class="del">消す</button><button data-a="done">選ぶのをやめる</button>'; tool.classList.add('on'); } }
-  /* スマホのシンプル画面では、「自由に作る」はいつも真っ白な紙（2027/01/01 SHOTA氏「自由に作るが白紙じゃないから、自由に作るは白紙でいいんじゃないのかな」）。
-     質問のボタンからでも、見本からでも、前の答えが残っていても同じ */
-  function force(){ if(state.v && state.v.purpose==='その他' && state.v.freeMode!=='1'){ state.v.freeMode='1'; state.v.backSide='作らない'; var r=document.querySelector('[name="backSide"][value="作らない"]'); if(r) r.checked=true; try{ save(); }catch(e){} } }
-  if(typeof render==='function'){ var r0=render; render=function(){ force(); var o=r0.apply(this,arguments); try{ decorate(); }catch(e){} return o; }; }
-  /* 見本の「自由に作る」（文章入りの絵）は、この画面では出さない（①の「自由に作る」で白紙から始める） */
-  (function(){ var L=(window.POPSAMPLE&&POPSAMPLE.list)||[]; var i=L.findIndex(function(x){ return x.a && x.a.purpose==='その他'; }); if(i>=0){ var b=document.querySelector('#smpRow [data-smp="'+i+'"]'); if(b) b.style.display='none'; } })();
-  tool.addEventListener('click',function(e){ var b=e.target.closest('[data-a]'); if(!b||!sel) return; var a=b.dataset.a, id=sel;
-    if(a==='edit') POPSIMPLE.open('text');
-    else if(a==='photo') pick(id);
-    else if(a==='fit') upd(id,function(x){ x.fit=x.fit==='cover'?'contain':'cover'; });
+  var COLORS=['#1C1A17','#ffffff','#A0475A','#C9A227','#2F6B4F','#2F5A9E','#E0567A','#8A8178'];
+  /* 文字を直す欄（スマホの「文字」とパソコンの左の欄で同じもの） */
+  function txtEditor(it){ return '<textarea data-f="txt" aria-label="入れる文字">'+esc(it.txt)+'</textarea>'+
+    '<div class="row"><b>書体</b>'+Object.keys(FONTS).map(function(f){ return '<button type="button" data-ff="'+f+'" class="'+((it.f||'ゴシック')===f?'on':'')+'">'+f+'</button>'; }).join('')+'</div>'+
+    '<div class="row"><b>太さ</b><button type="button" data-fb="0" class="'+(!it.b?'on':'')+'">ふつう</button><button type="button" data-fb="1" class="'+(it.b?'on':'')+'">太く</button></div>'+
+    '<div class="row"><b>そろえ</b>'+[['left','左'],['center','真ん中'],['right','右']].map(function(a){ return '<button type="button" data-fa="'+a[0]+'" class="'+((it.al||'center')===a[0]?'on':'')+'">'+a[1]+'</button>'; }).join('')+'</div>'+
+    '<div class="row"><b>文字の色</b>'+COLORS.map(function(c){ return '<button type="button" class="sw '+((it.c||'#1C1A17')===c?'on':'')+'" data-fc="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'; }).join('')+'</div>'+
+    '<div class="row"><b>帯の色</b><button type="button" data-fg="" class="'+(!it.bg?'on':'')+'">なし</button>'+COLORS.map(function(c){ return '<button type="button" class="sw '+(it.bg===c?'on':'')+'" data-fg="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'; }).join('')+'</div>'; }
+  /* 書体・太さ・色などのボタン。直したら true */
+  function txtBtn(b,id0){ if(b.dataset.ff) upd(id0,function(x){ x.f=b.dataset.ff; }); else if(b.dataset.fb!=null) upd(id0,function(x){ x.b=b.dataset.fb==='1'?1:0; });
+    else if(b.dataset.fa) upd(id0,function(x){ x.al=b.dataset.fa; }); else if(b.dataset.fc) upd(id0,function(x){ x.c=b.dataset.fc; });
+    else if(b.dataset.fg!=null) upd(id0,function(x){ x.bg=b.dataset.fg||''; }); else return false; return true; }
+  function txtInput(ta,id0){ ta.addEventListener('input',function(){ var v=ta.value; var a=items(); a.forEach(function(x){ if(x.id===id0) x.txt=v; }); setItems(a); save(); var el=document.querySelector('#stage [data-fi="'+id0+'"]'); if(el){ var h=el.querySelector('.fh'); el.innerHTML=esc(v).replace(/\n/g,'<br>'); if(h) el.appendChild(h); } }); }
+  function addText(){ var a=items(), id=newId(); a.push({id:id,t:'txt',txt:'ここに文字',x:15,y:40,w:70,fs:7,b:1,al:'center',c:'#1C1A17'}); setItems(a); sel=id; commit(); return id; }
+  /* 選んだ物への操作（前へ・複製・消す など） */
+  function act(a,id){
+    if(a==='fit') upd(id,function(x){ x.fit=x.fit==='cover'?'contain':'cover'; });
     else if(a==='front'){ var l=items(), i=l.findIndex(function(x){ return x.id===id; }); if(i>=0){ l.push(l.splice(i,1)[0]); setItems(l); commit(); } }
     else if(a==='dup'){ var l2=items(), s=find(id); if(s){ var n=JSON.parse(JSON.stringify(s)); n.id=newId(); n.x=Math.min(90,s.x+4); n.y=Math.min(90,s.y+4); if(s.t==='img' && state.imgs['free_'+id]) state.imgs['free_'+n.id]=state.imgs['free_'+id]; l2.push(n); setItems(l2); sel=n.id; commit(); } }
     else if(a==='del'){ setItems(items().filter(function(x){ return x.id!==id; })); delete state.imgs['free_'+id]; sel=null; commit(); }
-    else if(a==='done'){ sel=null; decorate(); } });
-  /* 指で動かす・右下の丸で大きさを変える。POP全体の拡大・移動とはぶつからないよう、入れた物を押した時だけここで受ける */
+    else if(a==='done'){ sel=null; decorate(); } }
+  /* パソコン：左の質問の中に出す「真っ白な紙に入れる」欄 */
+  var pcBox=document.createElement('div'); pcBox.id='fPc'; pcBox.className='fpanel';
+  var HIDE=(function(){ var b=(typeof BASIC_Q!=='undefined')?BASIC_Q:[], i=b.indexOf('photo'); var l=i>=0?b.slice(i):[]; (typeof QUESTIONS!=='undefined'?QUESTIONS:[]).forEach(function(q){ if(q.sec==='D') l.push(q.id); }); return l; })();
+  function pcPanel(){ var form=document.getElementById('form'); if(!form) return;
+    var show=on() && !isSP(); form.querySelectorAll('.q[data-q]').forEach(function(e){ e.classList.toggle('fhide', show && HIDE.indexOf(e.dataset.q)>=0); });
+    form.querySelectorAll('details.sec').forEach(function(d){ var qs=d.querySelectorAll('.q[data-q]'); d.classList.toggle('fhide', show && qs.length>0 && Array.prototype.every.call(qs,function(e){ return e.classList.contains('fhide'); })); });
+    if(!show){ if(pcBox.parentNode) pcBox.remove(); return; }
+    var at=form.querySelector('.q[data-q="photo"]')||form.querySelector('.q[data-q="base"]'); if(at && pcBox.previousElementSibling!==at) at.after(pcBox);
+    var it=sel&&find(sel);
+    var h='<b class="ttl">真っ白な紙に入れる</b><div class="row add2"><button type="button" class="add" data-f="addt">＋ 文字を入れる</button><button type="button" class="add" data-f="addp">＋ 写真を入れる</button></div>'+
+      '<p>入れた物は、右のPOPの上で押すと選べます。ドラッグで動かし、右下の青い丸で大きさを変えられます。背景の色は「もっと細かく決める」の「背景の色」で変えられます。</p>';
+    if(it){ h+='<div class="fsel"><b class="ttl2">選んでいる'+(it.t==='txt'?'文字':'写真')+'</b>'+(it.t==='txt'?txtEditor(it):'<div class="row"><button type="button" data-a="photo">写真を変える</button><button type="button" data-a="fit">'+(it.fit==='cover'?'全体を見せる':'枠いっぱい')+'</button></div>')+
+      '<div class="row"><button type="button" data-a="front">いちばん前へ</button><button type="button" data-a="dup">複製</button><button type="button" data-a="del" class="del">消す</button><button type="button" data-a="done">選ぶのをやめる</button></div></div>'; }
+    else if(items().length) h+='<p class="none">いまは何も選んでいません。</p>';
+    pcBox.innerHTML=h; var ta=pcBox.querySelector('textarea'); if(ta) txtInput(ta,it.id); }
+  /* 左の欄の中の操作は、ここだけで受ける（質問の欄の動きとぶつからないように） */
+  ['input','change','keydown'].forEach(function(t){ pcBox.addEventListener(t,function(e){ e.stopPropagation(); }); });
+  pcBox.addEventListener('click',function(e){ e.stopPropagation(); var b=e.target.closest('button'); if(!b) return;
+    if(b.dataset.f==='addt'){ addText(); setTimeout(function(){ var t=pcBox.querySelector('textarea'); if(t){ t.focus(); t.select(); } },50); return; }
+    if(b.dataset.f==='addp'){ pick(null); return; }
+    if(!sel) return; if(b.dataset.a==='photo'){ pick(sel); return; } if(b.dataset.a){ act(b.dataset.a,sel); return; } txtBtn(b,sel); });
+  function decorate(){ document.documentElement.classList.toggle('free-on', on()); var p=pop(); tool.classList.remove('on');
+    if(sel && !find(sel)) sel=null; if(!on()) sel=null;
+    if(p) p.querySelectorAll('.fi').forEach(function(el){ el.removeAttribute('contenteditable'); el.classList.remove('sel'); el.querySelectorAll('.fh').forEach(function(h){ h.remove(); }); if(el.dataset.fi===sel){ el.classList.add('sel'); var h=document.createElement('i'); h.className='fh'; el.appendChild(h); } });
+    pcPanel(); if(!p || !isSP()) return;
+    if(sel){ var it=find(sel); tool.innerHTML=(it.t==='txt'?'<button data-a="edit">文字を直す</button>':'<button data-a="photo">写真を変える</button><button data-a="fit">'+(it.fit==='cover'?'全体を見せる':'枠いっぱい')+'</button>')+'<button data-a="front">いちばん前へ</button><button data-a="dup">複製</button><button data-a="del" class="del">消す</button><button data-a="done">選ぶのをやめる</button>'; tool.classList.add('on'); } }
+  /* スマホのシンプル画面では、「自由に作る」はいつも真っ白な紙（2027/01/01 SHOTA氏「自由に作るが白紙じゃないから、自由に作るは白紙でいいんじゃないのかな」）。
+     質問のボタンからでも、見本からでも、前の答えが残っていても同じ。
+     ただし前に「作ったPOP」に残した文章入りの「自由に作る」（freeMode='0'）は、開いてもそのまま（消えたり変わったりしないように） */
+  function force(){ if(isSP() && state.v && state.v.purpose==='その他' && state.v.freeMode==null){ state.v.freeMode='1'; state.v.backSide='作らない'; var r=document.querySelector('[name="backSide"][value="作らない"]'); if(r) r.checked=true; try{ save(); }catch(e){} } }
+  if(typeof render==='function'){ var r0=render; render=function(){ force(); var o=r0.apply(this,arguments); try{ decorate(); }catch(e){} return o; }; }
+  /* 見本の「自由に作る」（文章入りの絵）は出さない（「何のPOPですか？」の「自由に作る」で白紙から始める）。パソコンも同じ */
+  function hideSmp(){ var L=(window.POPSAMPLE&&POPSAMPLE.list)||[]; var i=L.findIndex(function(x){ return x.a && x.a.purpose==='その他'; }); if(i>=0){ var b=document.querySelector('#smpRow [data-smp="'+i+'"]'); if(b) b.style.display='none'; } }
+  hideSmp(); addEventListener('load',hideSmp);
+  tool.addEventListener('click',function(e){ var b=e.target.closest('[data-a]'); if(!b||!sel) return; var a=b.dataset.a, id=sel;
+    if(a==='edit') POPSIMPLE.open('text'); else if(a==='photo') pick(id); else act(a,id); });
+  /* 動かす・右下の丸で大きさを変える。スマホはPOP全体の拡大・移動とぶつからないよう、パソコンは文字をその場で直す動きとぶつからないよう、入れた物を押した時だけここで受ける */
   var drag=null;
-  view.addEventListener('pointerdown',function(e){ if(!on()) return; var el=e.target.closest('.pop.free .fi'); var p=pop(); if(!p) return;
+  function inArea(e){ return isSP() ? true : !!(e.target.closest && e.target.closest('#stage')); }
+  function down(e){ if(!on() || !inArea(e)) return; if(e.button>0) return; var el=e.target.closest('.pop.free .fi'); var p=pop(); if(!p) return;
     if(!el){ if(e.target.closest('.pop.free') && sel){ sel=null; decorate(); } return; }
-    e.stopPropagation(); var id=el.dataset.fi; if(sel!==id){ sel=id; decorate(); el=p.querySelector('[data-fi="'+id+'"]'); }
+    e.stopPropagation(); if(!isSP()) e.preventDefault(); var id=el.dataset.fi; if(sel!==id){ sel=id; decorate(); el=p.querySelector('[data-fi="'+id+'"]'); }
     var r=p.getBoundingClientRect(), it=find(id); drag={id:id, el:el, rs:e.target.classList.contains('fh'), sx:e.clientX, sy:e.clientY, pw:r.width, ph:r.height, x:it.x, y:it.y, w:it.w, h:it.h||0, fs:it.fs||6, moved:false, pid:e.pointerId};
-    try{ el.setPointerCapture(e.pointerId); }catch(_){} },true);
-  view.addEventListener('pointermove',function(e){ if(!drag||e.pointerId!==drag.pid) return; e.stopPropagation(); e.preventDefault();
+    try{ el.setPointerCapture(e.pointerId); }catch(_){} }
+  function move(e){ if(!drag||e.pointerId!==drag.pid) return; e.stopPropagation(); e.preventDefault();
     var dx=(e.clientX-drag.sx)/drag.pw*100, dy=(e.clientY-drag.sy)/drag.ph*100; if(Math.abs(dx)+Math.abs(dy)>.6) drag.moved=true; if(!drag.moved) return;
     if(drag.rs){ var nw=Math.max(6,Math.min(100,drag.w+dx)); drag.nw=nw; drag.el.style.width=nw+'%';
       if(drag.h){ var nh=Math.max(4,drag.h+dy); drag.nh=nh; drag.el.style.height=nh+'%'; } else { var k=nw/drag.w; drag.nfs=drag.fs*k; var W=(SIZES[state.v.size]||SIZES['A4横'])[0]; drag.el.style.fontSize=(drag.nfs*W/100).toFixed(2)+'mm'; } }
-    else { drag.nx=Math.max(-20,Math.min(95,drag.x+dx)); drag.ny=Math.max(-20,Math.min(95,drag.y+dy)); drag.el.style.left=drag.nx+'%'; drag.el.style.top=drag.ny+'%'; } },true);
+    else { drag.nx=Math.max(-20,Math.min(95,drag.x+dx)); drag.ny=Math.max(-20,Math.min(95,drag.y+dy)); drag.el.style.left=drag.nx+'%'; drag.el.style.top=drag.ny+'%'; } }
   function end(e){ if(!drag||e.pointerId!==drag.pid) return; e.stopPropagation(); var d=drag; drag=null; if(!d.moved) return;
     upd(d.id,function(x){ if(d.nx!=null){ x.x=+d.nx.toFixed(2); x.y=+d.ny.toFixed(2); } if(d.nw!=null) x.w=+d.nw.toFixed(2); if(d.nh!=null) x.h=+d.nh.toFixed(2); if(d.nfs!=null) x.fs=+d.nfs.toFixed(3); }); }
-  view.addEventListener('pointerup',end,true); view.addEventListener('pointercancel',end,true);
-  view.addEventListener('click',function(e){ if(on() && e.target.closest('.pop.free')){ e.stopPropagation(); } },true);
+  function clk(e){ if(on() && inArea(e) && e.target.closest('.pop.free')){ e.stopPropagation(); } }
+  /* スマホは POPを見る場所（#sView）、パソコンは画面全体で受けて、#stage の中だけ扱う */
+  [view, document].filter(function(x,i,a){ return x && a.indexOf(x)===i; }).forEach(function(t){
+    var mine=function(fn){ return function(e){ if((t===view) !== isSP()) return; fn(e); }; };
+    t.addEventListener('pointerdown',mine(down),true); t.addEventListener('pointermove',mine(move),true);
+    t.addEventListener('pointerup',mine(end),true); t.addEventListener('pointercancel',mine(end),true); t.addEventListener('click',mine(clk),true); });
+  /* パソコン：Delete で消す、Esc で選ぶのをやめる（文字を打っている時は使わない） */
+  document.addEventListener('keydown',function(e){ if(!sel || !on() || isSP()) return; var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
+    if(e.key==='Delete'||e.key==='Backspace'){ e.preventDefault(); act('del',sel); } else if(e.key==='Escape'){ act('done',sel); } });
   /* 写真を選ぶ */
   var file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.style.display='none'; document.body.appendChild(file); var want=null;
   function pick(id){ want=id||null; file.value=''; file.click(); }
@@ -6182,37 +6239,27 @@ input[type=text],textarea,select{font-weight:500}
       var url=/png/i.test(f.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.88), sz=SIZES[state.v.size]||SIZES['A4横'], ar=(c.height/c.width)*(sz[0]/sz[1]);
       if(want && find(want)){ var id=want; state.imgs['free_'+id]=url; upd(id,function(){}); }
       else { var id2=newId(), w=45, h=Math.min(80,w*ar); if(h>=80) w=80/ar; state.imgs['free_'+id2]=url; var a=items(); a.push({id:id2,t:'img',x:+(50-w/2).toFixed(2),y:+(50-h/2).toFixed(2),w:+w.toFixed(2),h:+h.toFixed(2),fit:'contain'}); setItems(a); sel=id2; commit(); }
-      want=null; if(window.POPSIMPLE) POPSIMPLE.close(); }; im.src=rd.result; }; rd.readAsDataURL(f); });
-  /* 「文字」「写真」を押した時の中身（真っ白な紙の時だけ） */
-  var COLORS=['#1C1A17','#ffffff','#A0475A','#C9A227','#2F6B4F','#2F5A9E','#E0567A','#8A8178'];
+      want=null; if(isSP()) POPSIMPLE.close(); }; im.src=rd.result; }; rd.readAsDataURL(f); });
+  /* スマホ：「文字」「写真」を押した時の中身（真っ白な紙の時だけ） */
   function panel(k,bd){ if(!on()) return false;
     if(k==='text'){ var it=sel&&find(sel); if(!it||it.t!=='txt') it=null;
       var w=document.createElement('div'); w.className='fpanel';
       if(!it){ w.innerHTML='<button type="button" class="add" data-f="addt">＋ 文字を入れる</button><p>入れた文字は、POPの上で押すと選べます。指で動かし、右下の青い丸で大きさを変えられます。</p>'; }
-      else { w.innerHTML='<textarea data-f="txt" aria-label="入れる文字">'+esc(it.txt)+'</textarea>'+
-        '<div class="row"><b>書体</b>'+Object.keys(FONTS).map(function(f){ return '<button type="button" data-ff="'+f+'" class="'+((it.f||'ゴシック')===f?'on':'')+'">'+f+'</button>'; }).join('')+'</div>'+
-        '<div class="row"><b>太さ</b><button type="button" data-fb="0" class="'+(!it.b?'on':'')+'">ふつう</button><button type="button" data-fb="1" class="'+(it.b?'on':'')+'">太く</button></div>'+
-        '<div class="row"><b>そろえ</b>'+[['left','左'],['center','真ん中'],['right','右']].map(function(a){ return '<button type="button" data-fa="'+a[0]+'" class="'+((it.al||'center')===a[0]?'on':'')+'">'+a[1]+'</button>'; }).join('')+'</div>'+
-        '<div class="row"><b>文字の色</b>'+COLORS.map(function(c){ return '<button type="button" class="sw '+((it.c||'#1C1A17')===c?'on':'')+'" data-fc="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'; }).join('')+'</div>'+
-        '<div class="row"><b>帯の色</b><button type="button" data-fg="" class="'+(!it.bg?'on':'')+'">なし</button>'+COLORS.map(function(c){ return '<button type="button" class="sw '+(it.bg===c?'on':'')+'" data-fg="'+c+'" style="background:'+c+'" aria-label="'+c+'"></button>'; }).join('')+'</div>'+
-        '<button type="button" class="add" data-f="addt">＋ もう1つ文字を入れる</button>'; }
+      else { w.innerHTML=txtEditor(it)+'<button type="button" class="add" data-f="addt">＋ もう1つ文字を入れる</button>'; }
       bd.appendChild(w);
       w.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
-        if(b.dataset.f==='addt'){ var a=items(), id=newId(); a.push({id:id,t:'txt',txt:'ここに文字',x:15,y:40,w:70,fs:7,b:1,al:'center',c:'#1C1A17'}); setItems(a); sel=id; commit(); POPSIMPLE.open('text'); setTimeout(function(){ var ta=document.querySelector('#sSheet .fpanel textarea'); if(ta){ ta.focus(); ta.select(); } },300); return; }
-        if(!it) return; var id0=it.id;
-        if(b.dataset.ff) upd(id0,function(x){ x.f=b.dataset.ff; }); else if(b.dataset.fb!=null) upd(id0,function(x){ x.b=b.dataset.fb==='1'?1:0; });
-        else if(b.dataset.fa) upd(id0,function(x){ x.al=b.dataset.fa; }); else if(b.dataset.fc) upd(id0,function(x){ x.c=b.dataset.fc; });
-        else if(b.dataset.fg!=null) upd(id0,function(x){ x.bg=b.dataset.fg||''; }); else return;
-        POPSIMPLE.open('text'); });
-      var ta=w.querySelector('textarea'); if(ta) ta.addEventListener('input',function(){ var id0=it.id, v=ta.value; var a=items(); a.forEach(function(x){ if(x.id===id0) x.txt=v; }); setItems(a); save(); var el=document.querySelector('#stage [data-fi="'+id0+'"]'); if(el){ var h=el.querySelector('.fh'); el.innerHTML=esc(v).replace(/\n/g,'<br>'); if(h) el.appendChild(h); } });
+        if(b.dataset.f==='addt'){ addText(); POPSIMPLE.open('text'); setTimeout(function(){ var ta=document.querySelector('#sSheet .fpanel textarea'); if(ta){ ta.focus(); ta.select(); } },300); return; }
+        if(!it) return; if(txtBtn(b,it.id)) POPSIMPLE.open('text'); });
+      var ta=w.querySelector('textarea'); if(ta) txtInput(ta,it.id);
       return true; }
     if(k==='photo'){ var w2=document.createElement('div'); w2.className='fpanel'; w2.innerHTML='<button type="button" class="add">＋ 写真を入れる</button><p>入れた写真は、指で動かし、右下の青い丸で大きさを変えられます。写真を押すと「写真を変える」「枠いっぱい」も選べます。</p>'; bd.appendChild(w2); w2.querySelector('.add').onclick=function(){ pick(null); }; return true; }
     return false; }
-  /* 「種類」で自由に作るを選んだ時（人が押した時だけ。見本から始めた時は今まで通り文章入りで作る） */
-  document.getElementById('form').addEventListener('change',function(e){ var t=e.target; if(t.name!=='purpose' || !e.isTrusted) return;
-    if(t.value==='その他'){ state.v.freeMode='1'; state.v.backSide='作らない'; var r=document.querySelector('[name="backSide"][value="作らない"]'); if(r) r.checked=true; }
-    else delete state.v.freeMode;
-    setTimeout(function(){ save(); render(); decorate(); },0); });
+  /* 「何のPOPですか？」で自由に作るを選んだ時（人が押した時だけ）。スマホもパソコンも真っ白な紙から */
+  var fm=document.getElementById('form'); if(fm) fm.addEventListener('change',function(e){ var t=e.target; if(t.name!=='purpose' || !e.isTrusted) return;
+    /* 自由に作るの間は裏面なし。ほかの種類に戻したら、前の「裏面も作りますか？」の答えに戻す（答えが消えないように。2027/01/02） */
+    if(t.value==='その他'){ if(state.v.freeMode!=='1' && state.v.backSide) state.v._fBs=state.v.backSide; state.v.freeMode='1'; state.v.backSide='作らない'; var r=document.querySelector('[name="backSide"][value="作らない"]'); if(r) r.checked=true; }
+    else { if(state.v.freeMode==='1' && state.v._fBs){ state.v.backSide=state.v._fBs; var r2=document.querySelector('[name="backSide"][value="'+state.v._fBs+'"]'); if(r2) r2.checked=true; } delete state.v._fBs; delete state.v.freeMode; }
+    sel=null; setTimeout(function(){ save(); render(); decorate(); },0); });
   window.POPFREE={on:on, panel:panel, decorate:decorate, items:items};
   decorate();
 })();
@@ -6255,7 +6302,7 @@ input[type=text],textarea,select{font-weight:500}
   var box=ov.querySelector('.pvbox'), bar=ov.querySelector('.pvbar');
   function show(){
     var sp=document.querySelector('#stage .pop'); if(!sp) return;
-    var c=sp.cloneNode(true); c.querySelectorAll('[contenteditable]').forEach(function(e){ e.removeAttribute('contenteditable'); }); c.querySelectorAll('.sChg').forEach(function(e){ e.classList.remove('sChg'); });
+    var c=sp.cloneNode(true); c.querySelectorAll('[contenteditable]').forEach(function(e){ e.removeAttribute('contenteditable'); }); c.querySelectorAll('.sChg').forEach(function(e){ e.classList.remove('sChg'); }); c.querySelectorAll('.fh,.fhint').forEach(function(e){ e.remove(); }); c.querySelectorAll('.fi.sel').forEach(function(e){ e.classList.remove('sel'); });
     c.style.transform='none'; box.innerHTML=''; box.appendChild(c);
     var two=typeof hasBack==='function' && typeof curF==='function' && hasBack(curF());
     bar.innerHTML=two?'<button type="button" data-pv="F" class="'+(state.side!=='B'?'on':'')+'">表面</button><button type="button" data-pv="B" class="'+(state.side==='B'?'on':'')+'">裏面</button>':'';
@@ -6275,7 +6322,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102053506";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102055843";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
