@@ -5414,8 +5414,8 @@ function init(){
 }
 init();
 </script>
-<style>/* 印刷（パソコンのPDF）に画面の部品を入れない・最後に白紙のページを作らない */
-@media print{#mtabs,#exportStage,#toast,#memo{display:none!important}#printArea .pop:last-child{break-after:auto!important;page-break-after:auto!important}html:has(#printArea>.pop:only-child),html:has(#printArea>.pop:only-child) body{height:100vh!important;max-height:100vh!important;overflow:hidden!important}}</style>
+<style>/* 印刷（パソコンのPDF）に画面の部品を入れない・最後に白紙のページを作らない。下にボタンが並ぶ画面（simple2）では、印刷用のPOP以外を全部隠す（2027/01/02 片面の印刷に画面のボタンが写るのを見つけた） */
+@media print{#mtabs,#exportStage,#toast,#memo{display:none!important}html.simple2 body.simple>*:not(#printArea){display:none!important}html.simple2 body.simple>#printArea{display:block!important}#printArea .pop:last-child{break-after:auto!important;page-break-after:auto!important}html:has(#printArea>.pop:only-child),html:has(#printArea>.pop:only-child) body{height:100vh!important;max-height:100vh!important;overflow:hidden!important}}</style>
 <script>/* iPhone・iPadのPDF：印刷を使わず、POPだけを用紙ぴったりのPDFにする */
 (function(){var ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);if(!ios)return;
 function set(){var b=document.getElementById('btnPdf');if(!b||typeof exportPDFImage!=='function')return false;b.onclick=function(){return exportPDFImage();};return true;}
@@ -5811,12 +5811,12 @@ input[type=text],textarea,select{font-weight:500}
    「POPメーカーの元々の良さは崩さないように」＝質問に答えると文章まで入ったPOPができる流れはそのまま。
    見せ方だけ変える：真ん中に大きくPOP、下に絵つきのボタンを1列。押すと、その項目の質問だけが下から出る。
    質問・答え・POPを作る仕組みは今のもの（#form）をそのまま使い、見える質問を絞るだけ。
-   2027/01/01 SHOTA氏「本番にしていいです」→ スマホ（幅900px以下）ではいつもこの画面。パソコンは今まで通り。
+   2027/01/01 SHOTA氏「本番にしていいです」→ スマホではいつもこの画面。
+   2027/01/02 SHOTA氏「最初から大きい窓で開いたときも下にボタンが並ぶ画面にしてよ」→ パソコンもいつもこの画面（広い窓では欄が左に出る＝s2wide）。
    前の画面を見たい時だけ ?ui=classic を付ける。?ui=simple のリンクもそのまま開ける */
 (function(){
   var on=!/[?&]ui=classic/.test(location.search) || window.POP_SIMPLE===true;
   if(!on || typeof QUESTIONS==='undefined') return;
-  var mq=matchMedia('(max-width:900px)'); if(!mq.matches) return;
   var D=QUESTIONS.filter(function(q){ return q.sec==='D'; }).map(function(q){ return q.id; });
   var BASIC=(typeof BASIC_Q!=='undefined')?BASIC_Q:[];
   var CATS=[
@@ -6124,7 +6124,7 @@ input[type=text],textarea,select{font-weight:500}
       if(it.t==='img'){ var src=imgs['free_'+it.id]; return '<div class="fi fimg" data-fi="'+it.id+'" style="'+st+'">'+(src?'<img src="'+src+'" alt="" style="width:100%;height:100%;object-fit:'+(it.fit||'contain')+';display:block">':'<span class="ph-empty">写真</span>')+'</div>'; }
       var fs=(it.fs||6)*W/100;
       return '<div class="fi ftxt" data-fi="'+it.id+'" style="'+st+'font-size:'+fs.toFixed(2)+'mm;color:'+esc(it.c||'#1C1A17')+';font-weight:'+(it.b?800:500)+';text-align:'+(it.al||'center')+';font-family:'+(FONTS[it.f]||FONTS['ゴシック'])+(it.bg?';background:'+esc(it.bg)+';padding:.2em .4em':'')+'">'+esc(it.txt||'').replace(/\n/g,'<br>')+'</div>'; }).join('');
-    var sp=document.documentElement.classList.contains('simple2'), hint=list.length?'':'<div class="fhint ph-empty">'+(sp?'真っ白な紙です。下の「文字」「写真」から入れます。入れた物は、指で動かしたり、大きさを変えたりできます。':'真っ白な紙です。左の「＋ 文字を入れる」「＋ 写真を入れる」から入れます。入れた物は、マウスで動かしたり、大きさを変えたりできます。')+'</div>';
+    var sp=document.documentElement.classList.contains('simple2'), hint=list.length?'':'<div class="fhint ph-empty">'+(sp?'真っ白な紙です。下の「文字」「写真」から入れます。入れた物は、押したまま動かしたり、大きさを変えたりできます。':'真っ白な紙です。左の「＋ 文字を入れる」「＋ 写真を入れる」から入れます。入れた物は、マウスで動かしたり、大きさを変えたりできます。')+'</div>';
     return '<div class="pop '+(P?'P':'L')+' free" data-type="free" style="width:'+W+'mm;height:'+H+'mm;background:'+bg+';position:relative;overflow:hidden">'+hint+inner+'</div>'; }
   var p0=popHTML; popHTML=function(v,vt){ if(on(v)) return freeHTML(v); return p0.apply(this,arguments); };
   /* 保存するファイルの名前も、白紙から作った時は「自由に作る」に（元の見本の名前「おすすめのご案内_ストーリー型」が付いていた） */
@@ -6148,7 +6148,7 @@ input[type=text],textarea,select{font-weight:500}
   'html.free-on:not(.simple2) #form .fhide{display:none!important}html.free-on:not(.simple2) #form .sub-field:has(#f_purposeOther){display:none!important}'+
   'html.free-on:not(.simple2) #vmore,html.free-on:not(.simple2) #edithint,html.free-on:not(.simple2) #form [data-story]{display:none!important}'+
   'html.free-on:not(.simple2) .stagewrap{background:#F1ECE6}html.free-on:not(.simple2) #stage{box-shadow:0 0 0 1px #d8d0c6,0 6px 22px rgba(0,0,0,.12)}'+
-  'html:not(.simple2) .pop.free .fi{cursor:move}html:not(.simple2) .pop.free .fi .fh{cursor:nwse-resize}'+
+  '.pop.free .fi{cursor:move}.pop.free .fi .fh{cursor:nwse-resize}'+
   '#fPc{margin:4px 0 14px;padding:14px;border:2px solid var(--accent);border-radius:14px;background:var(--panel)}#fPc .ttl{font:800 16px var(--ui)}#fPc .ttl2{display:block;font:800 14px var(--ui);margin-bottom:2px}'+
   '#fPc .add2{flex-wrap:nowrap}#fPc .add2 .add{flex:1;padding:11px 8px;font-size:14px}#fPc .fsel{display:flex;flex-direction:column;gap:9px;border-top:1px solid var(--line);padding-top:10px}#fPc .row button.del{color:#c0392b}#fPc textarea{min-height:70px}'+
   'html.simple2.free-on #sSheet .sub-field:has(#f_purposeOther){display:none!important}';
@@ -6243,7 +6243,7 @@ input[type=text],textarea,select{font-weight:500}
     t.addEventListener('pointerdown',mine(down),true); t.addEventListener('pointermove',mine(move),true);
     t.addEventListener('pointerup',mine(end),true); t.addEventListener('pointercancel',mine(end),true); t.addEventListener('click',mine(clk),true); });
   /* パソコン：Delete で消す、Esc で選ぶのをやめる（文字を打っている時は使わない） */
-  document.addEventListener('keydown',function(e){ if(!sel || !on() || isSP()) return; var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
+  document.addEventListener('keydown',function(e){ if(!sel || !on()) return; var t=e.target; if(t && (t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable)) return;
     if(e.key==='Delete'||e.key==='Backspace'){ e.preventDefault(); act('del',sel); } else if(e.key==='Escape'){ act('done',sel); } });
   /* 写真を選ぶ */
   var file=document.createElement('input'); file.type='file'; file.accept='image/*'; file.style.display='none'; document.body.appendChild(file); var want=null;
@@ -6258,7 +6258,7 @@ input[type=text],textarea,select{font-weight:500}
   function panel(k,bd){ if(!on()) return false;
     if(k==='text'){ var it=sel&&find(sel); if(!it||it.t!=='txt') it=null;
       var w=document.createElement('div'); w.className='fpanel';
-      if(!it){ w.innerHTML='<button type="button" class="add" data-f="addt">＋ 文字を入れる</button><p>入れた文字は、POPの上で押すと選べます。指で動かし、右下の青い丸で大きさを変えられます。</p>'; }
+      if(!it){ w.innerHTML='<button type="button" class="add" data-f="addt">＋ 文字を入れる</button><p>入れた文字は、POPの上で押すと選べます。押したまま動かせて、右下の青い丸で大きさを変えられます。</p>'; }
       else { w.innerHTML=txtEditor(it)+'<button type="button" class="add" data-f="addt">＋ もう1つ文字を入れる</button>'; }
       bd.appendChild(w);
       w.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b) return;
@@ -6266,7 +6266,7 @@ input[type=text],textarea,select{font-weight:500}
         if(!it) return; if(txtBtn(b,it.id)) POPSIMPLE.open('text'); });
       var ta=w.querySelector('textarea'); if(ta) txtInput(ta,it.id);
       return true; }
-    if(k==='photo'){ var w2=document.createElement('div'); w2.className='fpanel'; w2.innerHTML='<button type="button" class="add">＋ 写真を入れる</button><p>入れた写真は、指で動かし、右下の青い丸で大きさを変えられます。写真を押すと「写真を変える」「枠いっぱい」も選べます。</p>'; bd.appendChild(w2); w2.querySelector('.add').onclick=function(){ pick(null); }; return true; }
+    if(k==='photo'){ var w2=document.createElement('div'); w2.className='fpanel'; w2.innerHTML='<button type="button" class="add">＋ 写真を入れる</button><p>入れた写真は、押したまま動かせて、右下の青い丸で大きさを変えられます。写真を押すと「写真を変える」「枠いっぱい」も選べます。</p>'; bd.appendChild(w2); w2.querySelector('.add').onclick=function(){ pick(null); }; return true; }
     return false; }
   /* 「何のPOPですか？」で自由に作るを選んだ時（人が押した時だけ）。スマホもパソコンも真っ白な紙から */
   var fm=document.getElementById('form'); if(fm) fm.addEventListener('change',function(e){ var t=e.target; if(t.name!=='purpose' || !e.isTrusted) return;
@@ -6337,7 +6337,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102081712";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102082524";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
