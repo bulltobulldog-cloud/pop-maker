@@ -3184,7 +3184,7 @@ const COPY_TYPE_NOTES = {
 };
 const QUESTIONS = [
   {sec:'A', id:'backSide', label:'裏面も作りますか？（両面印刷）', type:'radio', required:true, options:['作らない','作る'],
-   help:'「作る」にすると、上に「表面／裏面」が出ます。裏面は、表面と別の内容で作れます。', showIf:v=>!v._isBack},
+   help:'「作る」にすると、POPの上に「表面／裏面」が出ます。「裏面」を押すと、同じ選び方で裏面を作れます。', showIf:v=>!v._isBack},
   {sec:'A', id:'size', label:'サイズは？', type:'radio',
    options:['A4横','A4縦','A5横','A5縦','卓上（B5横）','卓上（B5縦）'], def:'A4横'},
   {sec:'A', id:'base', label:'ベースにしたいPOPはありますか？', type:'radio', required:true,
@@ -5876,7 +5876,7 @@ input[type=text],textarea,select{font-weight:500}
   'body.simple .layout>.preview{display:flex!important;flex-direction:column;gap:8px}'+'body.simple .preview>*{order:5}body.simple .preview>.stagewrap{order:1;margin-top:0}body.simple #sNote{order:2}body.simple .preview>#sidetabs2{order:0}body.simple .preview>#variants{order:3}body.simple .preview>#lint{order:4}'+'body.simple .preview>#variants + *:not(.stagewrap):not(#lint):not(#sNote){order:3}'+'body.simple .preview>.bar,body.simple .preview>#outMore,body.simple .preview>.tip,body.simple .preview>#memo{display:none!important}'+
   'body.simple #lint{font-size:12px;line-height:1.55;padding:8px 12px;max-height:5.2em;overflow:hidden;position:relative;cursor:pointer}body.simple #lint.full{max-height:none}'+'body.simple #sSheet #form .qs{display:flex;flex-direction:column}'+'body.simple #sSheet #form .q .help{font-size:12px;line-height:1.55;color:var(--muted)}body.simple #sSheet #form .q .help.opt{display:none}'+/* 説明は途中で切らない（「…」で終わって見えた。2027/01/02 SHOTA氏「なぜか点々が入ってる」）。長い時は最初の2文だけ出し、残りは「くわしく見る」で */
   'body.simple #sSheet #form .q .help.long:not(.open) .hl:nth-child(n+3){display:none}#sSheet .hmore{display:inline-block;border:0;background:none;color:var(--muted);font:700 12px var(--ui);text-decoration:underline;padding:4px 0 6px;margin:-6px 0 4px;cursor:pointer}'+
-  'body.simple #sSheet #form .q.dead,body.simple #sSheet #form .sub-field.dead{display:none!important}#form .q.maind>*:not(.sub-field){display:none!important}#sDead{margin:12px 2px 0;font:500 12px/1.6 var(--ui);color:var(--muted)}body.simple #sSheet .bd{overflow-anchor:none}#sBack{border-bottom:1px solid var(--line);padding:10px 2px 14px}#sBack b{display:block;font:800 15px var(--ui);margin-bottom:4px}#sBack p{margin:0 0 8px;font:500 12px/1.55 var(--ui);color:var(--muted)}#sBack .bk{display:flex;flex-wrap:wrap;gap:6px}#sBack .bk button{border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:9px 14px;font:500 14px var(--ui);cursor:pointer}#sBack .bk button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}'+
+  'body.simple #sSheet #form .q.dead,body.simple #sSheet #form .sub-field.dead{display:none!important}#form .q.maind>*:not(.sub-field){display:none!important}#sDead{margin:12px 2px 0;font:500 12px/1.6 var(--ui);color:var(--muted)}body.simple #sSheet .bd{overflow-anchor:none}@keyframes sHey{50%{box-shadow:0 0 0 4px var(--accent)}}#sidetabs2 .hey{animation:sHey .8s ease-in-out 4}'+
   'body.simple #sNote{font:500 12.5px/1.6 var(--ui);color:var(--muted);text-align:center;margin:8px 0 2px}'+
   '#sBar{display:none}body.simple #sBar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:80;background:var(--panel);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;box-shadow:0 -4px 16px rgba(0,0,0,.06)}'+
   '#sBar button{flex:1;min-width:0;border:0;background:none;color:var(--fg);display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font:700 11.5px var(--ui);border-radius:12px}'+
@@ -6132,20 +6132,16 @@ input[type=text],textarea,select{font-weight:500}
   /* 長い説明に「くわしく見る」を付ける */
   function longHelp(){ bd.querySelectorAll('.q .help').forEach(function(h){ if(h.dataset.lh || h.querySelectorAll('.hl').length<3) return; h.dataset.lh='1'; h.classList.add('long');
     var b=document.createElement('button'); b.type='button'; b.className='hmore'; b.textContent='くわしく見る'; b.onclick=function(){ var o=h.classList.toggle('open'); b.textContent=o?'閉じる':'くわしく見る'; }; h.after(b); }); bd.querySelectorAll('.hmore').forEach(function(b){ b.hidden=b.previousElementSibling.hidden || getComputedStyle(b.previousElementSibling).display==='none'; }); }
-  /* 表面・裏面のどちらを決めているかを、いつも見えるようにする。表面の「裏面も作りますか？」で「作る」を選んだら、すぐ下で裏面の種類も選べる
-     （2027/01/02 SHOTA氏「裏面を、例えばメニューの紹介にしたいとか…思って選んでも、そこが変わりません」：表面の質問のまま選んでいて、裏面が変わらなかった。切り替えの上にお知らせが重なって押せない間もあった） */
+  /* 表面・裏面のどちらを決めているかを、いつも見えるようにする。面は POPの上の「表面／裏面」で選ぶ（2027/01/02） */
   function sideUI(){ var two=typeof hasBack==='function' && hasBack(curF()), B=state.side==='B';
     var h=sh.querySelector('.shd b'); if(h){ var cat=CATS.filter(function(x){ return x.k===sh.dataset.cat; })[0]; if(cat && cat.k!=='save') h.textContent=(two?(B?'【裏面】':'【表面】'):'')+cat.h; }
-    var qb=bd.querySelector('.q[data-q="backSide"]'), box=document.getElementById('sBack');
-    if(!two || B || sh.dataset.cat!=='base' || !qb){ if(box) box.remove(); }
-    else { if(!box){ box=document.createElement('div'); box.id='sBack'; box.addEventListener('click',function(e){ var b=e.target.closest('[data-bk]'); if(b) pickBack(b.dataset.bk); }); }
-      if(box.previousElementSibling!==qb) qb.after(box);
-      var cur=(state.vB&&state.vB._bkPicked)?state.vB.purpose:'', q=QUESTIONS.filter(function(x){ return x.id==='purpose'; })[0];
-      var html='<b>裏面は何のPOPにしますか？</b><p>押すと、裏面に切り替わります。表面に戻る時は「表面」を押します。</p><div class="bk">'+q.options.map(function(o){ return '<button type="button" data-bk="'+o+'"'+(o===cur?' class="on" aria-pressed="true"':'')+'>'+((q.optLabel||{})[o]||o)+'</button>'; }).join('')+'</div>';
-      if(box._h!==html){ box.innerHTML=html; box._h=html; } } }
-  /* 下に「裏面は何のPOPにしますか？」が出るので、「裏面のタブを押すと…」のお知らせは出さない */
+    var hd=sh.querySelector('.lead'), c0=CATS[0]; if(hd && sh.dataset.cat==='base') hd.textContent=B?'何のPOPかを選ぶと、下に裏面の案が出ます。':c0.d;
+    /* 質問の頭にも、どちらの面かを出す */
+    var lb=document.querySelector('.q[data-q="purpose"] .lb'), tx=(two?(B?'裏面は':'表面は'):'')+'何のPOPですか？'; if(lb && lb.textContent!==tx && /何のPOPですか/.test(lb.textContent)) lb.textContent=tx; }
+  /* 質問の説明に書いてあるので、「裏面のタブを押すと…」のお知らせは出さない（ボタンに重なって押せなかった） */
   if(typeof showMsg==='function'){ var sm0=showMsg; showMsg=function(t){ if(/^裏面を作ります/.test(t)) return; try{ toastPos(); }catch(e){} return sm0.apply(this,arguments); }; }
-  form.addEventListener('change',function(e){ var t=e.target; if(!t || t.name!=='backSide' || t.value!=='作る' || !t.checked) return; setTimeout(function(){ var x=document.getElementById('sBack'); if(x && x.isConnected){ var r=x.getBoundingClientRect(), b=bd.getBoundingClientRect(); if(r.bottom>b.bottom) bd.scrollTo({top:bd.scrollTop+Math.min(r.bottom-b.bottom+12, r.top-b.top-8),behavior:'smooth'}); } },120); });
+  /* 「作る」を押したら、上に出た「裏面」ボタンを少しの間だけ光らせて、場所を知らせる（2027/01/02 SHOTA氏「画面のところで表面か裏面か選べればいい」「下にすぐ出たらちょっとややこしい」→ 下に出していた裏面の質問はやめた） */
+  form.addEventListener('change',function(e){ var t=e.target; if(!t || t.name!=='backSide' || t.value!=='作る' || !t.checked) return; setTimeout(function(){ var x=document.querySelector('#sidetabs2 [data-side="B"]'); if(x){ x.classList.add('hey'); setTimeout(function(){ x.classList.remove('hey'); },3200); } },150); });
   /* いまの案には出ない質問は見せない（答えてもPOPが変わらず、エラーに見えていた。2027/01/02）。試しに目印の字を入れて組み立て、POPに出るかで決める */
   var deadK='';
   function deadQ(){ if(sh.dataset.cat!=='text' && sh.dataset.cat!=='mood') return; var l=variantsAll(), vt=l[state.sel]; if(!vt||vt.type==='replica'||vt.type==='free'||(window.POPFREE&&POPFREE.on())) return;
@@ -6159,9 +6155,7 @@ input[type=text],textarea,select{font-weight:500}
     }catch(e){} finally{ state.edits=ed0; }
     var n=document.getElementById('sDead'); if(!any){ if(n) n.remove(); return; } if(!n){ n=document.createElement('p'); n.id='sDead'; n.textContent='選んだ案に出る質問だけを並べています。案は「ベース」で変えられます。'; }
     var dn=bd.querySelector('.donebtn'); if(dn) bd.insertBefore(n,dn); else bd.appendChild(n); }
-  function pickBack(o){ switchSide('B'); state.v._bkPicked=1; var r=[].filter.call(form.querySelectorAll('[name="purpose"]'),function(x){ return x.value===o; })[0]; if(!r) return;
-    window._backPick=true; try{ r.checked=true; r.dispatchEvent(new Event('change',{bubbles:true})); }finally{ window._backPick=false; } sideUI(); }
-  if(typeof switchSide==='function'){ var sw0=switchSide; switchSide=function(){ var ts=document.getElementById('toast'); if(ts) ts.hidden=true; var o=sw0.apply(this,arguments); if(state.side==='B' && state.v) state.v._bkPicked=1; /* 裏面を初めて開いた時は打ち出しが空で、商品名が2回並んでいた → 例文を入れる */ if(state.side==='B' && !String(state.v.appeal||'').trim() && typeof maybeGen==='function'){ maybeGen(); save(); render(); } if(sh.classList.contains('open') && sh.dataset.cat!=='save') open(sh.dataset.cat); return o; }; }
+  if(typeof switchSide==='function'){ var sw0=switchSide; switchSide=function(){ var ts=document.getElementById('toast'); if(ts) ts.hidden=true; var o=sw0.apply(this,arguments); /* 裏面を初めて開いた時は打ち出しが空で、商品名が2回並んでいた → 例文を入れる */ if(state.side==='B' && !String(state.v.appeal||'').trim() && typeof maybeGen==='function'){ maybeGen(); save(); render(); } if(sh.classList.contains('open') && sh.dataset.cat!=='save') open(sh.dataset.cat); return o; }; }
   var o1=open; open=function(k){ o1(k); deadK=''; longHelp(); sideUI(); deadQ(); };
   bd.addEventListener('click',function(e){ if(e.target.closest('.moreb')) setTimeout(function(){ deadQ(); longHelp(); },0); });
   if(typeof render==='function'){ var r1=render, tb0=null; render=function(){ var o=r1.apply(this,arguments); try{ var s2=document.getElementById('sidetabs2'), tb=!!(s2&&!s2.hidden); if(tb!==tb0){ tb0=tb; lay2(); } if(sh.classList.contains('open')){ sideUI(); longHelp(); deadQ(); } }catch(e){} return o; }; }
@@ -6335,7 +6329,7 @@ input[type=text],textarea,select{font-weight:500}
     if(k==='photo'){ var w2=document.createElement('div'); w2.className='fpanel'; w2.innerHTML='<button type="button" class="add">＋ 写真を入れる</button><p>入れた写真は、押したまま動かせて、右下の青い丸で大きさを変えられます。写真を押すと「写真を変える」「枠いっぱい」も選べます。</p>'; bd.appendChild(w2); w2.querySelector('.add').onclick=function(){ pick(null); }; return true; }
     return false; }
   /* 「何のPOPですか？」で自由に作るを選んだ時（人が押した時だけ）。スマホもパソコンも真っ白な紙から */
-  var fm=document.getElementById('form'); if(fm) fm.addEventListener('change',function(e){ var t=e.target; if(t.name!=='purpose' || !(e.isTrusted||window._backPick)) return;
+  var fm=document.getElementById('form'); if(fm) fm.addEventListener('change',function(e){ var t=e.target; if(t.name!=='purpose' || !e.isTrusted) return;
     /* 「裏面も作りますか？」の答えは勝手に変えない（2027/01/02 白紙でも裏面を作れるようにした） */
     if(t.value==='その他') state.v.freeMode='1'; else delete state.v.freeMode;
     sel=null; setTimeout(function(){ save(); render(); decorate(); },0); });
@@ -6402,7 +6396,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102090723";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102100458";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
