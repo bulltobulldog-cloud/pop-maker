@@ -5963,6 +5963,7 @@ input[type=text],textarea,select{font-weight:500}
   /* いつでも開ける使い方（2027/01/01 SHOTA氏「最初に配って使い方わかんねえとか言う人いそうだから」） */
   'body.simple #sTop #sHelp{font:700 13px var(--ui);border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:999px;padding:7px 12px;text-decoration:none;display:inline-flex;align-items:center}'+
   '#sStage{display:none}html.simple2 #sStage{display:flex;flex-direction:column;position:fixed;left:0;right:0;z-index:70;background:color-mix(in srgb,var(--line) 55%,var(--bg));overflow:hidden}'+
+  'html.simple2.s2wide #sSheet.open{border-radius:0;border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.10)}html.simple2.s2wide #sSheet .grab,html.simple2.s2wide #sSheet::before{display:none}'+
   'html.simple2 #sStage>#sidetabs2{flex:none;margin:6px 8px 0;padding:6px 8px}html.simple2 #sStage>#sidetabs2 small{display:none}'+
   'html.simple2 #sView{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}'+
   'html.simple2 #sView .stagewrap{position:absolute;left:0;top:0;border:0;border-radius:0;padding:0;background:none;box-shadow:none;transform-origin:0 0}'+
@@ -6017,9 +6018,13 @@ input[type=text],textarea,select{font-weight:500}
     var tH=52, bH=kb?0:bar.offsetHeight, open=sh.classList.contains('open');
     top.style.top=T+'px'; bar.style.display=kb?'none':''; bar.style.top=(T+H-bH)+'px'; bar.style.bottom='auto'; var gde=document.getElementById('sGuide'); if(gde) gde.style.top=(T+H-bH-gde.offsetHeight-10)+'px';
     var room=H-tH-bH, sH=0;
-    if(open){ sH=kb?Math.round(room*0.55):Math.round(room*(sh.dataset.cat==='base'||sh.dataset.cat==='save'?0.58:0.5)); sh.style.top=(T+tH+room-sH)+'px'; sh.style.height=sH+'px'; sh.style.bottom='auto'; }
+    /* パソコンくらいの広い画面では、欄を左に出して、POPは右で大きいまま（2027/01/02 SHOTA氏「パソコンの方で…ベースとかを押すと、編集画面がちっちゃくなる」「右側じゃなくて左側に出るようにしてほしい」）。横向きのスマホ（高さが低い）は今まで通り */
+    var wide=innerWidth>=901 && innerHeight>=500, sW=0; document.documentElement.classList.toggle('s2wide',wide);
+    if(open && wide){ sW=Math.round(Math.min(480,Math.max(380,innerWidth*0.36))); sh.style.top=(T+tH)+'px'; sh.style.height=room+'px'; sh.style.bottom='auto'; sh.style.left='0px'; sh.style.right='auto'; sh.style.width=sW+'px'; }
+    else { sh.style.left=''; sh.style.right=''; sh.style.width='';
+      if(open){ sH=kb?Math.round(room*0.55):Math.round(room*(sh.dataset.cat==='base'||sh.dataset.cat==='save'?0.58:0.5)); sh.style.top=(T+tH+room-sH)+'px'; sh.style.height=sH+'px'; sh.style.bottom='auto'; } }
     document.body.classList.toggle('sheetopen',open);
-    stg.style.top=(T+tH)+'px'; stg.style.height=(room-sH)+'px'; moveSide(); fitView(); }
+    stg.style.top=(T+tH)+'px'; stg.style.height=(room-sH)+'px'; stg.style.left=sW+'px'; moveSide(); fitView(); }
   /* POPを、見る場所に1枚まるごと収める（余白は少しだけ） */
   var z={s:1,x:0,y:0}, base=1;
   /* 拡大したまま保てるように：描き直し・質問の開け閉め・画面の高さが変わった時は、拡大の倍率をそのまま残す。
@@ -6294,7 +6299,7 @@ input[type=text],textarea,select{font-weight:500}
     '.stagewrap{position:relative}'+
     '#pcBig{position:absolute;top:8px;right:8px;z-index:3;display:none;align-items:center;gap:6px;border:1px solid var(--line,#ddd);background:rgba(255,255,255,.95);color:var(--ink,#222);border-radius:999px;padding:7px 14px;font:700 13px var(--ui,sans-serif);cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}'+
     '#pcBig:hover{background:#fff}'+
-    '@media (min-width:901px){html:not(.simple2) #pcBig{display:inline-flex}}'+
+    '@media (min-width:901px){html:not(.simple2) #pcBig,html.simple2.s2wide #pcBig{display:inline-flex}}'+
     '#pcView{position:fixed;inset:0;z-index:9999;background:rgba(30,26,24,.88);display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px}'+
     '#pcView.on{display:flex}'+
     '#pcView .pvbar{display:flex;gap:8px;align-items:center}'+
@@ -6306,7 +6311,7 @@ input[type=text],textarea,select{font-weight:500}
     '#pcView .pvhint{color:rgba(255,255,255,.75);font:500 12px var(--ui,sans-serif)}';
   document.head.appendChild(css);
   var ov=document.createElement('div'); ov.id='pcView'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-label','POPを大きく見る');
-  ov.innerHTML='<button type="button" class="pvx" aria-label="閉じる">×</button><div class="pvbar"></div><div class="pvbox"></div><div class="pvhint">閉じる：×・Escキー・まわりの暗い所を押す（文字を直す時は、閉じてから右のPOPを押します）</div>';
+  ov.innerHTML='<button type="button" class="pvx" aria-label="閉じる">×</button><div class="pvbar"></div><div class="pvbox"></div><div class="pvhint">閉じる：×・Escキー・まわりの暗い所を押す（文字を直す時は、閉じてからPOPを押します）</div>';
   document.body.appendChild(ov);
   var box=ov.querySelector('.pvbox'), bar=ov.querySelector('.pvbar');
   function show(){
@@ -6325,13 +6330,14 @@ input[type=text],textarea,select{font-weight:500}
     if(e.target===ov || e.target.closest('.pvx')) close(); });
   addEventListener('keydown',function(e){ if(e.key==='Escape' && ov.classList.contains('on')) close(); });
   addEventListener('resize',function(){ if(ov.classList.contains('on')) show(); else if(isPC()) fitStage(); });
-  function addBtn(){ var sw=document.querySelector('.stagewrap'); if(!sw || document.getElementById('pcBig')) return;
+  function addBtn(){ /* 下にボタンが並ぶ画面では、POPと一緒に伸び縮みしないよう #sView に置く（2027/01/02 SHOTA氏「大きく見せるってどこにあるの？」） */
+    var sw=(document.documentElement.classList.contains('simple2') && document.getElementById('sView')) || document.querySelector('.stagewrap'); if(!sw || document.getElementById('pcBig')) return;
     var b=document.createElement('button'); b.type='button'; b.id='pcBig'; b.innerHTML='⤢ 大きく見る'; b.addEventListener('click',open); sw.appendChild(b); }
   addBtn(); setTimeout(addBtn,800);
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102062958";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102081208";window.POP_NEWS=[{"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
