@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<script>window.POP_LIB="lib/";</script>
+<script>window.POP_LIB="lib/";window.POP_LIBX="../lib/";</script>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#9E3F4C">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -3007,6 +3007,7 @@ input[type=file]{font-size:12px;max-width:100%}
 .pop .body.sol .sbub::after{content:"";position:absolute;right:calc(var(--u)*1.6);bottom:calc(var(--u)*.6);border:calc(var(--u)*2.4) solid transparent;border-top-color:var(--p-ink);transform:rotate(-38deg)}
 .pop .body.sol .sclose{font-family:var(--p-display);font-weight:var(--p-dw);font-size:calc(var(--u)*4.6);letter-spacing:.05em;text-align:center;color:var(--p-ink);line-height:1.4}
 .pop .body.sol .sprow{display:flex;gap:calc(var(--u)*2.4);align-items:stretch}
+.pop .body.sol .sprow:has(.qr + .qr){flex-direction:column;align-items:stretch}.pop .body.sol .sprow:has(.qr + .qr) .spr{flex:none}.pop .body.sol .sprow:has(.qr + .qr) .qrs{justify-content:flex-end} /* QRが2つ以上の時は金額の下に並べる（横に並べると金額の箱がつぶれる） */
 .pop .body.sol .spr{flex:1;display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);background:var(--p-panel,var(--p-ink));color:var(--p-onpanel,#fff);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2.6) calc(var(--u)*3)}
 .pop .body.sol .sprl{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:calc(var(--u)*3)}
 .pop .body.sol .sprv{font-family:"Noto Sans JP",sans-serif;font-weight:800;font-size:calc(var(--u)*5.8);letter-spacing:.02em}
@@ -4249,8 +4250,10 @@ function wrap(v, vt, t, vs, cs, body, eyeTxt, orb){
   const brand = `<div class="lg">${v.brand?`<b>${esc(v.brand)}</b>`:''}</div>`;
   const mk = makerLogo(v);
   const shop = v.shopLogo==='入れる' && state.imgs.shopLogoImg ? `<img class="shop-logo" src="${state.imgs.shopLogoImg}" alt="">` : (v.shopLogo==='入れる'?`<span class="shop-ph">${vt.type==='sol'?'サロンロゴ':'お店のロゴ'}</span>`:'');
+  /* QRは1回だけ出す。縦と比較型は一番下に、それ以外と色面ヒーロー型は本文の中に置く（縦で本文と一番下の両方に出て、2つになっていた。2027/01/02） */
+  const qb=qrBlock(v), fq=qb&&(t.orient==='P'||vt.type==='compare')&&!['guide','qrc','need','bold'].includes(vt.type)?qb:''; if(fq) body=body.split(qb).join('');
   const vcls=[vs.mirror?'mirror':'', vs.band?'band':'', vs.invert?'invert':''].join(' ');
-  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'&&vt.type!=='sol'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${vt.type==='sol'?'':esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED||vt.type==='sol'?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${(t.orient==='P'||vt.type==='compare')&&vt.type!=='guide'&&vt.type!=='qrc'&&vt.type!=='need'?qrBlock(v):''}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':vt.type==='ilba'?'※イラストはイメージです。使用感・仕上がりには個人差があります':vt.type==='ilstep'?'※使用感・仕上がりには個人差があります':vt.type==='sol'?'※使用感・仕上がりには個人差があります':'※効果・仕上がりには個人差があります'}</span></div><span class="mk">${mk}</span></div></div>`;
+  return `<div class="pop ${t.orient} ${vcls}" style="${t.style};--cs:${cs.toFixed(2)}" data-type="${vt.type}"><div class="deco"></div>${orb||''}${t.orient==='L'&&vt.type!=='need'&&vt.type!=='sol'?`<div class="vert">${esc(eyeTxt.toUpperCase())}</div>`:''}<div class="head">${brand}${shop||`<span>${vt.type==='sol'?'':esc(String(v.tagTxt||'').trim()||(v.purpose==='キャンペーン'?'CAMPAIGN':v.purpose==='商品紹介'?'ITEM':v.purpose==='案内書'?'INFORMATION':v.purpose==='QR案内'?'SCAN':v.purpose===NEED||vt.type==='sol'?'':'MENU'))}</span>`}</div>${body}<div class="foot"><div class="fl">${fq}<span>${vt.type==='photo'||vt.type==='ba'||vt.type==='menu'||vt.type==='guide'||vt.type==='qrc'||vt.type==='need'?'':vt.type==='ilba'?'※イラストはイメージです。使用感・仕上がりには個人差があります':vt.type==='ilstep'?'※使用感・仕上がりには個人差があります':vt.type==='sol'?'※使用感・仕上がりには個人差があります':'※効果・仕上がりには個人差があります'}</span></div><span class="mk">${mk}</span></div></div>`;
 }
 
 const GEN_SRC=['purpose','purposeOther','worry','want','nick','num','copyTypes','name'];
@@ -5170,9 +5173,10 @@ function takeBlob(name, blob){
   const r=new FileReader(); r.onload=()=>{ if(state.pdfText) delete state.pdfText[name]; if(name==='baseImg'){ state.replica=null; state.rgeo={}; state.rsel=''; runOcr(r.result); imgReplica(r.result); } setImg(name, r.result); }; r.readAsDataURL(blob);
 }
 const LIB=String(window.POP_LIB||'');  // 配布サイト版では 'lib/'（同じ場所から部品を読む）。空ならネット上の部品を使う
-const PDFJS=LIB?LIB+'pdfjs/':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+const LIBX=String(window.POP_LIBX||LIB); // PDFと文字の読み取りの部品（約20MB）の場所。アプリ版は1つ上の lib/ を使う（2027/01/02 アプリ版に入っておらず、PDFを元にできなかった）
+const PDFJS=LIBX?LIBX+'pdfjs/':'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 let pdfjsP=null;
-const PDFJS_ALT=LIB?LIB+'pdfjs/':'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
+const PDFJS_ALT=LIBX?LIBX+'pdfjs/':'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/';
 function loadPdfjs(){
   if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
   const one=base=>new Promise((ok,ng)=>{ const sc=document.createElement('script'); sc.src=base+'pdf.min.js';
@@ -5196,7 +5200,7 @@ async function pdfToImg(buf){
   return {src, text, replica, pimgs};
 }
 /* ---------- 画像・文字が図形のPDFの文字読み取り（OCR） ---------- */
-const TESS=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/', TESSCORE=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/', TESSLANG=LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0';
+const TESS=LIBX?LIBX+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/', TESSCORE=LIBX?LIBX+'tess/':'https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1/', TESSLANG=LIBX?LIBX+'tess/':'https://cdn.jsdelivr.net/npm/@tesseract.js-data/jpn@1.0.0/4.0.0';
 let tessP=null, tessW=null;
 function loadTess(){ if(window.Tesseract) return Promise.resolve(window.Tesseract);
   return tessP=tessP||new Promise((ok,ng)=>{ const sc=document.createElement('script'); sc.src=TESS+'tesseract.min.js'; sc.onload=()=>ok(window.Tesseract); sc.onerror=()=>{ tessP=null; ng(new Error('load')); }; document.head.appendChild(sc); }); }
@@ -5205,7 +5209,7 @@ async function getOcr(){ if(tessW) return tessW; const T=await loadTess();
   try{ await tessW.setParameters({tessedit_pageseg_mode:'11',preserve_interword_spaces:'1'}); }catch(e){} return tessW; }
 let tessE=null;
 async function getOcrEng(){ if(tessE) return tessE; const T=await loadTess();
-  tessE=await T.createWorker('eng',1,{workerPath:TESS+'worker.min.js', corePath:TESSCORE, langPath:LIB?LIB+'tess/':'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int', gzip:true});
+  tessE=await T.createWorker('eng',1,{workerPath:TESS+'worker.min.js', corePath:TESSCORE, langPath:LIBX?LIBX+'tess/':'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int', gzip:true});
   try{ await tessE.setParameters({tessedit_pageseg_mode:'7'}); }catch(e){} return tessE; }
 // Claudeに画像の文字を読んでもらう（URL版のみ）。位置は目安
 async function claudeLines(src){
@@ -5490,7 +5494,11 @@ lab();addEventListener('load',lab);})();
     var over=function(){ var a=L.getBoundingClientRect(), b=T.getBoundingClientRect(); if(a.left>=b.right||b.left>=a.right||b.top<a.top) return false; var m=a.top; L.querySelectorAll('*').forEach(function(e){ m=Math.max(m,e.getBoundingClientRect().bottom); }); return m>b.top-k0*1; }; if(!over()) return;
     var S=body.style.getPropertyValue('--short')||getComputedStyle(pop).getPropertyValue('--short').trim(); if(!S) return;
     for(var k=.98;k>=.799;k-=.02){ body.style.setProperty('--short','calc(('+S+') * '+k.toFixed(2)+')'); body.style.setProperty('--u','calc(var(--short) / 180)'); body.style.setProperty('--u0','calc(var(--short) / 180)'); if(!over()) break; } }
-  noOrphan=function(root){ orig(root); try{ (root.querySelectorAll?root:document).querySelectorAll('.pop').forEach(function(p){ if(p.closest('#printArea')) return; fixQr(p); fixFoot(p); fixNeed(p); fixSol(p); }); }catch(e){} };
+  /* チェック型：「〜がおすすめです」が2行になって、下の特徴の線に当たる時だけ、1行に収まる大きさまで縮める（2027/01/02） */
+  function fixAns(pop){ var b=pop.querySelector('.ans b'); if(!b) return; b.style.fontSize=''; if(pop.getAttribute('data-type')!=='check'||b.getClientRects().length<2) return;
+    var n=pop.querySelector('.ans').nextElementSibling, l=pop.querySelector('.bn,.ben'), ab=b.getBoundingClientRect(), nr=(l||n)&&(l||n).getBoundingClientRect(); if(!nr||ab.bottom<nr.top-2||ab.right<=nr.left||ab.left>=nr.right) return;
+    var f=parseFloat(getComputedStyle(b).fontSize); for(var k=.96;k>=.699;k-=.04){ b.style.fontSize=(f*k)+'px'; if(b.getClientRects().length<2) return; } }
+  noOrphan=function(root){ orig(root); try{ (root.querySelectorAll?root:document).querySelectorAll('.pop').forEach(function(p){ if(p.closest('#printArea')) return; fixQr(p); fixFoot(p); fixNeed(p); fixSol(p); fixAns(p); }); }catch(e){} };
   /* パソコンの印刷（PDF）では、画面のPOPで直した字体・大きさ（明朝→ゴシック・説明文の大きさ・はみ出し直し）を、そのまま印刷用のPOPに写す。
      印刷用のPOPは画面に出ていないため大きさを測れず、これらの直しが効かないまま印刷されていた（2027/01/01 保存の確認で見つけた） */
   addEventListener('beforeprint',function(){ try{ var sp=document.querySelector('#stage .pop'); if(!sp) return;
@@ -5641,7 +5649,12 @@ input[type=text],textarea,select{font-weight:500}
   /* いまの答え・手直し・写真をまとめる（表と裏で写真は別々に持っている） */
   function snap(){ var F=curF(), B=curB(), o=(typeof sideOther==='function')?sideOther():{imgs:{}};
     var fi=state.side==='B'?o.imgs:state.imgs, bi=state.side==='B'?state.imgs:o.imgs;
-    return {answers:strip(F), back:B?strip(B):null, edits:state.edits||{}, fImgs:fi||{}, bImgs:bi||{}, sel:state.sel||0, ek:2, selPn:Object.assign({},state.selPn||{}), shift:Object.assign({},state.vshift||{})}; }
+    return {answers:strip(F), back:B?strip(B):null, edits:state.edits||{}, fImgs:fi||{}, bImgs:bi||{}, sel:state.sel||0, ek:2, selPn:Object.assign({},state.selPn||{}), shift:Object.assign({},state.vshift||{}), fRep:rep(state.side==='B'?o:state), bRep:rep(state.side==='B'?state:o)}; }
+  /* 手持ちのPOPを元にした時の、読み込んだPOPと手直し（足した文字・画像、位置、色）。残していなかったので「元に戻す」や読み込み直しで消えていた（2027/01/02） */
+  function rep(x){ if(!x||!x.replica||!x.replica.pages) return null; var g={}; for(var k in (x.rgeo||{})) g[k]=Object.assign({},x.rgeo[k]);
+    return {r:Object.assign({},x.replica,{pages:x.replica.pages.map(function(p){ return Object.assign({},p,{items:(p.items||[]).map(function(i){ return Object.assign({},i); })}); })}), g:g}; }
+  function unrep(x,d){ var c=d?rep({replica:d.r,rgeo:d.g}):null; x.replica=c?c.r:null; x.rgeo=c?c.g:{}; }
+  function repSig(d){ return d?JSON.stringify([d.g,d.r.pages.map(function(p){ return [p.w,p.h,(p.bg||'').length,(p.items||[]).map(function(i){ var o=Object.assign({},i); if(o.img) o.img=(''+o.img).length; return o; })]; })]):''; }
   function strip(v){ var o={}; for(var k in v){ if(Object.prototype.hasOwnProperty.call(v,k)) o[k]=v[k]; } return o; }
   /* まとめたものを画面に戻す（「保存した回答を読み込む」と同じ戻し方） */
   function apply(d){
@@ -5652,7 +5665,7 @@ input[type=text],textarea,select{font-weight:500}
     state.vF=null; state.vB=d.back?Object.assign(defaults(),d.back,{_isBack:true}):null; if(state.vB && state.vB.purpose==='その他' && state.vB.freeMode==null) state.vB.freeMode='0'; state._bInit=!!state.vB;
     state.edits=d.edits||{}; state.imgs=Object.assign({},d.fImgs||{});
     state.other={imgs:Object.assign({},d.bImgs||{}),replica:null,pdfText:{},rgeo:{}};
-    state.replica=null; state.rgeo={}; state.raw={}; state.cutSt={};
+    unrep(state,d.fRep); unrep(state.other,d.bRep); state.rsel=''; state.raw={}; state.cutSt={};
     document.querySelectorAll('input[type=file]').forEach(function(i){ i.value=''; });
     showThumbs(); writeForm(); save(); state.vshift=Object.assign({},d.shift||{}); state._two=undefined;
     /* 表と裏で選んだ案・手直しの文字を戻す。2027/01/02 より前に残した分は、前の番号の付け方から直す */
@@ -5663,7 +5676,7 @@ input[type=text],textarea,select{font-weight:500}
   }
   function title(d){ var a=d.answers||{}; return String(a.name||'').trim()||String(a.purposeOther||'').trim()||'名前なし'; }
   function kind(d){ var a=d.answers||{}; var p=a.purpose==='その他'?'自由に作る':(a.purpose||''); return [p,a.size||'',d.back?'表裏':''].filter(Boolean).join('・'); }
-  function sig(d){ try{ var c=JSON.parse(JSON.stringify({a:d.answers,b:d.back,e:d.edits})); return JSON.stringify(c)+Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }).join()+Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; }).join(); }catch(e){ return ''+Math.random(); } }
+  function sig(d){ try{ var c=JSON.parse(JSON.stringify({a:d.answers,b:d.back,e:d.edits})); return JSON.stringify(c)+Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }).join()+Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; }).join()+repSig(d.fRep)+repSig(d.bRep); }catch(e){ return ''+Math.random(); } }
 
   /* 自動で残す：さわってから1.5秒で残す。見本のまま（何も変えていない）のときは残さない */
   var lastSig=null, t=null, thumbT=null, ready=false, busy=false;
@@ -5684,6 +5697,9 @@ input[type=text],textarea,select{font-weight:500}
       .catch(function(){}).then(function(){ busy=false; if(panel&&!panel.hidden) list(); }); }
 
   var o=save; save=function(){ var r=o.apply(this,arguments); autosave(); return r; };
+  /* 手持ちのPOPの手直しは答えの保存を通らないので、ここでも残す */
+  if(typeof replicaAct==='function'){ var ra=replicaAct; replicaAct=function(){ var x=ra.apply(this,arguments); autosave(); return x; }; }
+  document.addEventListener('pointerup',function(){ if(state.rmove) autosave(); });
   var oc=document.getElementById('btnClear'); if(oc){ oc.addEventListener('click',function(){ setCur(null); lastSig=null; },true); }
 
   /* ---- 画面：上の「作ったPOP」ボタンと一覧 ---- */
@@ -5767,11 +5783,15 @@ input[type=text],textarea,select{font-weight:500}
   function fromLink(){ var m=/^#p=([0-9][A-Za-z0-9_-]+)$/.exec(location.hash||''); if(!m) return Promise.resolve(false);
     return decode(m[1]).then(function(d){ setCur(null); apply(d); try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} showMsg('送られたPOPを開きました。このまま直して保存できます（写真・ロゴは入っていないので、必要なら入れてください）。'); lastSig=null; return true; })
       .catch(function(){ showMsg('このリンクは開けませんでした。送った人に、もう一度リンクを作ってもらってください。'); return false; }); }
-  fromLink().then(function(ok){ ready=true; if(ok) autosave(true); else lastSig=sig(snap()); count(); });
+  /* 読み込み直した時：答えは残るが写真は消えていて、そのまま自動で残すと「作ったPOP」の写真まで消えていた。残してある写真を戻してから始める（2027/01/02） */
+  function backImgs(){ if(!curId) return Promise.resolve(); return get(curId).then(function(r){ if(!r||!r.data) return; if(r.data.fRep||r.data.bRep){ apply(r.data); return; } /* 手持ちのPOPは、答えの方からも外れているので、残した物を丸ごと戻す */ var B=state.side==='B', f=r.data.fImgs||{}, b=r.data.bImgs||{};
+      if(!Object.keys(f).length && !Object.keys(b).length) return;
+      state.imgs=Object.assign({},B?b:f,state.imgs||{}); state.other=Object.assign({replica:null,pdfText:{},rgeo:{}},state.other||{}); state.other.imgs=Object.assign({},B?f:b,state.other.imgs||{}); showThumbs(); state._two=undefined; render(); }).catch(function(){}); }
+  fromLink().then(function(ok){ return ok?ok:backImgs(); }).then(function(ok){ ready=true; if(ok) autosave(true); else lastSig=sig(snap()); count(); });
   addEventListener('hashchange',function(){ if(/^#p=/.test(location.hash)) fromLink().then(function(ok){ if(ok) autosave(true); }); });
   /* 保存ボタンを押したら、そのときの形ですぐ残す */
   document.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('#btnPdf,#btnPng,.mpOut')){ doSave(true).then(function(){ clearTimeout(thumbT); thumbT=setTimeout(makeThumb,4000); }); } },true);
-  window.POPMY={resume:function(){ if(!curId) return Promise.resolve(false); return get(curId).then(function(r){ if(!r) return false; ready=false; apply(r.data); lastSig=sig(snap()); ready=true; return true; }); }, pause:function(){ ready=false; clearTimeout(t); }, baseline:function(){ clearTimeout(t); lastSig=sig(snap()); ready=true; }, snap:snap, apply:apply, all:all, setCur:setCur, encode:encode, decode:decode, save:function(){ return doSave(true); }, thumb:makeThumb};
+  window.POPMY={repSig:repSig, resume:function(){ if(!curId) return Promise.resolve(false); return get(curId).then(function(r){ if(!r) return false; ready=false; apply(r.data); lastSig=sig(snap()); ready=true; return true; }); }, pause:function(){ ready=false; clearTimeout(t); }, baseline:function(){ clearTimeout(t); lastSig=sig(snap()); ready=true; }, snap:snap, apply:apply, all:all, setCur:setCur, encode:encode, decode:decode, save:function(){ return doSave(true); }, thumb:makeThumb};
 })();
 </script>
 <script>/* 保存の形を増やす（アプリ版だけ）。2026/12/31 SHOTA氏「機能の部分で使えそうなところは取り入れてほしい」（POPKITを参考に）
@@ -5962,7 +5982,7 @@ input[type=text],textarea,select{font-weight:500}
   document.addEventListener('pointerdown',function(e){ od={x:e.clientX,y:e.clientY}; },true);
   document.addEventListener('mousedown',function(e){ if(sh.classList.contains('open') && e.target.closest && e.target.closest('#sView') && !e.target.closest('#sFit,#fTool')) e.preventDefault(); },true);
   document.addEventListener('click',function(e){ if(!sh.classList.contains('open')) return; var t=e.target; if(!t.closest || !t.closest('#sStage')) return;
-    if(t.closest('#sidetabs2,#sFit,#fTool,button,a,input,select,textarea')) return;
+    if(t.closest('#sidetabs2,#rtools,#sFit,#fTool,button,a,input,select,textarea')) return;
     if(od && Math.abs(e.clientX-od.x)+Math.abs(e.clientY-od.y)>8) return;
     close(); if(t.closest('#sView')){ e.preventDefault(); e.stopPropagation(); } },true);
   sh.addEventListener('click',function(e){ if(e.target.closest('[data-close]')) close(); if(sh.dataset.cat==='base' && e.target.closest('[data-smp]')) setTimeout(close,300); });
@@ -5991,6 +6011,7 @@ input[type=text],textarea,select{font-weight:500}
   '#sStage{display:none}html.simple2 #sStage{display:flex;flex-direction:column;position:fixed;left:0;right:0;z-index:70;background:color-mix(in srgb,var(--line) 55%,var(--bg));overflow:hidden}'+
   'html.simple2.s2wide #sSheet.open{border-radius:0;border-right:1px solid var(--line);box-shadow:6px 0 24px rgba(0,0,0,.10)}html.simple2.s2wide #sSheet .grab,html.simple2.s2wide #sSheet::before{display:none}'+
   'html.simple2 #sStage>#sidetabs2{flex:none;margin:6px 8px 0;padding:6px 8px}html.simple2 #sStage>#sidetabs2 small{display:none}'+
+  'html.simple2 #sStage>#rtools{flex:none;flex-wrap:nowrap;overflow-x:auto;margin:6px 8px 0;padding:6px 8px;background:var(--panel);border-radius:12px;-webkit-overflow-scrolling:touch}html.simple2 #sStage>#rtools[hidden]{display:none}html.simple2 #sStage>#rtools>*{flex:none;white-space:nowrap}html.simple2 #sStage>#rtools .btn{padding:8px 12px}html.simple2 #sStage>#rtools small{display:none}html.simple2.s2wide #sStage>#rtools{flex-wrap:wrap;overflow:visible}'+
   'html.simple2 #sView{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}'+
   'html.simple2 #sView .stagewrap{position:absolute;left:0;top:0;border:0;border-radius:0;padding:0;background:none;box-shadow:none;transform-origin:0 0}'+
   'html.simple2 #sView .stage{margin:0;box-shadow:0 6px 22px rgba(0,0,0,.18)}'+
@@ -6035,7 +6056,9 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ var mp=document.getElementById('mpPanel'); if(mp && mp.parentNode!==document.body) document.body.appendChild(mp); },0);
   var view=stg.querySelector('#sView'), strip=stg.querySelector('#sStrip'), fitB=stg.querySelector('#sFit');
   var wrap=prev.querySelector('.stagewrap'); view.insertBefore(wrap, fitB);
-  function moveSide(){ var s=document.getElementById('sidetabs2'); if(s && s.parentNode!==stg) stg.insertBefore(s, view); }
+  function moveSide(){ var s=document.getElementById('sidetabs2'); if(s && s.parentNode!==stg) stg.insertBefore(s, view); moveRt(); }
+  /* 手持ちのPOPを元にする時の道具（＋文字・＋画像など）：POPと一緒に縮んで右が切れ、POPも下に押し出されていた → POPの上に1段で置き、横にすべらせて使う（2027/01/02） */
+  var rtOn=false; function moveRt(){ var t=document.getElementById('rtools'); if(t && t.parentNode!==stg) stg.insertBefore(t, view); var on=!!(t&&!t.hidden); if(on!==rtOn){ rtOn=on; return true; } return false; }
   var vb=document.getElementById('variants'), lintEl=document.getElementById('lint');
   if(vb) strip.appendChild(vb); if(lintEl) strip.appendChild(lintEl);
   /* 並べ方：見えている高さに合わせて、上の帯・POP・質問・下のボタンの場所を決める */
@@ -6094,13 +6117,16 @@ input[type=text],textarea,select{font-weight:500}
       return out; }; }
   /* 元に戻す・やり直す：答えと手直しを、変えるたびに覚えておく（50回まで） */
   var hist=[], hi=-1, quiet=false, ht=null, uB=top.querySelector('#sUndo'), rB=top.querySelector('#sRedo');
-  function sg(d){ try{ return JSON.stringify([d.answers,d.back,d.edits,d.sel,Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }),Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; })]); }catch(e){ return String(Math.random()); } }
-  function mark(){ if(quiet||!window.POPMY) return; clearTimeout(ht); ht=setTimeout(function(){ var d=POPMY.snap(), s=sg(d); if(hi>=0 && hist[hi].s===s) return; hist=hist.slice(0,hi+1); hist.push({d:JSON.parse(JSON.stringify(d)),s:s,side:state.side}); if(hist.length>50) hist.shift(); hi=hist.length-1; btns(); },700); }
+  function sg(d){ try{ return JSON.stringify([d.answers,d.back,d.edits,d.sel,Object.keys(d.fImgs).map(function(k){ return k+(d.fImgs[k]||'').length; }),Object.keys(d.bImgs).map(function(k){ return k+(d.bImgs[k]||'').length; }),POPMY.repSig(d.fRep),POPMY.repSig(d.bRep)]); }catch(e){ return String(Math.random()); } }
+  function cp(x){ if(!x||typeof x!=='object') return x; if(Array.isArray(x)) return x.map(cp); var o={}; for(var k in x) o[k]=cp(x[k]); return o; } /* 写真の中身は写さず同じ物を指す（50回分でも重くならない） */
+  function mark(){ if(quiet||!window.POPMY) return; clearTimeout(ht); ht=setTimeout(function(){ var d=POPMY.snap(), s=sg(d); if(hi>=0 && hist[hi].s===s) return; hist=hist.slice(0,hi+1); hist.push({d:cp(d),s:s,side:state.side}); if(hist.length>50) hist.shift(); hi=hist.length-1; btns(); },700); }
   function btns(){ uB.disabled=hi<=0; rB.disabled=hi>=hist.length-1; }
-  function go(i){ if(i<0||i>=hist.length) return; quiet=true; hi=i; var h=hist[i]; try{ POPMY.apply(JSON.parse(JSON.stringify(h.d))); if(h.side==='B' && typeof switchSide==='function') switchSide('B'); }catch(e){} setTimeout(function(){ quiet=false; },900); btns(); if(sh.classList.contains('open')) open(sh.dataset.cat); }
+  function go(i){ if(i<0||i>=hist.length) return; quiet=true; hi=i; var h=hist[i]; try{ POPMY.apply(cp(h.d)); if(h.side==='B' && typeof switchSide==='function') switchSide('B'); }catch(e){} setTimeout(function(){ quiet=false; },900); btns(); if(sh.classList.contains('open')) open(sh.dataset.cat); }
   uB.onclick=function(){ go(hi-1); }; rB.onclick=function(){ go(hi+1); };
   if(typeof save==='function'){ var s0=save; save=function(){ var o=s0.apply(this,arguments); mark(); return o; }; }
   document.getElementById('stage').addEventListener('input',function(){ mark(); },true);
+  if(typeof replicaAct==='function'){ var ra0=replicaAct; replicaAct=function(){ var o=ra0.apply(this,arguments); mark(); return o; }; } /* 手持ちのPOPの手直しも「元に戻す」で戻せるように（2027/01/02） */
+  document.addEventListener('pointerup',function(){ if(state.rmove) mark(); });
   setTimeout(mark,1200);
 
   /* 左から順に：ボタンに小さな番号と、最初の数回だけ短い案内（SHOTA氏「左から右に向かって作っていくのがおすすめですよみたいなのを入れてあげた方が分かりやすい」） */
@@ -6144,21 +6170,26 @@ input[type=text],textarea,select{font-weight:500}
   form.addEventListener('change',function(e){ var t=e.target; if(!t || t.name!=='backSide' || t.value!=='作る' || !t.checked) return; setTimeout(function(){ var x=document.querySelector('#sidetabs2 [data-side="B"]'); if(x){ x.classList.add('hey'); setTimeout(function(){ x.classList.remove('hey'); },3200); } },150); });
   /* いまの案には出ない質問は見せない（答えてもPOPが変わらず、エラーに見えていた。2027/01/02）。試しに目印の字を入れて組み立て、POPに出るかで決める */
   var deadK='';
-  function deadQ(){ if(sh.dataset.cat!=='text' && sh.dataset.cat!=='mood'){ var od=document.getElementById('sDead'); if(od) od.remove(); return; } var l=variantsAll(), vt=l[state.sel]; if(!vt||vt.type==='replica'||vt.type==='free'||(window.POPFREE&&POPFREE.on())) return;
+  function deadQ(){ if(sh.dataset.cat!=='text' && sh.dataset.cat!=='mood'){ var od=document.getElementById('sDead'); if(od) od.remove(); return; } var l=variantsAll(), vt=l[state.sel]; if(!vt||vt.type==='replica'||vt.type==='free'||(window.POPFREE&&POPFREE.on())){ bd.querySelectorAll('.maind,.dead').forEach(function(q){ q.classList.remove('maind','dead'); }); deadK=''; var oe=document.getElementById('sDead'); if(oe) oe.remove(); return; }
     var v=vt.vo||state.v, key=[sh.dataset.cat,state.side,v.purpose,vt.type,vt.nl||'',vt.idx,v.photo,v.size,l.length,bd.querySelectorAll('.q.son').length].join('|'); if(key===deadK && !bd.querySelector('.q.son:not([data-dk])')) return; deadK=key;
     var ed0=state.edits; state.edits={}; var any=false, H=function(x){ return withCtx(vt.back,function(){ return popHTML(Object.assign({},v,x),vt,!!(x.priceVal||String(v.priceVal||'').trim())); }); };
-    try{ bd.querySelectorAll('.q.son').forEach(function(q){ q.dataset.dk='1'; var id=q.dataset.q, dead=false;
+    try{ bd.querySelectorAll('.q.son').forEach(function(q){ q.dataset.dk='1'; var id=q.dataset.q, dead=false; /* 前の面・前の種類で隠した印を先に外す（メニュー表→ほかの種類で、名前の欄が隠れたままだった。2027/01/02） */ q.classList.remove('maind'); q.querySelectorAll('.sub-field.dead').forEach(function(f){ f.classList.remove('dead'); });
         if(id==='illFig'){ var s={}; ['ロングの女性','ボブの女性','男性','髪のアップ'].forEach(function(o){ var h=H({illFig:o}), same=!!s[h] && v.illFig!==o; s[h]=1; var ip=[].filter.call(q.querySelectorAll('input'),function(x){ return x.value===o; })[0], lb=ip&&q.querySelector('label[for="'+ip.id+'"]'); if(lb) lb.style.display=same?'none':''; }); dead=Object.keys(s).length<2; }
-        else if(sh.dataset.cat==='text' && id!=='needQ' && id!=='appeal' && !(id==='name' && ['メニュー表','QR案内','案内書'].indexOf(v.purpose)<0)){ /* 打ち出しは必ず出る */ var fs=[].filter.call(q.querySelectorAll('input[type=text],textarea'),function(f){ return f.name && !f.dataset.urlfor && v[f.name]!==undefined || f.name && /Txt$|^sol|^perk|^qas$/.test(f.name); }); if(fs.length){ var live=0; fs.forEach(function(f){ var old=String(v[f.name]||''), x={}, M='〓試〓'; x[f.name]=old.trim()?old.replace(/^【?/,function(m){ return m+M; }):(f.name==='qas'?M+'？｜答え':M); if(f.name==='solDays'){ x.solDays='90'; x.priceVal='5000'; } if(f.name==='priceVal') x.priceVal='8765'; if(f.name==='actionText') x.action='自分で入力';
-                var h=H(x), ok=f.name==='solDays'?/1日あたり/.test(h):f.name==='priceVal'?/8,?765/.test(h):h.indexOf(M)>=0; var sf=f.closest('.sub-field'); if(sf) sf.classList.toggle('dead',!ok); else q.classList.toggle('maind',!ok); if(ok) live++; }); dead=!live; } }
+        else if(sh.dataset.cat==='text' && id!=='needQ' && id!=='appeal' && !(id==='name' && ['メニュー表','QR案内','案内書'].indexOf(v.purpose)<0)){ /* 打ち出しは必ず出る */ var fs=[].filter.call(q.querySelectorAll('input[type=text],textarea'),function(f){ return f.name && !f.dataset.urlfor && v[f.name]!==undefined || f.name && /Txt$|^sol|^perk|^qas$/.test(f.name); }); if(fs.length){ var live=0, mOk=false, mAny=false; fs.forEach(function(f){ var old=String(v[f.name]||''), x={}, M='〓試〓'; x[f.name]=old.trim()?old.replace(/^【?/,function(m){ return m+M; }):(f.name==='qas'?M+'？｜答え':M); if(f.name==='solDays'){ x.solDays='90'; x.priceVal='5000'; } if(f.name==='priceVal') x.priceVal='8765'; if(f.name==='actionText') x.action='自分で入力';
+                var h=H(x), ok=f.name==='solDays'?/1日あたり/.test(h):f.name==='priceVal'?/8,?765/.test(h):h.indexOf(M)>=0; var sf=f.closest('.sub-field'); if(sf) sf.classList.toggle('dead',!ok); else { mAny=true; if(ok) mOk=true; } if(ok) live++; }); q.classList.toggle('maind',mAny&&!mOk); dead=!live; } }
         q.classList.toggle('dead',dead); if(dead) any=true; });
     }catch(e){} finally{ state.edits=ed0; }
     var n=document.getElementById('sDead'); if(!any){ if(n) n.remove(); return; } if(!n){ n=document.createElement('p'); n.id='sDead'; n.textContent='選んだ案に出る質問だけを並べています。案は「ベース」で変えられます。'; }
     var dn=bd.querySelector('.donebtn'); if(dn) bd.insertBefore(n,dn); else bd.appendChild(n); }
   if(typeof switchSide==='function'){ var sw0=switchSide; switchSide=function(){ var ts=document.getElementById('toast'); if(ts) ts.hidden=true; var o=sw0.apply(this,arguments); /* 裏面を初めて開いた時は打ち出しが空で、商品名が2回並んでいた → 例文を入れる */ if(state.side==='B' && !String(state.v.appeal||'').trim() && typeof maybeGen==='function'){ maybeGen(); save(); render(); } if(sh.classList.contains('open') && sh.dataset.cat!=='save') open(sh.dataset.cat); return o; }; }
-  var o1=open; open=function(k){ o1(k); deadK=''; longHelp(); sideUI(); deadQ(); };
+  var o1=open; open=function(k){ o1(k); deadK=''; longHelp(); sideUI(); deadQ(); noPhoto(); };
+  /* 写真を使わない種類（メニュー表など）で「写真」を開くと、何も書いていない欄だけが出ていた → 理由と次に押す所を書く（2027/01/02） */
+  function noPhoto(){ var k=sh.dataset.cat; if(k==='base' || k==='save' || (window.POPFREE&&POPFREE.on())) return; var ld=sh.querySelector('.lead'); if(!ld || [].some.call(bd.querySelectorAll('.q.son'),function(q){ return q.getClientRects().length>0; })) return;
+    var rp=document.querySelector('#stage .pop.replica'), T={photo:'写真は、POPの上に並ぶ「＋画像」で重ねます。PDFから入れた時は、元の写真を押すと差し替えられます。',text:'POPの文字を押すと、その場で書き換えられます。新しい文字は、POPの上に並ぶ「＋文字」で足します。元の文字が画像の時は、「＋色の四角」で隠してから足します。',mood:'手持ちのPOPの色と雰囲気を、そのまま使います。文字の色は、文字を押してから、POPの上に並ぶ「色」で変えられます。',logo:'お店のロゴやQRコードは、画像を「＋画像」で重ねて入れます。'};
+    if(rp && T[k]){ ld.textContent=T[k]; ld.hidden=false; bd.querySelectorAll('.moreb').forEach(function(m){ m.remove(); }); return; }
+    if(k==='photo'){ ld.textContent='「'+(state.v.purpose||'この種類')+'」のPOPは、写真を使わない形です。次の「文字」へ進んでください。'; ld.hidden=false; } }
   bd.addEventListener('click',function(e){ if(e.target.closest('.moreb')) setTimeout(function(){ deadQ(); longHelp(); },0); });
-  if(typeof render==='function'){ var r1=render, tb0=null; render=function(){ var o=r1.apply(this,arguments); try{ var s2=document.getElementById('sidetabs2'), tb=!!(s2&&!s2.hidden); if(tb!==tb0){ tb0=tb; lay2(); } if(sh.classList.contains('open')){ sideUI(); longHelp(); deadQ(); } }catch(e){} return o; }; }
+  if(typeof render==='function'){ var r1=render, tb0=null; render=function(){ var o=r1.apply(this,arguments); try{ var s2=document.getElementById('sidetabs2'), tb=!!(s2&&!s2.hidden); if(moveRt()||tb!==tb0){ tb0=tb; lay2(); } if(sh.classList.contains('open')){ sideUI(); longHelp(); deadQ(); } }catch(e){} return o; }; }
   window.POPSIMPLE={open:function(k){ open(k); }, close:function(){ close(); }};
 })();
 </script>
@@ -6194,6 +6225,7 @@ input[type=text],textarea,select{font-weight:500}
   var css=document.createElement('style'); css.textContent=
   '.pop.free .fi{position:absolute;box-sizing:border-box;line-height:1.35;white-space:normal;word-break:break-word}'+
   '.pop.free .fimg .ph-empty{display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#eee;color:#999;font-size:4mm}'+
+  '#exportStage .fhint,#printArea .fhint{display:none!important}'+ /* 案内の枠は、保存・印刷には出さない */
   '.pop.free .fhint{position:absolute;left:12%;right:12%;top:40%;text-align:center;color:#a39b92;font:500 8.5mm/1.7 "Noto Sans JP",sans-serif;border:.5mm dashed #d8d0c6;border-radius:3mm;padding:5mm}'+
   '.pop.free .fi.sel{outline:.6mm solid #2f7de1;outline-offset:.4mm}'+
   '.pop.free .fi .fh{position:absolute;right:-3.2mm;bottom:-3.2mm;width:6.4mm;height:6.4mm;border-radius:50%;background:#2f7de1;border:.6mm solid #fff;box-shadow:0 .3mm 1mm rgba(0,0,0,.3);touch-action:none}'+
@@ -6396,7 +6428,7 @@ input[type=text],textarea,select{font-weight:500}
   setTimeout(function(){ if(isPC()) fitStage(); },300);
 })();
 </script>
-<script>window.POP_VER="20270102115209";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
+<script>window.POP_VER="20270102132016";window.POP_NEWS=[{"date": "2027/01/02", "items": ["パソコンも、スマホと同じ「下にボタンが並ぶ画面」になりました。ボタンを押すと、左に選ぶ欄が出ます"]}, {"date": "2027/01/01", "items": ["スマホの画面が新しくなりました。POPを大きく見ながら、下のボタンを左から順に押して作れます", "右上の「使い方」から、いつでも使い方が見られます"]}, {"date": "2027/01/01", "items": ["見本から選んで始められるようになりました（9種類）", "作ったPOPがこの端末に自動で残り、複製・送るリンクができます", "JPG・Instagram用・A4に並べて印刷で保存できます", "POPの説明文が読みやすくなりました"]}];</script>
 <script>/* 自動アップデート（アプリ版だけ）。2027/01/01 SHOTA氏「自動でアップデートする仕組みも入れておいてほしい」
    ・開いた時はもともと毎回ネットから最新を読む（sw.js）。ここでは「開きっぱなし」のアプリでも新しい版に気づかせる
    ・画面に戻ってきた時・20分ごと・ネットにつながった時に version.json を見て、版が変わっていたら：
